@@ -19,7 +19,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | proved | `ForLMLExplore/Probability/MonotoneLikelihoodRatio.lean`, `ForLMLExplore/EValues/Numeraire/MonotoneLikelihoodRatio.lean`, `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
 | R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | proved | `ForLMLExplore/Probability/Kernel/Posterior.lean`, `GdHK2024/Example1.lean` |
 | R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | proved | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Theorem2.lean` |
-| R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | todo | `GdHK2024/Equation29.lean` |
+| R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | proved | `ForLMLExplore/MeasureTheory/Constructions/HaarToSphere.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Equation29.lean` |
 | R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | todo | `ForLMLExplore/InformationTheory/KullbackLeibler/MixtureSegment.lean`, `ForLMLExplore/EValues/Numeraire/Minimax.lean`, `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
 | R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | todo | `GdHK2024/Equation22.lean` |
 | R17 | Scale families with a general null; monotone likelihood ratio of the laws of the direction (noncentral t); the safe t-test with minimum effect sizes | staged | S3 | todo | `GdHK2024/SafeTTest.lean` |
@@ -83,7 +83,17 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   effect size", while LMLExplore states its result for the likelihood ratio of the direction and
   notes that the identity with the Bayes factor is not formalized; this item supplies it, through
   the density of the direction under a density on a finite-dimensional inner product space
-  (Mathlib's `homeomorphUnitSphereProd`).
+  (Mathlib's `homeomorphUnitSphereProd`). As proved:
+  `ForLMLExplore/MeasureTheory/Constructions/HaarToSphere.lean` complements LMLExplore's file of
+  the same path with the density of the direction of a measure with a density with respect to an
+  additive Haar measure (`map_normalize_withDensity`, through LMLExplore's
+  `lintegral_indicator_normalize_preimage`) and the mixture of a scale family over the right Haar
+  measure `dσ / σ` (`lintegral_Ioi_rpow_neg_mul_inv_smul_div`, the substitution `σ = ‖y‖ / r`);
+  `ForLMLExplore/EValues/TTest.lean` gains the density of the alternative with respect to the
+  volume (`tTestAlt_eq_withDensity`, from the density of `σ (c + Z)`,
+  `map_smul_add_stdGaussian_eq_withDensity`). The paper's file identifies the Bayes factor with
+  the likelihood ratio of the direction; a port could state that identity in LMLExplore's
+  `EValues/TTest.lean` with the explicit density.
 - R15: the GROW and REGROW versions are proved, and the full version in a corrected form
   (`theorem_1_full_of_klDiv_ne_top`); the full version as stated is false (erratum E6) and its
   `sorry` stays until the user decides. The minimax step is done directly, without the

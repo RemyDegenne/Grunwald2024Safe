@@ -8,6 +8,7 @@ public import Grunwald2024Safe.ForLMLExplore.EValues.Numeraire.ProdBernoulli
 public import Grunwald2024Safe.ForLMLExplore.EValues.ScaleFamily
 public import Grunwald2024Safe.ForLMLExplore.EValues.TTest
 public import Grunwald2024Safe.ForLMLExplore.InformationTheory.KullbackLeibler.MixtureSegment
+public import Grunwald2024Safe.ForLMLExplore.MeasureTheory.Constructions.HaarToSphere
 public import Grunwald2024Safe.ForLMLExplore.Probability.Distributions.Gaussian.Real
 public import Grunwald2024Safe.ForLMLExplore.Probability.Distributions.ProdBernoulli
 public import Grunwald2024Safe.ForLMLExplore.Probability.Kernel.Posterior

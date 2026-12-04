@@ -66,11 +66,13 @@ status:
     family (ForLMLExplore); Example 2 proved (2026-12-04), through the numeraire of i.i.d.
     coins (ForLMLExplore); Example 1 proved (2026-12-04), from Bayes' formula for kernels
     with densities (ForLMLExplore); the GROW and REGROW versions of Theorem 1 proved
-    (2026-12-04), through a direct minimax step along segments of priors (ForLMLExplore). 4
-    are sorry: the full version of Theorem 1, blocked because it is false as stated (E6; a
-    corrected form is proved), (22), (29) and the safe t-test with minimum effect sizes. Six
-    errors of the paper are in notes/paper-errata.md (E1–E6).
-  sorry_count: 4
+    (2026-12-04), through a direct minimax step along segments of priors (ForLMLExplore); (29)
+    proved (2026-12-04), through the density of the direction and the mixture of a scale family
+    over the right Haar measure (ForLMLExplore). 3 are sorry: the full version of Theorem 1,
+    blocked because it is false as stated (E6; a corrected form is proved), (22) and the safe
+    t-test with minimum effect sizes. Six errors of the paper are in notes/paper-errata.md
+    (E1–E6).
+  sorry_count: 3
   sorry_in_definitions: 0
 
 automation:
@@ -249,7 +251,7 @@ alignment:
     - source: "eq:29 — (28), (29)"
       lean: "Grunwald2024Safe.equation_29"
       module: "Grunwald2024Safe.GdHK2024.Equation29"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: >-
         The coarsening is the direction Y/‖Y‖ instead of Y/|Y_1| (the same σ-algebra on {Y_1

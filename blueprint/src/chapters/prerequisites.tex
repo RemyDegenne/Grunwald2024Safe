@@ -499,11 +499,59 @@ $W_1^*$ to the other priors, where the divergence from $P_{W_1^*}$ is $o(t)$.
 
 \begin{lemma}
   \label{lem:direction-density}
-  For a probability measure on a finite-dimensional inner product space of dimension $d \ge 1$
-  with density $f$ with respect to the volume, the law of the direction $y / \|y\|$ has density
-  $m \mapsto \int_0^\infty r^{d-1} f(r m) \, dr$ with respect to the measure on the unit sphere of
-  Mathlib's polar decomposition of the volume.
+  \lean{LMLExplore.map_normalize_withDensity, LMLExplore.measurable_lintegral_Ioi_pow_mul_smul}
+  \leanok
+  For a measure on a finite-dimensional real normed space of dimension $d \ge 1$
+  with density $f$ with respect to an additive Haar measure $\mu$, the law of the direction
+  $y / \|y\|$ has density $m \mapsto \int_0^\infty r^{d-1} f(r m) \, dr$ with respect to the measure
+  on the unit sphere of Mathlib's polar decomposition of $\mu$.
 \end{lemma}
+
+\begin{proof}
+  \leanok
+  The mass of the directions in a measurable set $S$ is the integral of $f$ over the cone of the
+  vectors whose direction is in $S$, which LMLExplore computes in polar coordinates
+  (\texttt{lintegral\_indicator\_normalize\_preimage}).
+\end{proof}
+
+\begin{lemma}
+  \label{lem:right-haar-scale}
+  \lean{LMLExplore.lintegral_Ioi_rpow_neg_mul_inv_smul_div}
+  \leanok
+  On a finite-dimensional real normed space of dimension $d$, for $y \neq 0$ and every
+  $f \ge 0$,
+  \[
+    \int_0^\infty \sigma^{-d} f(y / \sigma) \, \frac{d\sigma}{\sigma}
+    = \|y\|^{-d} \int_0^\infty r^{d-1} f(r y / \|y\|) \, dr.
+  \]
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Substitute $\sigma = \|y\| / r$, of derivative $-\|y\| / r^2$:
+  $\|y\| r^{-2} (r / \|y\|)^{d} (r / \|y\|) = \|y\|^{-d} r^{d-1}$, and $(r / \|y\|) y = r y / \|y\|$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:ttest-density}
+  \lean{ProbabilityTheory.map_smul_add_stdGaussian_eq_withDensity,
+    ProbabilityTheory.tTestAlt_eq_withDensity, Grunwald2024Safe.tTestAlt_eq_withDensity_tTestDensity,
+    Grunwald2024Safe.tTestDensity_eq_rpow_mul}
+  \leanok
+  \uses{def:ttest-density}
+  For $\sigma \neq 0$, the law of $\sigma (c + Z)$, for a standard Gaussian vector $Z$, has density
+  $y \mapsto (2\pi\sigma^2)^{-d/2} \exp(-\|y / \sigma - c\|^2 / 2)$ with respect to the volume, so
+  $P_{W, \sigma}$ has density $p_{W, \sigma}$. For $\sigma > 0$,
+  $p_{W, \sigma}(y) = \sigma^{-d} p_{W, 1}(y / \sigma)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The law of $\sigma Z$ has a density (Tau Ceti), and the translation by $\sigma c$ moves it. The
+  mass of a set under $P_{W, \sigma}$ is the $W$-integral of its masses under the laws of
+  $\sigma(\delta v + Z)$, and Tonelli's theorem exchanges the two integrals. The scaling is
+  $(2\pi\sigma^2)^{-d/2} = \sigma^{-d} (2\pi)^{-d/2}$.
+\end{proof}
 
 \begin{lemma}
   \label{lem:scale-family-general-null}

@@ -157,7 +157,7 @@ $P_{W, \sigma}$ does not depend on $\sigma$; write $P^{[V]}_W$ for it.
   \label{eq:29}
   \lean{Grunwald2024Safe.equation_29}
   \leanok
-  \uses{def:ttest-density, lem:direction-density}
+  \uses{def:ttest-density, lem:ttest-density, lem:right-haar-scale, lem:direction-density}
   In positive dimension, $p_{W, \sigma}$ is the density of $P_{W, \sigma}$, and for almost every $y$
   the Bayes factor with the right Haar prior $d\sigma / \sigma$ on the scale is the likelihood
   ratio of the direction:
@@ -168,11 +168,19 @@ $P_{W, \sigma}$ does not depend on $\sigma$; write $P^{[V]}_W$ for it.
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:direction-density}
-  Appendix B.3 of the paper, which computes in the coordinates $(Y_1, V)$. Here: the substitution
-  $r = \|y\| / \sigma$ turns both integrals into $\|y\|^{-d}$ times
-  $\int_0^\infty r^{d-1} p_{\cdot, 1}(r V) \, dr$, the density of the law of the direction with
-  respect to the measure on the sphere (Lemma~\ref{lem:direction-density}).
+  \leanok
+  \uses{lem:ttest-density, lem:right-haar-scale, lem:direction-density}
+  Appendix B.3 of the paper, which computes in the coordinates $(Y_1, V)$. Here:
+  $p_{W, \sigma}$ is the density of $P_{W, \sigma}$ (Lemma~\ref{lem:ttest-density}), and
+  $p_{W, \sigma}(y) = \sigma^{-d} p_{W, 1}(y / \sigma)$ for $\sigma > 0$. For $y \neq 0$, the
+  substitution $r = \|y\| / \sigma$ turns both integrals into $\|y\|^{-d}$ times the radial
+  integrals $g_\cdot(V) = \int_0^\infty r^{d-1} p_{\cdot, 1}(r V) \, dr$
+  (Lemma~\ref{lem:right-haar-scale}), which are the densities of the laws of the direction with
+  respect to the measure $\nu$ on the sphere (Lemma~\ref{lem:direction-density}). Under the null,
+  $g_0$ is constant on the sphere, equal to some $M$ with $M \nu(E) = 1$, so it is positive and
+  finite, and $dP^{[V]}_W / dP^{[V]}_0 = g_W / g_0$ $\nu$-almost everywhere. Since
+  $P^{[V]}_0 \ll \nu$, this holds at $V = y / \|y\|$ for $P_{0, 1}$-almost every $y$, hence for
+  Lebesgue-almost every $y$, as the Gaussian law and the volume are equivalent.
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 2, (30)]{GdHK24}}]

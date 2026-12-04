@@ -71,10 +71,12 @@ status:
     over the right Haar measure (ForLMLExplore); the full version of Theorem 1, false as
     frozen (E6), restated with finite divergences between the Bayes marginals on the user's
     decision and proved (2026-12-04); (22) proved (2026-12-04), through the compensation
-    identity and the redundancy–capacity theorem (ForLMLExplore). 1 is sorry: the safe t-test
-    with minimum effect sizes. Six errors of the paper are in notes/paper-errata.md
-    (E1–E6).
-  sorry_count: 1
+    identity and the redundancy–capacity theorem (ForLMLExplore); the safe t-test with minimum
+    effect sizes proved (2026-12-04), GROW among all the e-variables, through Kruskal's
+    monotone likelihood ratio of the laws of the direction and a scale family with a general
+    null (ForLMLExplore). No sorry is left. Six errors of the paper are in
+    notes/paper-errata.md (E1–E6).
+  sorry_count: 0
   sorry_in_definitions: 0
 
 automation:
@@ -280,7 +282,7 @@ alignment:
     - source: "safe-ttest — §4.3, safe t-test with minimum effect sizes"
       lean: "Grunwald2024Safe.safe_tTest"
       module: "Grunwald2024Safe.GdHK2024.SafeTTest"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: >-
         GROW among all e-variables for the null {δ ≤ δ⁻}; the paper shows the optimality

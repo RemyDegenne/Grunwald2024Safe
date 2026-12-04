@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import Grunwald2024Safe.GdHK2024.Defs
+import Grunwald2024Safe.ForLMLExplore.EValues.SafeTTest
 
 /-!
 # The safe t-test with a minimum effect size
@@ -64,6 +65,10 @@ theorem safe_tTest (v : E) {δm δp : ℝ} (hδ : δm < δp) :
       ⨅ δ ∈ Ici δp, ⨅ σ ∈ Ioi (0 : ℝ), ∫ᵉ y, ENNReal.log (X y) ∂(tTestAlt (Measure.dirac δ) v σ)) =
       (klDiv ((tTestAlt (Measure.dirac δp) v 1).map NormedSpace.normalize)
         ((tTestAlt (Measure.dirac δm) v 1).map NormedSpace.normalize) : EReal) := by
-  sorry
+  refine ⟨isEVar_rnDeriv_map_normalize_tTestAlt_dirac v hδ.le,
+    iInf_eintegral_log_rnDeriv_map_normalize_tTestAlt_dirac v hδ.le,
+    le_antisymm (iSup₂_le fun X hX ↦ iInf_eintegral_log_tTestAlt_dirac_le v hX) ?_⟩
+  rw [← iInf_eintegral_log_rnDeriv_map_normalize_tTestAlt_dirac v hδ.le]
+  exact le_iSup₂_of_le _ (isEVar_rnDeriv_map_normalize_tTestAlt_dirac v hδ.le) le_rfl
 
 end Grunwald2024Safe

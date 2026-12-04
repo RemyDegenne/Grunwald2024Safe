@@ -114,7 +114,7 @@ As formalized, Example 4 goes through Proposition 3 only. `Example4.lean` still 
 | `eq:29` | (28), (29): right Haar Bayes factor = direction likelihood ratio, and `tTestDensity` is the density | `equation_29` | to prove |
 | `thm:2` | Theorem 2, (30), under a logarithmic moment | `theorem_2` | to prove |
 | `thm:2-grow` | the GROW property of (28) derived after Theorem 2 | `theorem_2_grow` | proved (LMLExplore `isGreatest_iInf_eintegral_log_tTestAlt`) |
-| `safe-ttest` | *REGROW-GROW safe t-test with minimum effect sizes* | `safe_tTest` | to prove |
+| `safe-ttest` | *REGROW-GROW safe t-test with minimum effect sizes* | `safe_tTest` | proved |
 
 Proof route of the generalisations (Appendix A.2, with the minimax step done directly):
 1. `lem:regrow-upper` (Part (a), one-sided (35)–(36)): for every e-variable `E` and prior `W₁`,
@@ -194,6 +194,9 @@ New, library-shaped (to `ForLMLExplore/`), with their labels:
   supergradient of the largest e-power; the first-order condition along a segment (2026-12-04).
 - `lem:compensation` — the compensation identity for mixtures.
 - `lem:direction-density` — the density of the direction under a density on `E`.
+- `lem:gaussian-direction-density` — the density of the direction of `c + Z` with respect to that
+  of `Z`, through the chi law of the radius.
+- `lem:chi-tp2` — Kruskal's total positivity of the moment generating function of the chi law.
 - `lem:noncentral-t-mlr` — MLR of the direction laws of the Gaussian location family.
 - `lem:scale-family-general-null` — GROW bound for scale families with a null that is a shifted
   law with a dependent radius.

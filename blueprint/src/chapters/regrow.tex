@@ -218,7 +218,7 @@ $P_{W, \sigma}$ does not depend on $\sigma$; write $P^{[V]}_W$ for it.
   \label{safe-ttest}
   \lean{Grunwald2024Safe.safe_tTest}
   \leanok
-  \uses{lem:noncentral-t-mlr, lem:mlr-dominance, lem:scale-family-general-null}
+  \uses{lem:noncentral-t-mlr, lem:mlr-numeraire, lem:scale-family-general-null, lem:log-polar}
   For $\delta^- < \delta^+$, $E^*_{\delta^+} = p'_{\delta^+}(V) / p'_{\delta^-}(V)$ is an e-variable for
   $\{P_{\delta, \sigma} : \delta \le \delta^-, \sigma > 0\}$, and it is GROW for
   $\{P_{\delta, \sigma} : \delta \ge \delta^+, \sigma > 0\}$ among all the e-variables, with value
@@ -226,13 +226,21 @@ $P_{W, \sigma}$ does not depend on $\sigma$; write $P^{[V]}_W$ for it.
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:noncentral-t-mlr, lem:mlr-dominance, lem:scale-family-general-null}
+  \leanok
+  \uses{lem:noncentral-t-mlr, lem:mlr-numeraire, lem:scale-family-general-null, lem:log-polar}
   The laws of the direction have a monotone likelihood ratio in $\langle V, v \rangle$
   (Lemma~\ref{lem:noncentral-t-mlr}; they are the laws of the noncentral t-statistic, as
-  Appendix B.3 of the paper notes). Stochastic dominance (Lemma~\ref{lem:mlr-dominance}) gives the
-  e-variable property and the value along the alternative, as in Proposition~\ref{prop:3}. For the
-  upper bound, every e-variable $E$ has
-  $\inf_{\sigma} \Exp_{P_{\delta^+, \sigma}}[\log E] \le \D(P_{\delta^+}^{[V]} \| P_{\delta^-}^{[V]})$
-  (Lemma~\ref{lem:scale-family-general-null}). The paper shows the optimality of $E^*_{\delta^+}$
-  among its REGROW e-variables $E^*_\delta$.
+  Appendix B.3 of the paper notes), and do not depend on the scale. Stochastic dominance
+  (Lemma~\ref{lem:mlr-numeraire}) gives the e-variable property and the value along the
+  alternative, as in Proposition~\ref{prop:3}. For the upper bound, every e-variable $E$ has
+  $\inf_{\sigma} \Exp_{P_{\delta^+, \sigma}}[\log E] \le \D(P_{\delta^+}^{[V]} \| P_{\delta^-}^{[V]})$: in
+  the log-polar coordinates of Lemma~\ref{lem:log-polar}, the alternatives at $\delta^+$ and the
+  nulls at $\delta^-$ are scale families, whose null has a log-radius that depends on the direction,
+  and Lemma~\ref{lem:scale-family-general-null} applies, its moment condition holding because the
+  likelihood ratio of the laws of the direction is bounded (Lemma~\ref{lem:noncentral-t-mlr}). The
+  paper shows the optimality of $E^*_{\delta^+}$ among its REGROW e-variables $E^*_\delta$. In Lean:
+  \texttt{ProbabilityTheory.isEVar\_rnDeriv\_map\_normalize\_tTestAlt\_dirac},
+  \texttt{ProbabilityTheory.iInf\_eintegral\_log\_rnDeriv\_map\_normalize\_tTestAlt\_dirac},
+  \texttt{ProbabilityTheory.iInf\_eintegral\_log\_tTestAlt\_dirac\_le} and
+  \texttt{ProbabilityTheory.isGreatest\_iInf\_eintegral\_log\_tTestAlt\_dirac}.
 \end{proof}

@@ -22,7 +22,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | proved | `ForLMLExplore/MeasureTheory/Constructions/HaarToSphere.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Equation29.lean` |
 | R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | proved | `ForLMLExplore/InformationTheory/KullbackLeibler/MixtureSegment.lean`, `ForLMLExplore/EValues/Numeraire/Minimax.lean`, `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
 | R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | proved | `ForLMLExplore/InformationTheory/KullbackLeibler/RedundancyCapacity.lean`, `GdHK2024/Equation22.lean` |
-| R17 | Scale families with a general null; monotone likelihood ratio of the laws of the direction (noncentral t); the safe t-test with minimum effect sizes | staged | S3 | todo | `GdHK2024/SafeTTest.lean` |
+| R17 | Scale families with a general null; monotone likelihood ratio of the laws of the direction (noncentral t); the safe t-test with minimum effect sizes | staged | S3 | proved | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/Probability/Distributions/Chi.lean`, `ForLMLExplore/Probability/Distributions/Gaussian/Polar.lean`, `ForLMLExplore/EValues/SafeTTest.lean`, `GdHK2024/SafeTTest.lean` |
 | R18 | Independent Bernoulli observations against the i.i.d. Bernoulli null: the reverse information projection is the i.i.d. law at the average parameter (Example 2) | staged | S4 | proved | `ForLMLExplore/Probability/Distributions/ProdBernoulli.lean`, `ForLMLExplore/EValues/Numeraire/ProdBernoulli.lean`, `GdHK2024/Example2.lean` |
 | R19 | The paper's own statements: (6), (9), the z-test Bayes factor (Example 3) and the sample size of the GROW z-test ((32)) | paper | | proved | `GdHK2024/Equation6.lean`, `GdHK2024/Equation9.lean`, `GdHK2024/Example3.lean`, `GdHK2024/Equation32.lean` |
 | R20 | Gaussian computations: the law of the sum of the coordinates under a product of Gaussian laws, and the Gaussian integral `𝔼[exp (s X - a X ^ 2 / 2)]` (for Example 3 and (32)) | staged | S5 | proved | `ForLMLExplore/Probability/Distributions/Gaussian/Real.lean` |
@@ -148,10 +148,28 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   (`iSup_klDiv_comp_eq_lintegral`, `iInf_iSup_klDiv_eq_lintegral`) when a prior attains the
   capacity and the divergences to its Bayes marginal are finite. (22) follows directly, without
   the REGROW theorem: the criterion that `W₁*` minimizes is minus the mutual information.
-- R17: the safe t-test needs LMLExplore's scale-family bound for a null that is itself a shifted
-  law with a dependent radius (generalizing `iInf_eintegral_log_scaleAlt_le`), and the monotone
-  likelihood ratio of the laws of the direction of `N(δ v, I)` in `⟨Y / ‖Y‖, v⟩` (Kruskal 1954 for
-  the noncentral t-distribution).
+- R17: proved. `ForLMLExplore/EValues/ScaleFamily.lean` appends to LMLExplore's
+  `EValues/ScaleFamily.lean` the scale family whose null is itself `scaleAlt Q₀ t`, with a
+  log-radius that may depend on the direction: the bound on the relative entropy between the
+  mixtures through the conditional laws of the log-radius (`klDiv_bind_scaleAlt_scaleAlt_le`, by the
+  chain rule along the direction and `klDiv_conv_le`, the case of a trivial direction of
+  `klDiv_bind_scaleAlt_le`), the mixture method as a lemma of its own
+  (`iInf_eintegral_log_le_of_forall_exists_klDiv_bind_le`, which LMLExplore's
+  `exists_eintegral_eintegral_log_scaleAlt_le` could then call) and the GROW bound
+  `iInf_eintegral_log_scaleAlt_le_of_isEVar_scaleAlt`, which generalizes
+  `iInf_eintegral_log_scaleAlt_le` (a product null is a `scaleAlt`, `scaleAlt_prod`). These came
+  after the R13 pull request (#776), which does not contain them.
+  `ForLMLExplore/Probability/Distributions/Chi.lean` (namespace `TauCeti.Probability`, next to
+  LMLExplore's `Probability/Distributions/Laplace.lean`) proves Kruskal's total positivity of the
+  moment generating function of the chi law, `mgf_chiMeasure_mul_mul_le`, by a change of scale and
+  stochastic dominance in place of Kruskal's computation.
+  `ForLMLExplore/Probability/Distributions/Gaussian/Polar.lean` complements LMLExplore's file of the
+  same path: the density of a shifted standard Gaussian law, the independence of the radius (chi)
+  and the direction, and the density of the law of the direction of `c + Z` with respect to that of
+  `Z`. `ForLMLExplore/EValues/SafeTTest.lean`, next to LMLExplore's `EValues/TTest.lean`, defines
+  that density for `c = δ v` (`tTestDirectionDensity`), proves the monotone likelihood ratio of the
+  laws of the direction, and the safe t-test with minimum effect sizes
+  (`isGreatest_iInf_eintegral_log_tTestAlt_dirac`), GROW among all the e-variables.
 - R18: proved. `ForLMLExplore/Probability/Distributions/ProdBernoulli.lean` complements
   LMLExplore's file of the same path (where a port would append it): `measurable_prodBernoulli`,
   and the likelihood ratio of two laws of coins as the ratio of the masses of the points
@@ -207,8 +225,9 @@ redundancy–capacity theorem), and its reading as the REGROW e-variable of a si
 
 LMLExplore's GROW bound for scale families in log-polar coordinates, for a null that is the family
 of the shifts `scaleAlt Q₀ t` of an arbitrary law `Q₀` of (log-radius, direction) instead of
-`scaleNull ν π₀ t` with an independent radius, under first moments of the log-radius; the monotone
-likelihood ratio of the laws of the direction of `N(δ v, I)`, `δ ∈ ℝ`, in `⟨Y / ‖Y‖, v⟩`
+`scaleNull ν π₀ t` with an independent radius, under first moments of the log-radius (for the null,
+conditional on the direction, averaged over the law of the direction under the alternative); the
+monotone likelihood ratio of the laws of the direction of `N(δ v, I)`, `δ ∈ ℝ`, in `⟨Y / ‖Y‖, v⟩`
 (W. Kruskal, *The monotonicity of the ratio of two noncentral t density functions*, Ann. Math.
 Statist. 25 (1954)); and the safe t-test with minimum effect sizes: the likelihood ratio of the
 direction at `δ⁺` against `δ⁻` is GROW for `{δ ≥ δ⁺}` against `{δ ≤ δ⁻}`, at every scale

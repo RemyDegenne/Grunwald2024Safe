@@ -305,19 +305,71 @@ goes to \texttt{ForLMLExplore/}.
 \end{proof}
 
 \begin{lemma}
-  \label{lem:noncentral-t-mlr}
-  \uses{def:mlr}
-  The laws of the direction $Y / \|Y\|$ under $\Normal(\delta v, I)$, $\delta \in \R$, have a
-  monotone likelihood ratio in $\langle Y / \|Y\|, v \rangle$ (Kruskal, 1954, for the noncentral
-  t-distributions).
+  \label{lem:gaussian-direction-density}
+  \lean{LMLExplore.map_add_stdGaussian_eq_withDensity, LMLExplore.map_norm_prod_normalize_stdGaussian, LMLExplore.map_normalize_map_add_stdGaussian}
+  \leanok
+  Let $Z$ be a standard Gaussian vector in a finite-dimensional inner product space of dimension
+  $d$, and $c$ a vector. The law of $c + Z$ has density $y \mapsto e^{\langle y, c \rangle - \|c\|^2/2}$
+  with respect to the law of $Z$; the radius $\|Z\|$, of chi law $\chi_d$, is independent of the
+  direction $Z / \|Z\|$; and the law of the direction of $c + Z$ has density
+  $m \mapsto e^{-\|c\|^2/2} M(\langle m, c \rangle)$ with respect to the law of the direction of $Z$,
+  where $M$ is the moment generating function of $\chi_d$.
 \end{lemma}
 
 \begin{proof}
-  The density with respect to the measure on the sphere is
-  $e^{-\delta^2 \|v\|^2 / 2} \int_0^\infty r^{d-1} e^{-r^2/2} e^{r \delta \langle m, v \rangle} \, dr$, a
-  function of $\delta \langle m, v \rangle$; the likelihood ratio is nondecreasing exactly when
-  $x \mapsto x \Exp_x[r]$ is nondecreasing for the exponential tilts of $r^{d-1} e^{-r^2/2}$ on
-  $(0, \infty)$.
+  \leanok
+  The first density is the ratio of the Gaussian densities with respect to the volume (Tau Ceti),
+  and the independence comes from that of $\log \|Z\|$ and $Z / \|Z\|$ (LMLExplore). The density of
+  $c + Z$ is $e^{\|y\| \langle y / \|y\|, c \rangle - \|c\|^2/2}$, a function of the radius and the
+  direction; integrating out the radius against $\chi_d$ gives the density of the direction.
+\end{proof}
+
+\begin{lemma}[Kruskal]
+  \label{lem:chi-tp2}
+  \lean{TauCeti.Probability.chiPDF_mul_chiPDF_le, TauCeti.Probability.mul_deriv_cgf_chiMeasure_neg_le, TauCeti.Probability.monotone_mul_deriv_cgf_chiMeasure, TauCeti.Probability.cgf_chiMeasure_mul_add_le, TauCeti.Probability.mgf_chiMeasure_mul_mul_le}
+  \leanok
+  \uses{lem:mlr-dominance}
+  Let $M$ be the moment generating function of the chi law $\chi_k$, $k \ge 0$, and $\psi = \log M$.
+  Then $y \mapsto y \psi'(y)$ is nondecreasing, and $M(\delta' x) M(\delta x') \le M(\delta' x') M(\delta x)$
+  for $\delta \le \delta'$ and $x \le x'$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:mlr-dominance}
+  On $[0, \infty)$, $y \psi'(y)$ is a product of nonnegative nondecreasing functions: $\psi'(y)$ is the
+  mean of the $y$-tilted law, which lives on $[0, \infty)$, and $\psi'' \ge 0$ is its variance. On
+  $(-\infty, 0]$, for $R \sim \chi_k$ and $s > 0$, $s \psi'(-s) = \Exp[s R e^{-sR}] / \Exp[e^{-sR}]$ is the
+  mean of $w$ under the law with density proportional to $e^{-w}$ times the chi density
+  $w^{k-1} e^{-w^2/(2s^2)}$ of $s R$. The ratio of these densities at the scales $s \le s'$ is
+  proportional to $e^{w^2 (1/s^2 - 1/s'^2)/2}$, nondecreasing on $(0, \infty)$, so the mean increases
+  with $s$ by stochastic dominance (Lemma~\ref{lem:mlr-dominance}). For $\delta < \delta'$, the
+  derivative of $x \mapsto \psi(\delta' x) - \psi(\delta x)$ is $(h(\delta' x) - h(\delta x)) / x$ with
+  $h(y) = y \psi'(y)$ (and $(\delta' - \delta) \psi'(0) \ge 0$ at $x = 0$), which is nonnegative since $h$
+  is nondecreasing; so this difference is nondecreasing, which is the inequality. This change of
+  scale replaces Kruskal's computation.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:noncentral-t-mlr}
+  \lean{ProbabilityTheory.tTestDirectionDensity, ProbabilityTheory.map_normalize_tTestAlt_dirac, ProbabilityTheory.hasMonotoneLikelihoodRatio_tTestDirectionDensity, ProbabilityTheory.exists_map_normalize_tTestAlt_dirac_le_smul}
+  \leanok
+  \uses{def:mlr, lem:gaussian-direction-density, lem:chi-tp2}
+  The laws of the direction $Y / \|Y\|$ under $\Normal(\delta v, I)$, $\delta \in \R$, have the
+  densities $m \mapsto e^{-\delta^2 \|v\|^2/2} M(\delta \langle m, v \rangle)$ with respect to the law
+  of the direction of a standard Gaussian vector, and these have a monotone likelihood ratio in
+  $\langle m, v \rangle$ (Kruskal, 1954, for the noncentral t-distributions). The likelihood ratio of
+  the laws of the direction at two effect sizes is bounded.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:gaussian-direction-density, lem:chi-tp2}
+  The densities are those of Lemma~\ref{lem:gaussian-direction-density} for $c = \delta v$. Their
+  cross-product inequality is that of Lemma~\ref{lem:chi-tp2} with $x = \langle m, v \rangle$ and
+  $x' = \langle m', v \rangle$, the factors $e^{-\delta^2 \|v\|^2/2}$ appearing on both sides. Since
+  $|\langle m, v \rangle| \le \|v\|$ and $M$ is nondecreasing, the densities lie between two positive
+  constants.
 \end{proof}
 
 \section{The minimax step of Theorem 1}
@@ -635,12 +687,34 @@ $W_1^*$ to the other priors, where the divergence from $P_{W_1^*}$ is $o(t)$.
 
 \begin{lemma}
   \label{lem:scale-family-general-null}
+  \lean{ProbabilityTheory.klDiv_conv_le, ProbabilityTheory.klDiv_bind_scaleAlt_scaleAlt_le, ProbabilityTheory.iInf_eintegral_log_le_of_forall_exists_klDiv_bind_le, ProbabilityTheory.lintegral_lintegral_enorm_condKernel_le, ProbabilityTheory.exists_klDiv_bind_scaleAlt_scaleAlt_le, ProbabilityTheory.iInf_eintegral_log_scaleAlt_le_of_isEVar_scaleAlt}
+  \leanok
   \uses{lem:scale-mixture-kl}
-  For a scale family whose null is itself the family of the shifts of a law $Q_0$ of
-  (log-radius, direction), not necessarily with an independent radius, every e-variable $X$ for the
-  null has $\inf_t \Exp_{Q_t}[\log X] \le \D(Q^{\mathrm{dir}} \| Q_0^{\mathrm{dir}})$, under first
-  moments of the log-radius. This generalizes LMLExplore's \texttt{iInf\_eintegral\_log\_scaleAlt\_le}.
+  For a scale family whose null is itself the family of the shifts $Q_{0,t}$ of a law $Q_0$ of
+  (log-radius, direction), not necessarily with an independent radius, and a prior $\rho$ on the
+  log-scale whose translates by $u$ are at most $e^{b|u|} \rho$,
+  $\D(Q_\rho \| Q_{0,\rho}) \le \D(Q^{\mathrm{dir}} \| Q_0^{\mathrm{dir}}) + b (\Exp_Q |u| +
+  \Exp_{m \sim Q^{\mathrm{dir}}} \Exp_{Q_0}[|u| \mid m])$. Hence, when the log-radius has a first moment
+  under $Q$ and a conditional first moment under $Q_0$ averaged over $Q^{\mathrm{dir}}$ (for instance
+  when $Q^{\mathrm{dir}} \le C Q_0^{\mathrm{dir}}$ and the log-radius has a first moment under $Q_0$),
+  every e-variable $X$ for the null has
+  $\inf_t \Exp_{Q_t}[\log X] \le \D(Q^{\mathrm{dir}} \| Q_0^{\mathrm{dir}})$. This generalizes LMLExplore's
+  \texttt{iInf\_eintegral\_log\_scaleAlt\_le}.
 \end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:scale-mixture-kl}
+  Disintegrate $Q$ and $Q_0$ along the direction, with conditional laws $K(m)$ and $K_0(m)$ of the
+  log-radius. Writing the direction first, $Q_\rho = Q^{\mathrm{dir}} \otimes (\rho * K)$ and
+  $Q_{0,\rho} = Q_0^{\mathrm{dir}} \otimes (\rho * K_0)$, so the chain rule gives
+  $\D(Q^{\mathrm{dir}} \| Q_0^{\mathrm{dir}}) + \Exp_{m \sim Q^{\mathrm{dir}}}
+  \D(\rho * K(m) \| \rho * K_0(m))$, and each term is at most $b (\Exp_{K(m)} |u| + \Exp_{K_0(m)} |u|)$ by
+  Lemma~\ref{lem:scale-mixture-kl} with a trivial direction. Laplace priors of small rate make the
+  excess smaller than any $\epsilon > 0$. Every e-variable for the nulls is one for their
+  $\rho$-mixture, so its expected logarithm under $Q_\rho$ is at most $\D(Q_\rho \| Q_{0,\rho})$, and
+  $\inf_t \Exp_{Q_t}[\log X]$ is at most the average over $\rho$.
+\end{proof}
 
 \begin{lemma}
   \label{lem:posterior-density}

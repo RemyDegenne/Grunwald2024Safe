@@ -5,8 +5,8 @@ Authors: Remy Degenne
 -/
 module
 
+public import Grunwald2024Safe.ForLMLExplore.Probability.Kernel.Posterior
 public import Grunwald2024Safe.GdHK2024.Defs
-public import Mathlib.Probability.Kernel.Posterior
 
 /-!
 # Example 1: combining Bayes factors by Bayesian updating
@@ -58,6 +58,25 @@ theorem example_1 {p₁ : Θ → 𝓨₁ → ℝ≥0∞} {p₂ : Θ → 𝓨₂ 
     ∀ᵐ y₁ ∂μ₁, ∀ y₂,
       (∫⁻ θ, p₁ θ y₁ ∂W) / p₁ θ₀ y₁ * ((∫⁻ θ, p₂ θ y₂ ∂(κ₁†W) y₁) / p₂ θ₀ y₂) =
         (∫⁻ θ, p₁ θ y₁ * p₂ θ y₂ ∂W) / (p₁ θ₀ y₁ * p₂ θ₀ y₂) := by
-  sorry
+  have hp₂θ (θ : Θ) : Measurable (p₂ θ) := hp₂.comp measurable_prodMk_left
+  refine ⟨fun y₁ ↦ ?_, ?_⟩
+  · -- the posterior predictive density of the second batch is a probability density
+    calc ∫⁻ y₂, (∫⁻ θ, p₂ θ y₂ ∂(κ₁†W) y₁) / p₂ θ₀ y₂ ∂(μ₂.withDensity (p₂ θ₀))
+    _ ≤ ∫⁻ y₂, p₂ θ₀ y₂ * ((∫⁻ θ, p₂ θ y₂ ∂(κ₁†W) y₁) / p₂ θ₀ y₂) ∂μ₂ :=
+      lintegral_withDensity_le_lintegral_mul _ (hp₂θ θ₀) _
+    _ = ∫⁻ y₂, ∫⁻ θ, p₂ θ y₂ ∂(κ₁†W) y₁ ∂μ₂ :=
+      lintegral_congr fun y₂ ↦ ENNReal.mul_div_cancel (h₂_pos y₂) (h₂_fin y₂)
+    _ = ∫⁻ θ, ∫⁻ y₂, p₂ θ y₂ ∂μ₂ ∂(κ₁†W) y₁ :=
+      lintegral_lintegral_swap (hp₂.comp measurable_swap).aemeasurable
+    _ = ∫⁻ θ, 1 ∂(κ₁†W) y₁ := by
+      refine lintegral_congr fun θ ↦ ?_
+      have h := (hp₂_prob θ).measure_univ
+      rwa [withDensity_apply _ MeasurableSet.univ, setLIntegral_univ] at h
+    _ = 1 := by simp
+  · -- multiplying the Bayes factors is Bayesian updating
+    filter_upwards [lintegral_mul_lintegral_posterior hp₁ hκ₁ (π := W)] with y₁ hy₁ y₂
+    rw [← hy₁ (fun θ ↦ p₂ θ y₂), ENNReal.div_eq_inv_mul, ENNReal.div_eq_inv_mul,
+      ENNReal.div_eq_inv_mul, ENNReal.mul_inv (.inl (h₁_pos y₁)) (.inl (h₁_fin y₁))]
+    ring
 
 end Grunwald2024Safe

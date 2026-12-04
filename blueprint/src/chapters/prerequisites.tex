@@ -461,10 +461,34 @@ goes to \texttt{ForLMLExplore/}.
 
 \begin{lemma}
   \label{lem:posterior-density}
-  For a kernel $\kappa_1$ with jointly measurable densities $p_1(\theta, y)$ with respect to $\mu_1$
-  and a prior $W$, the posterior $(\kappa_1^\dagger W)(y)$ has density $p_1(\cdot, y) / p_W(y)$ with
-  respect to $W$, for $(\kappa_1 \circ W)$-almost every $y$.
+  \lean{ProbabilityTheory.comp_eq_withDensity_lintegral,
+    ProbabilityTheory.ae_lintegral_ne_top_of_eq_withDensity,
+    ProbabilityTheory.posterior_eq_withDensity_of_eq_withDensity,
+    ProbabilityTheory.lintegral_mul_lintegral_posterior}
+  \leanok
+  Let $\kappa_1$ be a finite kernel with jointly measurable densities $p_1(\theta, y)$ with respect
+  to an s-finite measure $\mu_1$, and $W$ a finite prior on a standard Borel space. The marginal
+  $\kappa_1 \circ W$ has density $p_W(y) = \int p_1(\theta, y) \, dW(\theta)$ with respect to
+  $\mu_1$, and the posterior $(\kappa_1^\dagger W)(y)$ has density $p_1(\cdot, y) / p_W(y)$ with
+  respect to $W$, for $(\kappa_1 \circ W)$-almost every $y$. Consequently, for $\mu_1$-almost every
+  $y$ and every $g \ge 0$, $p_W(y) \int g \, d(\kappa_1^\dagger W)(y) = \int p_1(\theta, y)
+  g(\theta) \, dW(\theta)$.
 \end{lemma}
+
+\begin{proof}
+  \leanok
+  The density of the marginal is Tonelli's theorem. For the posterior, the kernel
+  $\eta(y) = W$ with density $p_1(\cdot, y) / p_W(y)$ has mass at most one, and
+  $(\kappa_1 \circ W) \otimes \eta$ and the law of $(y, \theta)$ under $W \otimes \kappa_1$ give the
+  same integral $\iint p_1(\theta, y) f(y, \theta) \, d\mu_1(y) \, dW(\theta)$ to every
+  $f \ge 0$: on $\{0 < p_W < \infty\}$ the factor $p_W(y)$ cancels, and $\{p_W = \infty\}$ is
+  $\mu_1$-null since $\kappa_1 \circ W$ is finite. By the uniqueness of the posterior (Mathlib),
+  $\eta = \kappa_1^\dagger W$ almost everywhere. The last claim follows on $\{p_W > 0\}$, which
+  carries $\kappa_1 \circ W$; where $p_W(y) = 0$, $p_1(\cdot, y) = 0$ $W$-almost everywhere and
+  both sides vanish. No absolute continuity $\kappa_1(\theta) \ll \kappa_1 \circ W$ and no
+  countability of the spaces is needed, unlike Mathlib's Bayes formula with Radon--Nikodym
+  derivatives of kernels.
+\end{proof}
 
 \section{Gaussian computations}
 

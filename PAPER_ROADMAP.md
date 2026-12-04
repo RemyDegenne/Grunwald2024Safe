@@ -17,7 +17,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R9 | The t-test e-variable is GROW under a logarithmic moment | exists | `ProbabilityTheory.isGreatest_iInf_eintegral_log_tTestAlt` | – | |
 | R10 | Bayes marginals over priors on a null: σ-convex, in the effective null; the GRO e-variable for Bayes mixtures and its uniqueness (Theorem 1, Corollary 2) | target | EValues 1.2 | proved | `ForLMLExplore/EValues/EffectiveSet/BayesMixture.lean`, `ForLMLExplore/EValues/Numeraire/Minimizer.lean`, `GdHK2024/Theorem1.lean`, `GdHK2024/Corollary2.lean` |
 | R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | proved | `ForLMLExplore/Probability/MonotoneLikelihoodRatio.lean`, `ForLMLExplore/EValues/Numeraire/MonotoneLikelihoodRatio.lean`, `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
-| R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | todo | `GdHK2024/Example1.lean` |
+| R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | proved | `ForLMLExplore/Probability/Kernel/Posterior.lean`, `GdHK2024/Example1.lean` |
 | R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | proved | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Theorem2.lean` |
 | R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | todo | `GdHK2024/Equation29.lean` |
 | R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | todo | `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
@@ -55,7 +55,15 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   statistic need not be measurable), `isNumeraire_div`, and the GROW statement
   `isGreatest_iInf_eintegral_log` alongside.
 - R12: EValues 4.1's likelihood ratio processes, for the Bayes mixture `κ ∘ₘ W`: the chain rule of
-  the Bayes factor through Mathlib's `posterior`.
+  the Bayes factor through Mathlib's `posterior`. As proved:
+  `ForLMLExplore/Probability/Kernel/Posterior.lean` holds Bayes' formula for a kernel with jointly
+  measurable densities with respect to an s-finite measure (`comp_eq_withDensity_lintegral` for
+  the marginal, `posterior_eq_withDensity_of_eq_withDensity` for the posterior, without the
+  absolute continuity and countability that Mathlib's `posterior_eq_withDensity` needs), and its
+  consequence `lintegral_mul_lintegral_posterior`, `μ`-almost everywhere: the marginal density
+  times a posterior expectation is the joint integral, from which Example 1 follows by
+  arithmetic. The file extends Mathlib's `Probability/Kernel/Posterior.lean` and could go there
+  directly.
 - R13: the t-test file proves its bound through private log-polar coordinates; the port makes the
   reduction public and states the infimum of the divergence over priors on the scale. As proved:
   `ForLMLExplore/EValues/ScaleFamily.lean` appends to LMLExplore's `EValues/ScaleFamily.lean` the

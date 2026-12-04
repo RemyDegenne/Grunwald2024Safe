@@ -63,10 +63,11 @@ status:
     corrected (32) proved (2026-12-04), from Gaussian computations; Proposition 3 and
     Example 4 proved (2026-12-04), through monotone likelihood ratios (ForLMLExplore); Theorem
     2 proved (2026-12-04), through the public log-polar reduction of the t-test to a scale
-    family (ForLMLExplore). 8 are sorry: the GROW, REGROW and full versions of Theorem 1,
-    Examples 1 and 2, (22), (29) and the safe t-test with minimum effect sizes. Five errors of the paper are in
-    notes/paper-errata.md (E1–E5).
-  sorry_count: 8
+    family (ForLMLExplore); Example 2 proved (2026-12-04), through the numeraire of i.i.d.
+    coins (ForLMLExplore). 7 are sorry: the GROW, REGROW and full versions of Theorem 1,
+    Example 1, (22), (29) and the safe t-test with minimum effect sizes. Five errors of the
+    paper are in notes/paper-errata.md (E1–E5).
+  sorry_count: 7
   sorry_in_definitions: 0
 
 automation:
@@ -173,7 +174,7 @@ alignment:
     - source: "ex:2 — Example 2, (14)"
       lean: "Grunwald2024Safe.example_2"
       module: "Grunwald2024Safe.GdHK2024.Example2"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: >-
         Independent Bernoulli observations with arbitrary parameters θ_i, of average in (0,

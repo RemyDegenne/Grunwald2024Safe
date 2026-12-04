@@ -85,7 +85,7 @@ density $q$ is positive $\mu$-almost everywhere.
   \label{ex:2}
   \lean{Grunwald2024Safe.example_2}
   \leanok
-  \uses{lem:numeraire}
+  \uses{lem:iid-bernoulli-evar, lem:iid-bernoulli-numeraire}
   Let $Y_i \in \{0, 1\}$, $i \in \iota$, be independent with $P(Y_i = 1) = \theta_i$, let
   $\bar\theta$ be the average of the $\theta_i$, assumed in $(0, 1)$, and let the null be the
   i.i.d.\ Bernoulli laws $P_m$, $m \in [0, 1]$. The likelihood ratio $E^*$ of the alternative to
@@ -96,13 +96,15 @@ density $q$ is positive $\mu$-almost everywhere.
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:numeraire}
-  The paper cites Turner, Ly and Grünwald. For $m \in [0, 1]$,
-  $\Exp_{P_m}[E^*] = \prod_i \bigl(m \theta_i / \bar\theta + (1 - m)(1 - \theta_i)/(1 - \bar\theta)\bigr)$
-  is log-concave in $m$, equal to one at $m = \bar\theta$, where its logarithmic derivative is
-  $\sum_i (\theta_i / \bar\theta - (1 - \theta_i)/(1 - \bar\theta)) = 0$; so it is at most one. A
-  likelihood ratio against a member of the null that is an e-variable is the numeraire
-  (Lemma~\ref{lem:numeraire}), and the duality gives the value and the minimizing prior.
+  \leanok
+  \uses{lem:iid-bernoulli-evar, lem:iid-bernoulli-numeraire}
+  The paper cites Turner, Ly and Grünwald for the reverse information projection. The likelihood
+  ratio $E^*$ is an e-variable for the i.i.d.\ laws (Lemma~\ref{lem:iid-bernoulli-evar}), whose
+  expected logarithm $\D(P_\theta \| P_{\bar\theta})$ is the largest e-power of the null
+  (Lemma~\ref{lem:iid-bernoulli-numeraire}): it is the GRO e-variable. For a prior $W$ on
+  $[0, 1]$, the Bayes marginal $P_W$ is in the effective null, so
+  $\D(P_\theta \| P_{\bar\theta}) = \sup_E \Exp_{P_\theta}[\log E] \le \D(P_\theta \| P_W)$, with
+  equality for the Dirac mass at $\bar\theta$.
 \end{proof}
 
 \begin{proposition}[{\cite[Example 3, (15)]{GdHK24}}]

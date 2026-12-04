@@ -3,9 +3,11 @@ module  -- shake: keep-all --deprecated_module: ignore
 public import Grunwald2024Safe.ForLMLExplore.EValues.EffectiveSet.BayesMixture
 public import Grunwald2024Safe.ForLMLExplore.EValues.Numeraire.Minimizer
 public import Grunwald2024Safe.ForLMLExplore.EValues.Numeraire.MonotoneLikelihoodRatio
+public import Grunwald2024Safe.ForLMLExplore.EValues.Numeraire.ProdBernoulli
 public import Grunwald2024Safe.ForLMLExplore.EValues.ScaleFamily
 public import Grunwald2024Safe.ForLMLExplore.EValues.TTest
 public import Grunwald2024Safe.ForLMLExplore.Probability.Distributions.Gaussian.Real
+public import Grunwald2024Safe.ForLMLExplore.Probability.Distributions.ProdBernoulli
 public import Grunwald2024Safe.ForLMLExplore.Probability.MonotoneLikelihoodRatio
 public import Grunwald2024Safe.GdHK2024.Corollary1
 public import Grunwald2024Safe.GdHK2024.Corollary2

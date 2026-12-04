@@ -23,7 +23,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | todo | `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
 | R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | todo | `GdHK2024/Equation22.lean` |
 | R17 | Scale families with a general null; monotone likelihood ratio of the laws of the direction (noncentral t); the safe t-test with minimum effect sizes | staged | S3 | todo | `GdHK2024/SafeTTest.lean` |
-| R18 | Independent Bernoulli observations against the i.i.d. Bernoulli null: the reverse information projection is the i.i.d. law at the average parameter (Example 2) | staged | S4 | todo | `GdHK2024/Example2.lean` |
+| R18 | Independent Bernoulli observations against the i.i.d. Bernoulli null: the reverse information projection is the i.i.d. law at the average parameter (Example 2) | staged | S4 | proved | `ForLMLExplore/Probability/Distributions/ProdBernoulli.lean`, `ForLMLExplore/EValues/Numeraire/ProdBernoulli.lean`, `GdHK2024/Example2.lean` |
 | R19 | The paper's own statements: (6), (9), the z-test Bayes factor (Example 3) and the sample size of the GROW z-test ((32)) | paper | | proved | `GdHK2024/Equation6.lean`, `GdHK2024/Equation9.lean`, `GdHK2024/Example3.lean`, `GdHK2024/Equation32.lean` |
 | R20 | Gaussian computations: the law of the sum of the coordinates under a product of Gaussian laws, and the Gaussian integral `𝔼[exp (s X - a X ^ 2 / 2)]` (for Example 3 and (32)) | staged | S5 | proved | `ForLMLExplore/Probability/Distributions/Gaussian/Real.lean` |
 
@@ -80,6 +80,16 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   law with a dependent radius (generalizing `iInf_eintegral_log_scaleAlt_le`), and the monotone
   likelihood ratio of the laws of the direction of `N(δ v, I)` in `⟨Y / ‖Y‖, v⟩` (Kruskal 1954 for
   the noncentral t-distribution).
+- R18: proved. `ForLMLExplore/Probability/Distributions/ProdBernoulli.lean` complements
+  LMLExplore's file of the same path (where a port would append it): `measurable_prodBernoulli`,
+  and the likelihood ratio of two laws of coins as the ratio of the masses of the points
+  (`rnDeriv_prodBernoulli_ae_eq`). `ForLMLExplore/EValues/Numeraire/ProdBernoulli.lean` is the
+  S4 material, next to LMLExplore's `EValues/Numeraire/ExponentialFamily.lean`: the likelihood
+  ratio against the i.i.d. law at the average `θ̄` is an e-variable for all the i.i.d. laws (a
+  product of nonnegative factors of sum `card ι`, through
+  `lintegral_prodBernoulli_div_prodBernoulli`), the numeraire of every set of i.i.d. laws
+  containing `θ̄`, with largest e-power `D(P_θ ‖ P_θ̄)`, and the reverse information projection
+  for `θ` in the open cube. The stratified version of S4 is not done.
 - R19: (6), (9), Example 3 and (32) are proved. Example 3 and (32) use Tau Ceti's Gaussian
   likelihood ratio (`gaussianPDFReal_mul_exp_div_mgf`) and cumulative distribution function
   (`measureReal_Ici_gaussianReal_eq_cdf`, `strictMono_cdf_gaussianReal`), and R20.

@@ -527,3 +527,76 @@ Gaussian laws; the other two lemmas are new.
   \leanok
   Tau Ceti.
 \end{proof}
+
+\section{Products of Bernoulli laws}
+
+The computations of Example~2. LMLExplore has the law $P_\theta$ of independent coins
+$Y_i \in \{0, 1\}$, $i \in \iota$ finite, with $P_\theta(Y_i = 1) = \theta_i$
+(\texttt{prodBernoulli}), the masses of its points and the expectation of a likelihood ratio of
+two such laws under a third (\texttt{lintegral\_prodBernoulli\_div\_prodBernoulli}). Below,
+$\bar\theta = \frac{1}{|\iota|} \sum_i \theta_i$ is the average of the parameters, and $P_m$, for
+$m \in \R$, is the i.i.d.\ law of parameter $m$.
+
+\begin{lemma}
+  \label{lem:prodbernoulli-lr}
+  \lean{ProbabilityTheory.measurable_prodBernoulli,
+    ProbabilityTheory.prodBernoulli_singleton_div_prodBernoulli_singleton,
+    ProbabilityTheory.withDensity_prodBernoulli_div, ProbabilityTheory.rnDeriv_prodBernoulli_ae_eq}
+  \leanok
+  The map $\theta \mapsto P_\theta$ is measurable. For $\psi \in [0, 1]^\iota$ and
+  $\eta \in (0, 1)^\iota$, the likelihood ratio $dP_\psi / dP_\eta$ is, $P_\eta$-almost surely,
+  $y \mapsto P_\psi(\{y\}) / P_\eta(\{y\}) = \prod_i (\psi_i / \eta_i)^{y_i}
+  ((1 - \psi_i) / (1 - \eta_i))^{1 - y_i}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The mass of each point is a continuous function of the parameters, clamped to $[0, 1]$. The
+  measure of density $y \mapsto P_\psi(\{y\}) / P_\eta(\{y\})$ with respect to $P_\eta$ gives the
+  mass $P_\psi(\{y\})$ to each point, since $P_\eta(\{y\}) > 0$, so it is $P_\psi$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:iid-bernoulli-evar}
+  \lean{ProbabilityTheory.lintegral_prodBernoulli_div_prodBernoulli_average_le_one,
+    ProbabilityTheory.isEVar_prodBernoulli_div_prodBernoulli_average}
+  \leanok
+  \uses{lem:prodbernoulli-lr}
+  For $\theta \in [0, 1]^\iota$ with $\bar\theta \in (0, 1)$, the likelihood ratio
+  $E^* = dP_\theta / dP_{\bar\theta}$ is an e-variable for the i.i.d.\ laws
+  $\{P_m : m \in \R\}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:prodbernoulli-lr}
+  As $P_m = P_{m'}$ with $m'$ the clamping of $m$ to $[0, 1]$, take $m \in [0, 1]$. Then
+  $\Exp_{P_m}[E^*] = \prod_i z_i$ with
+  $z_i = m \theta_i / \bar\theta + (1 - m)(1 - \theta_i)/(1 - \bar\theta) \ge 0$, and
+  $\sum_i z_i = m |\iota| + (1 - m) |\iota| = |\iota|$. Since $z \le e^{z - 1}$,
+  $\prod_i z_i \le e^{\sum_i (z_i - 1)} = 1$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:iid-bernoulli-numeraire}
+  \lean{ProbabilityTheory.isNumeraire_prodBernoulli_div_prodBernoulli_average,
+    ProbabilityTheory.maxEPower_prodBernoulli_average, ProbabilityTheory.ripr_prodBernoulli_average}
+  \leanok
+  \uses{lem:iid-bernoulli-evar, lem:numeraire}
+  For $\theta \in [0, 1]^\iota$ with $\bar\theta \in (0, 1)$ and a set $C \ni \bar\theta$, the
+  likelihood ratio $E^*$ is the numeraire of the null $\{P_m : m \in C\}$ under $P_\theta$, and the
+  largest e-power is $\Exp_{P_\theta}[\log E^*] = \D(P_\theta \| P_{\bar\theta})$. For
+  $\theta \in (0, 1)^\iota$, the reverse information projection of $P_\theta$ on the null is
+  $P_{\bar\theta}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:iid-bernoulli-evar, lem:numeraire}
+  $E^*$ is an e-variable (Lemma~\ref{lem:iid-bernoulli-evar}) and the likelihood ratio of
+  $P_\theta$ against the member $P_{\bar\theta}$ of the null, so it is the numeraire
+  (Lemma~\ref{lem:numeraire}). Its expected logarithm is $\D(P_\theta \| P_{\bar\theta})$, at most
+  the largest e-power, which is at most the divergence to any member of the effective null. When
+  $P_{\bar\theta} \ll P_\theta$, the reverse information projection, of density $1 / E^*$ with
+  respect to $P_\theta$, is $P_{\bar\theta}$.
+\end{proof}

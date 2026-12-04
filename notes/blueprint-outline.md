@@ -45,7 +45,7 @@ priors, §4.3); they are unnumbered in the paper and get their own Lean statemen
 |---|---|---|---|
 | `prop:1` | Proposition 1: `1/E` is a conservative p-value, `P(E ≥ 1/α) ≤ α` | `proposition_1` | proved (LMLExplore `IsEVar.isPVar_inv`, `IsEVar.measure_inv_le_le`) |
 | `eq:6` | (6): a Bayes factor against a simple null with positive density has expectation 1 | `equation_6` | proved |
-| `def:1` | Definition 1: conditional e-variables | LMLExplore `IsCondEVar` | – |
+| `def:1` | Definition 1: conditional e-variables | LMLExplore `IsCondEVar` | exists (tagged 2026-12-04) |
 | `prop:2` | Proposition 2 (1): running products of conditional e-variables are test supermartingales; (2): stopped values are e-variables, for any stopping time | `proposition_2_1`, `proposition_2_2` | proved (LMLExplore) |
 | `cor:1` | Corollary 1 (Ville–Robbins), (7) | `corollary_1` | proved (LMLExplore) |
 | `ex:1` | Example 1, (8): the posterior Bayes factor of a second batch is a conditional e-variable, and the product of the two Bayes factors is the Bayes factor of all the data | `example_1` | to prove: posterior density (Mathlib `posterior`, `rnDeriv` of `compProd`) |
@@ -99,6 +99,10 @@ ratio against a member of the null), so the chain (43) closes. Positive finite d
 ratio defined everywhere (the paper leaves `0/0` implicit). Example 4: densities
 `exp (η T - ψ(η))` with respect to `ρ`, MLR in `∑ T(y_i)` for the `n`-sample; or directly from
 LMLExplore's `isEVar_expFamily_image` and the monotonicity of the mean `ψ'`.
+As formalized, Example 4 goes through Proposition 3 only. `Example4.lean` still imports LMLExplore's
+`EValues/Numeraire/ExponentialFamily.lean`, so that `lem:expfamily-numeraire` can carry its
+`\lean` tags (`checkdecls` sees only the import closure of the library), decided in the round of
+2026-12-04.
 
 ### §4 REGROW, nuisance parameters and the t-test (`chapters/regrow.tex`)
 

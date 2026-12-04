@@ -50,6 +50,8 @@ $p_W = \int p_\theta \, dW(\theta)$ \cite[(4)]{GdHK24}.
 
 \begin{definition}[{\cite[Definition 1]{GdHK24}}]
   \label{def:1}
+  \lean{ProbabilityTheory.IsCondEVar}
+  \leanok
   Given a filtration $(\mathcal F_{(m)})_m$, an $\mathcal F_{(m-1)}$-conditional e-variable for
   $\Hcal_0$ is an $\mathcal F_{(m)}$-measurable $E_{(m)} \ge 0$ with
   $\Exp_{P}[E_{(m)} \mid \mathcal F_{(m-1)}] \le 1$ almost surely for every $P \in \Hcal_0$. In Lean this

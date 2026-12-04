@@ -1,6 +1,7 @@
 Grunwald2024Safe.priors
 Grunwald2024Safe.proposition_1
 Grunwald2024Safe.equation_6
+ProbabilityTheory.IsCondEVar
 Grunwald2024Safe.proposition_2_1
 Grunwald2024Safe.proposition_2_2
 Grunwald2024Safe.corollary_1
@@ -34,6 +35,8 @@ ProbabilityTheory.maxUtility_eq_klIntegral_ripr
 ProbabilityTheory.maxEPower_eq_iInf_klIntegral_of_isSigmaConvex
 ProbabilityTheory.IsEVar.ae_eq_numeraire_of_maxEPower_le
 ProbabilityTheory.IsNumeraire.ae_eq_of_eintegral_log_le
+ProbabilityTheory.isEVar_expFamily_image
+ProbabilityTheory.isNumeraire_expFamily_image
 ProbabilityTheory.isGreatest_iInf_eintegral_log_tTestAlt
 ProbabilityTheory.klDiv_bind_scaleAlt_le
 MeasureTheory.IsSigmaConvex.image_comp

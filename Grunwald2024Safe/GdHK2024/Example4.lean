@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import Grunwald2024Safe.GdHK2024.Proposition3
+public import LMLExplore.EValues.Numeraire.ExponentialFamily
 public import LMLExplore.Probability.Distributions.ExponentialFamily.Basic
 public import Statlib.Divergence.KullbackLeibler.CondKL
 public import Statlib.ForMathlib.MeasureTheory.Measure.Decomposition.RNDerivProd
@@ -23,6 +24,12 @@ finite, with a monotone likelihood ratio in `∑ T(y_i)`
 (`ProbabilityTheory.hasMonotoneLikelihoodRatio_ofReal_exp`), so Proposition 3 applies; the value
 `D(ρ_{η⁺}^n ‖ ρ_{η⁻}^n)` is `n D(ρ_{η⁺} ‖ ρ_{η⁻})` by tensorization. The zero measure `ρ`, for
 which the family is not one of probability measures, is a junk case treated apart.
+
+For one observation, LMLExplore proves directly, by the convexity of `ψ`, that the likelihood ratio
+is an e-variable and the numeraire of the one-sided null
+(`ProbabilityTheory.isEVar_expFamily_image`, `ProbabilityTheory.isNumeraire_expFamily_image`);
+this file imports them for the blueprint, which cites them, but the proof of `example_4` goes
+through Proposition 3 and does not use them.
 
 ## Main statements
 

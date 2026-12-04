@@ -426,9 +426,86 @@ $W_1^*$ to the other priors, where the divergence from $P_{W_1^*}$ is $o(t)$.
 
 \begin{lemma}
   \label{lem:compensation}
-  For a prior $W$ with $\Exp_{W}[\D(P_\theta \| P_0)] < \infty$,
+  \lean{InformationTheory.lintegral_klDiv_eq_lintegral_klDiv_comp_add,
+    InformationTheory.lintegral_klDiv_comp_le_lintegral_klDiv}
+  \leanok
+  Let $\kappa$ be a Markov kernel whose source is countable or whose target is countably
+  generated, $P_\theta = \kappa_\theta$, $W$ a probability measure, $P_W = \kappa \circ W$ its
+  Bayes marginal and $\xi$ a finite measure. Then
+  \[
+    \Exp_{\theta \sim W}[\D(P_\theta \| \xi)] = \Exp_{\theta \sim W}[\D(P_\theta \| P_W)]
+    + \D(P_W \| \xi),
+  \]
+  so the Bayes marginal minimizes the average divergence. In particular, for a probability
+  measure $P_0$ with $\Exp_{W}[\D(P_\theta \| P_0)] < \infty$,
   $\D(P_W \| P_0) - \Exp_{W}[\D(P_\theta \| P_0)] = -\Exp_{W}[\D(P_\theta \| P_W)]$.
 \end{lemma}
+
+\begin{proof}
+  \leanok
+  The left-hand side is the divergence from $W \otimes \kappa$ to $W \times \xi$, and
+  $\Exp_W[\D(P_\theta \| P_W)]$ the divergence from $W \otimes \kappa$ to $W \times P_W$ (Tau
+  Ceti's \texttt{klDiv\_compProd\_right}). Since the second marginal of $W \otimes \kappa$ is
+  $P_W$, Statlib's chain rule $\D(\rho \| W \times \xi) = \D(\rho_2 \| \xi)
+  + \D(\rho \| W \times \rho_2)$, for $\rho = W \otimes \kappa$, concludes.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:capacity-first-order}
+  \lean{InformationTheory.lintegral_klDiv_comp_le_of_forall_le,
+    InformationTheory.klDiv_comp_le_lintegral_of_forall_le,
+    InformationTheory.lintegral_klDiv_comp_smul_add_dirac_le}
+  \leanok
+  \uses{lem:compensation, lem:kl-mixture-small}
+  With $\kappa$ as in Lemma~\ref{lem:compensation}, let
+  $I(W) = \Exp_{\theta \sim W}[\D(P_\theta \| P_W)]$ for a probability measure $W$. Let $W$ and
+  $W'$ be probability measures with $\Exp_{\theta \sim W'}[\D(P_\theta \| P_W)] < \infty$. If
+  $I((1 - t) W + t W') \le I(W)$ for every $t \in (0, 1)$, then
+  $\Exp_{\theta \sim W'}[\D(P_\theta \| P_W)] \le I(W)$. In particular, if $W$ maximizes $I$ over
+  the priors on a measurable set $\Theta_1$, then $\D(P_\theta \| P_W) \le I(W)$ for every
+  $\theta \in \Theta_1$ with $\D(P_\theta \| P_W) < \infty$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:compensation, lem:kl-mixture-small}
+  Let $Q = P_W$, $C = I(W)$ and $D = \Exp_{W'}[\D(P_\theta \| Q)]$; we may assume $C < \infty$.
+  By Lemma~\ref{lem:compensation} at $W'$ and $\xi = Q$, $\D(P_{W'} \| Q) \le D < \infty$. For
+  $t \in (0, 1)$, the Bayes marginal of $W_t = (1 - t) W + t W'$ is
+  $Q_t = (1 - t) Q + t P_{W'}$, and Lemma~\ref{lem:compensation} at $W_t$ and $\xi = Q$ gives
+  $(1 - t) C + t D = I(W_t) + \D(Q_t \| Q) \le C + \D(Q_t \| Q)$. So
+  $D \le C + \D(Q_t \| Q) / t$, which tends to $C$ (Lemma~\ref{lem:kl-mixture-small}). For the
+  second claim, take for $W'$ the Dirac mass at $\theta$: the $W_t$ are priors on $\Theta_1$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 13.1.1]{CT}}, redundancy--capacity]
+  \label{lem:redundancy-capacity}
+  \lean{InformationTheory.lintegral_klDiv_comp_le_iSup_klDiv,
+    InformationTheory.iSup_klDiv_comp_eq_lintegral,
+    InformationTheory.iInf_iSup_klDiv_eq_lintegral}
+  \leanok
+  \uses{lem:compensation, lem:capacity-first-order}
+  With $\kappa$ and $I$ as in Lemma~\ref{lem:capacity-first-order}, let $W$ be a prior on a
+  measurable set $\Theta_1$ that maximizes $I$ over the priors on $\Theta_1$, with
+  $\D(P_\theta \| P_W) < \infty$ for every $\theta \in \Theta_1$. Then
+  \[
+    \sup_{\theta \in \Theta_1} \D(P_\theta \| P_W) = I(W)
+    = \inf_{\xi} \sup_{\theta \in \Theta_1} \D(P_\theta \| \xi),
+  \]
+  the infimum over the probability measures $\xi$. Moreover
+  $I(W') \le \sup_{\theta \in \Theta_1} \D(P_\theta \| \xi)$ for every prior $W'$ on $\Theta_1$
+  and every finite measure $\xi$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:compensation, lem:capacity-first-order}
+  By Lemma~\ref{lem:compensation},
+  $I(W') \le \Exp_{\theta \sim W'}[\D(P_\theta \| \xi)] \le \sup_{\theta \in \Theta_1}
+  \D(P_\theta \| \xi)$. With $W' = W$ and $\xi = P_W$, and Lemma~\ref{lem:capacity-first-order}
+  for the converse inequality, $\sup_{\theta \in \Theta_1} \D(P_\theta \| P_W) = I(W)$, which is
+  then the infimum over $\xi$.
+\end{proof}
 
 \section{The t-test and Bayesian updating}
 

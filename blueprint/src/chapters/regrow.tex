@@ -48,7 +48,7 @@ $\sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))$.
   \label{eq:22}
   \lean{Grunwald2024Safe.equation_22}
   \leanok
-  \uses{thm:1-regrow, eq:9, lem:compensation}
+  \uses{thm:1-regrow}
   For a simple null $\{P_{\theta_0}\}$ and the offset $f(\theta) = \D(P_\theta \| P_{\theta_0})$,
   bounded on $\Theta_1$, under the hypotheses of Theorem~\ref{thm:1-regrow},
   \[
@@ -60,13 +60,21 @@ $\sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))$.
 \end{proposition}
 
 \begin{proof}
-  \uses{thm:1-regrow, eq:9, lem:compensation}
-  By (9), the e-variables are the $q / p_{\theta_0}$, and
-  $\Exp_{P_\theta}[\log (q / p_{\theta_0})] - f(\theta) = -\D(P_\theta \| q)$. Taking negatives in (20)
-  gives the first equality. The value $\D(P_{W_1^*} \| P_{\theta_0}) - f(W_1^*)$ is
-  $-\Exp_{W_1^*}[\D(P_\theta \| P_{W_1^*})]$ by the compensation identity
-  (Lemma~\ref{lem:compensation}), and by the same identity $W_1^*$ maximizes
-  $\Exp_{W_1}[\D(P_\theta \| P_{W_1})]$.
+  \leanok
+  \uses{lem:compensation, lem:redundancy-capacity, lem:kl-mixture-finite}
+  The paper reads (22) off (20): by (9), the e-variables are the $q / p_{\theta_0}$, and
+  $\Exp_{P_\theta}[\log (q / p_{\theta_0})] - f(\theta) = -\D(P_\theta \| q)$. The Lean proof goes
+  directly through the redundancy--capacity theorem. Since $f$ is bounded on $\Theta_1$, the
+  compensation identity (Lemma~\ref{lem:compensation}) with $P_0 = P_{\theta_0}$ shows that the
+  criterion $\D(P_{W_1} \| P_{\theta_0}) - f(W_1)$ is $-\Exp_{W_1}[\D(P_\theta \| P_{W_1})]$
+  for every prior $W_1$ on $\Theta_1$, so $W_1^*$ maximizes the mutual information. The
+  divergences $\D(P_\theta \| P_{W_1^*})$, $\theta \in \Theta_1$, are finite
+  (Lemma~\ref{lem:kl-mixture-finite}), and Lemma~\ref{lem:redundancy-capacity} gives
+  $\sup_{\theta \in \Theta_1} \D(P_\theta \| P_{W_1^*}) = \Exp_{W_1^*}[\D(P_\theta \| P_{W_1^*})]$.
+  For a sub-probability measure $q$, $\Exp_{P_\theta}[\log (p_\theta / q)]$ is at least
+  $\Exp_{P_\theta}[\log (p_\theta / q)] + q(\mathcal{Y}) - 1$, the divergence of finite measures
+  to which the lower bound of Lemma~\ref{lem:redundancy-capacity} applies. The full support of the $P_\theta$ and the
+  $\sigma$-finiteness of $\mu$ are not used.
 \end{proof}
 
 \begin{theorem}[{\cite[Theorem 1, full generality, (25)--(27)]{GdHK24}}, corrected]

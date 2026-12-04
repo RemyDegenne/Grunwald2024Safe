@@ -21,7 +21,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | proved | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Theorem2.lean` |
 | R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | proved | `ForLMLExplore/MeasureTheory/Constructions/HaarToSphere.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Equation29.lean` |
 | R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | proved | `ForLMLExplore/InformationTheory/KullbackLeibler/MixtureSegment.lean`, `ForLMLExplore/EValues/Numeraire/Minimax.lean`, `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
-| R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | todo | `GdHK2024/Equation22.lean` |
+| R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | proved | `ForLMLExplore/InformationTheory/KullbackLeibler/RedundancyCapacity.lean`, `GdHK2024/Equation22.lean` |
 | R17 | Scale families with a general null; monotone likelihood ratio of the laws of the direction (noncentral t); the safe t-test with minimum effect sizes | staged | S3 | todo | `GdHK2024/SafeTTest.lean` |
 | R18 | Independent Bernoulli observations against the i.i.d. Bernoulli null: the reverse information projection is the i.i.d. law at the average parameter (Example 2) | staged | S4 | proved | `ForLMLExplore/Probability/Distributions/ProdBernoulli.lean`, `ForLMLExplore/EValues/Numeraire/ProdBernoulli.lean`, `GdHK2024/Example2.lean` |
 | R19 | The paper's own statements: (6), (9), the z-test Bayes factor (Example 3) and the sample size of the GROW z-test ((32)) | paper | | proved | `GdHK2024/Equation6.lean`, `GdHK2024/Equation9.lean`, `GdHK2024/Example3.lean`, `GdHK2024/Equation32.lean` |
@@ -119,6 +119,18 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   `LMLExplore/MeasureTheory/Integral/EReal.lean`). The port to S1 should state the GROW theorem
   for any set of priors closed under the segments towards Dirac masses, or towards the priors at
   finite divergence, as in the corrected full version.
+- R16: proved. `ForLMLExplore/InformationTheory/KullbackLeibler/RedundancyCapacity.lean` is the
+  S2 material, for any Markov kernel into a countably generated space (or from a countable one),
+  with the mutual information written `∫ KL(κ a ‖ κ ∘ₘ W) dW(a)` (Statlib's `mutualInfo (W ⊗ₘ κ)`):
+  the compensation identity for any finite measure `ξ`
+  (`lintegral_klDiv_eq_lintegral_klDiv_comp_add`, from Statlib's `klDiv_prod_eq_klDiv_snd_add`
+  and Tau Ceti's `klDiv_compProd_right`), the first-order condition of a maximizer of the mutual
+  information along a segment of priors (`lintegral_klDiv_comp_le_of_forall_le`, through
+  `tendsto_klDiv_smul_add_smul_div` of R15), the bound of the mutual information of a prior on `s`
+  by the worst-case divergence to any finite measure, and the redundancy–capacity theorem
+  (`iSup_klDiv_comp_eq_lintegral`, `iInf_iSup_klDiv_eq_lintegral`) when a prior attains the
+  capacity and the divergences to its Bayes marginal are finite. (22) follows directly, without
+  the REGROW theorem: the criterion that `W₁*` minimizes is minus the mutual information.
 - R17: the safe t-test needs LMLExplore's scale-family bound for a null that is itself a shifted
   law with a dependent radius (generalizing `iInf_eintegral_log_scaleAlt_le`), and the monotone
   likelihood ratio of the laws of the direction of `N(δ v, I)` in `⟨Y / ‖Y‖, v⟩` (Kruskal 1954 for

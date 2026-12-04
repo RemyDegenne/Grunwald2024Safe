@@ -70,10 +70,11 @@ status:
     proved (2026-12-04), through the density of the direction and the mixture of a scale family
     over the right Haar measure (ForLMLExplore); the full version of Theorem 1, false as
     frozen (E6), restated with finite divergences between the Bayes marginals on the user's
-    decision and proved (2026-12-04). 2 are sorry: (22) and the safe t-test with minimum
-    effect sizes. Six errors of the paper are in notes/paper-errata.md
+    decision and proved (2026-12-04); (22) proved (2026-12-04), through the compensation
+    identity and the redundancy–capacity theorem (ForLMLExplore). 1 is sorry: the safe t-test
+    with minimum effect sizes. Six errors of the paper are in notes/paper-errata.md
     (E1–E6).
-  sorry_count: 2
+  sorry_count: 1
   sorry_in_definitions: 0
 
 automation:
@@ -232,7 +233,7 @@ alignment:
     - source: "eq:22 — (22)"
       lean: "Grunwald2024Safe.equation_22"
       module: "Grunwald2024Safe.GdHK2024.Equation22"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: >-
         Under the hypotheses of the further generalisation for the simple null and the

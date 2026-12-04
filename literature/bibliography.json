@@ -36,5 +36,21 @@
     },
     "identifiers": {"arxiv": "2410.23614"},
     "version": "v6"
+  },
+  "CT": {
+    "uri": "https://doi.org/10.1002/047174882X",
+    "citation": {
+      "id": "CT",
+      "type": "book",
+      "title": "Elements of Information Theory",
+      "edition": "2",
+      "author": [
+        {"family": "Cover", "given": "Thomas M."},
+        {"family": "Thomas", "given": "Joy A."}
+      ],
+      "publisher": "Wiley",
+      "DOI": "10.1002/047174882X",
+      "issued": {"date-parts": [[2006]]}
+    }
   }
 }

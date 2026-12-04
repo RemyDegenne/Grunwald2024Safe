@@ -15,7 +15,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R7 | Log-optimal e-variables are the numeraire, finite case | exists | `ProbabilityTheory.IsEVar.ae_eq_numeraire_of_maxEPower_le` | – | |
 | R8 | Exponential families: the boundary likelihood ratio is the numeraire of a one-sided null | exists | `ProbabilityTheory.isNumeraire_expFamily_image` | – | |
 | R9 | The t-test e-variable is GROW under a logarithmic moment | exists | `ProbabilityTheory.isGreatest_iInf_eintegral_log_tTestAlt` | – | |
-| R10 | Bayes marginals over priors on a null: σ-convex, in the effective null; the GRO e-variable for Bayes mixtures and its uniqueness (Theorem 1, Corollary 2) | target | EValues 1.2 | todo | `GdHK2024/Theorem1.lean`, `GdHK2024/Corollary2.lean` |
+| R10 | Bayes marginals over priors on a null: σ-convex, in the effective null; the GRO e-variable for Bayes mixtures and its uniqueness (Theorem 1, Corollary 2) | target | EValues 1.2 | proved | `ForLMLExplore/EValues/EffectiveSet/BayesMixture.lean`, `ForLMLExplore/EValues/Numeraire/Minimizer.lean`, `GdHK2024/Theorem1.lean`, `GdHK2024/Corollary2.lean` |
 | R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | todo | `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
 | R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | todo | `GdHK2024/Example1.lean` |
 | R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | todo | `GdHK2024/Theorem2.lean` |
@@ -34,6 +34,14 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   σ-convexity of the Bayes marginals of a kernel over the priors on a measurable set, their
   membership in the effective null, and the uniqueness of the minimizer of `klIntegral Q ·` over a
   convex set (on the support of `Q`). State them for any Markov kernel, not only for densities.
+  As proved: `BayesMixture.lean` holds the σ-convexity (`IsSigmaConvex.image_comp`, for any
+  kernel and any σ-convex set of priors) and `maxEPower_image_eq_iInf_klIntegral_comp`;
+  `Minimizer.lean` holds the uniqueness of the reverse information projection among the minimizers
+  of `klIntegral Q ·` over the effective null (`ripr_eq_of_klIntegral_le_maxEPower`, through the
+  numeraire of the simple null `{R}`, without convexity), the a.s. finiteness of e-variables under
+  a finite largest e-power, and the identification of the reverse information projection by a
+  likelihood ratio that is an e-variable (Corollary 2). The last two fit next to LMLExplore's
+  `ripr_eq_of_isEVar_rnDeriv` in `LMLExplore/EValues/Numeraire.lean`.
 - R11: EValues 1.2 asks for "families with a monotone likelihood ratio, whose likelihood ratio of
   `θ'` to `θ₀ ≤ θ'` is the numeraire of `{P θ | θ ≤ θ₀}` under `P θ'` [RW, Proposition 2.18]". The
   port should define the monotone likelihood ratio for densities with respect to a σ-finite

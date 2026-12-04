@@ -74,6 +74,8 @@ goes to \texttt{ForLMLExplore/}.
 
 \begin{lemma}
   \label{lem:sigma-convex-duality}
+  \lean{ProbabilityTheory.maxEPower_eq_iInf_klIntegral_of_isSigmaConvex}
+  \leanok
   For a null of measures of mass at most one dominated by a $\sigma$-finite measure, and a
   $\sigma$-convex set $\mathcal C$ between the null and its effective null, the largest e-power under
   $Q$ is $\inf_{m \in \mathcal C} \D(Q \| m)$: LMLExplore's
@@ -82,6 +84,9 @@ goes to \texttt{ForLMLExplore/}.
 
 \begin{lemma}
   \label{lem:log-optimal-unique}
+  \lean{ProbabilityTheory.IsEVar.ae_eq_numeraire_of_maxEPower_le,
+    ProbabilityTheory.IsNumeraire.ae_eq_of_eintegral_log_le}
+  \leanok
   An e-variable whose expected logarithm under a finite $Q$ is at least the largest e-power, when
   this is finite, is $Q$-almost surely the numeraire: LMLExplore's
   \texttt{IsEVar.ae\_eq\_numeraire\_of\_maxEPower\_le}.
@@ -127,23 +132,107 @@ goes to \texttt{ForLMLExplore/}.
 
 \begin{lemma}
   \label{lem:bayes-mixtures}
+  \lean{MeasureTheory.IsSigmaConvex.image_comp,
+    MeasureTheory.isSigmaConvex_setOf_isProbabilityMeasure_measure_eq_zero,
+    ProbabilityTheory.comp_mem_effectiveSet_image}
+  \leanok
   \uses{def:priors}
-  For a Markov kernel $\kappa$ and a measurable $\Theta_0$, the Bayes marginals $\kappa \circ W$ of
+  For a kernel $\kappa$ and a measurable $\Theta_0$, the Bayes marginals $\kappa \circ W$ of
   the priors $W$ on $\Theta_0$ form a $\sigma$-convex set that contains $\kappa(\Theta_0)$ (Dirac
   priors) and lies in the effective null of $\kappa(\Theta_0)$: every e-variable $E$ has
   $\int E \, d(\kappa \circ W) = \int \int E \, d\kappa_\theta \, dW(\theta) \le 1$.
 \end{lemma}
 
+\begin{proof}
+  \leanok
+  The priors on $\Theta_0$ are the probability measures that vanish on $\Theta_0^c$, a
+  $\sigma$-convex set, and $W \mapsto \kappa \circ W$ commutes with countable sums and with scalar
+  multiplication, so the image of a $\sigma$-convex set is $\sigma$-convex. For
+  $\theta \in \Theta_0$, the Dirac mass at $\theta$ is a prior on $\Theta_0$ with
+  $\kappa \circ \delta_\theta = \kappa_\theta$. The bound on $\int E \, d(\kappa \circ W)$ is
+  LMLExplore's \texttt{comp\_mem\_effectiveSet}.
+\end{proof}
+
 \begin{lemma}
-  \label{lem:kl-min-unique}
-  For a probability measure $Q$ and a convex set $\mathcal C$ of finite measures, two members of
-  $\mathcal C$ at which $\D(Q \| \cdot)$ attains a finite minimum have equal densities $Q$-almost
-  everywhere.
+  \label{lem:bayes-duality}
+  \lean{ProbabilityTheory.maxEPower_image_eq_iInf_klIntegral_comp}
+  \leanok
+  \uses{lem:bayes-mixtures, lem:sigma-convex-duality}
+  If moreover the $\kappa_\theta$, $\theta \in \Theta_0$, have mass at most one and are absolutely
+  continuous with respect to a $\sigma$-finite measure $\mu$, then for every probability measure
+  $Q$,
+  \[
+    \sup_{E \in \Ecal(\Theta_0)} \Exp_{Q}[\log E] = \inf_{W \in \Wcal(\Theta_0)} \D(Q \| P_W).
+  \]
 \end{lemma}
 
 \begin{proof}
-  $\D(Q \| \tfrac12(P + P')) < \tfrac12 \D(Q \| P) + \tfrac12 \D(Q \| P')$ unless
-  $dP/dQ = dP'/dQ$ $Q$-almost everywhere, by strict concavity of the logarithm.
+  \leanok
+  \uses{lem:bayes-mixtures, lem:sigma-convex-duality}
+  Lemma~\ref{lem:sigma-convex-duality}, for the $\sigma$-convex set of
+  Lemma~\ref{lem:bayes-mixtures}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:evar-finite}
+  \lean{ProbabilityTheory.IsEVar.ae_ne_top_of_maxEPower_ne_top}
+  \leanok
+  \uses{lem:numeraire}
+  For a null of measures of mass at most one and a finite measure $Q$ under which the largest
+  e-power is finite, every e-variable is $Q$-almost surely finite.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:numeraire}
+  The numeraire $N$ has a finite expected logarithm, so it is $Q$-almost surely finite, and every
+  e-variable $E$ has $\Exp_{Q}[E / N] \le Q(\Omega) < \infty$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:kl-min-unique}
+  \lean{ProbabilityTheory.eintegral_log_rnDeriv_eq_klIntegral,
+    ProbabilityTheory.ripr_eq_of_klIntegral_le_maxEPower}
+  \leanok
+  \uses{lem:numeraire, lem:log-optimal-unique}
+  Let $Q$ be a probability measure under which the largest e-power of a null of measures of mass at
+  most one is finite. A member $R \ll Q$ of the effective null with
+  $\D(Q \| R) \le \sup_E \Exp_{Q}[\log E]$, that is, a minimizer of $\D(Q \| \cdot)$ over the
+  effective null, is the reverse information projection of $Q$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:numeraire, lem:log-optimal-unique}
+  Since $R$ is in the effective null, the numeraire $N$ of the null is an e-variable for the simple
+  null $\{R\}$, whose numeraire is the likelihood ratio $dQ/dR$, with expected logarithm
+  $\D(Q \| R) \le \Exp_{Q}[\log N]$. So $N = dQ/dR$ $Q$-almost surely
+  (Lemma~\ref{lem:log-optimal-unique}), and the reverse information projection, of density $1/N$
+  with respect to $Q$, is $R$. This replaces the strict convexity argument for the uniqueness of
+  the minimizer.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:ripr-likelihood-ratio}
+  \lean{ProbabilityTheory.absolutelyContinuous_of_isEVar_div_rnDeriv,
+    ProbabilityTheory.ripr_eq_of_isEVar_div_rnDeriv}
+  \leanok
+  \uses{lem:evar-finite, lem:log-optimal-unique}
+  Let $Q$ be a probability measure with density $q$ with respect to a $\sigma$-finite measure
+  $\mu \ll Q$, under which the largest e-power of a null of measures of mass at most one is finite.
+  Let $R \ll \mu$ be a finite measure with density $r$ and
+  $\D(Q \| R) \ge \sup_E \Exp_{Q}[\log E]$, for instance a member of the effective null. If
+  $q / r$ is an e-variable, then $Q \ll R$ and $R$ is the reverse information projection of $Q$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:evar-finite, lem:log-optimal-unique}
+  By Lemma~\ref{lem:evar-finite}, $q / r$ is $Q$-almost surely finite, so $r$ is positive
+  $\mu$-almost everywhere and $Q \ll \mu \ll R$. Then $q / r = dQ/dR$ $Q$-almost surely, with
+  expected logarithm $\D(Q \| R) \ge \sup_E \Exp_{Q}[\log E]$: it is the numeraire
+  (Lemma~\ref{lem:log-optimal-unique}), and the reverse information projection, of density
+  $r / q$ with respect to $Q$, is $R$.
 \end{proof}
 
 \section{Monotone likelihood ratios}

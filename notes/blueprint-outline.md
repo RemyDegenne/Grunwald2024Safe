@@ -70,10 +70,14 @@ Proof route of Theorem 1 (from LMLExplore, not from Li's thesis):
    `Q ~ μ`; Statlib's `maxUtility_eq_klIntegral_ripr` gives `D(Q ‖ P₀*)`.
 4. Uniqueness: LMLExplore's `IsEVar.ae_eq_numeraire_of_maxEPower_le` (finite value), then
    `Q`-a.s. to `μ`-a.e. by `μ ≪ Q`.
-5. Attained minimum: strict convexity of `klIntegral Q ·` on the effective null (both minimizers
-   are `≪ μ ~ Q`), `lem:kl-min-unique`.
-Corollary 2: an e-variable `q / p_{W₀}` has `E_Q log = D(Q ‖ P_{W₀}) ≥ inf = sup`, hence is GRO,
-hence `= E*` (`thm:1` uniqueness), hence `p_{W₀} = p₀*` `μ`-a.e.
+5. Attained minimum: `lem:kl-min-unique`. As formalized (round of 2026-12-04), not by strict
+   convexity: the numeraire of the null is an e-variable for `{P_{W₀*}}` attaining its largest
+   e-power, so it is `dQ/dP_{W₀*}`, and `P₀* = Q.withDensity N⁻¹ = P_{W₀*}`
+   (`ripr_eq_of_klIntegral_le_maxEPower`).
+Corollary 2: an e-variable `q / p_{W₀}` is `Q`-a.s. finite (`lem:evar-finite`), so `Q ≪ P_{W₀}`;
+it is then `dQ/dP_{W₀}` with `E_Q log = D(Q ‖ P_{W₀}) ≥ sup`, hence the numeraire, and
+`P_{W₀} = P₀*` (`lem:ripr-likelihood-ratio`, `ripr_eq_of_isEVar_div_rnDeriv`). As formalized,
+the corollary does not go through `thm:1`.
 
 Example 2 proof: for every `m ∈ [0, 1]`, `E_m [E*] = ∏_i (m θ_i / θ̄ + (1 - m)(1 - θ_i)/(1 - θ̄))`,
 log-concave in `m`, equal to 1 with zero derivative at `m = θ̄`, so `≤ 1`; then `E*` is a likelihood
@@ -167,8 +171,9 @@ Already in LMLExplore or Statlib (used, not restated): `IsEVar.isPVar_inv`,
 
 New, library-shaped (to `ForLMLExplore/`), with their labels:
 - `lem:bayes-mixtures` — Bayes marginals of priors on `Θ₀` are a σ-convex part of the effective null.
-- `lem:kl-min-unique` — uniqueness of the minimizer of `klIntegral Q ·` over a convex set when the
-  minimum is finite (on `Q`'s support).
+- `lem:kl-min-unique` — uniqueness of the minimizer of `klIntegral Q ·` over the effective null
+  when the minimum is finite (among the members `≪ Q`); with `lem:bayes-duality`,
+  `lem:evar-finite` and `lem:ripr-likelihood-ratio`, added in the round of 2026-12-04.
 - `lem:mlr-dominance` — MLR implies stochastic dominance, for `[0,∞]` and `[-∞,∞]`-valued
   nondecreasing functions of the statistic.
 - `lem:kl-mixture-finite`, `lem:kl-mixture-small` — `D(P ‖ ∫ P_θ' dW)` finite under pointwise

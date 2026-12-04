@@ -57,11 +57,13 @@ status:
     Phase 1 done (2026-12-04): 22 headline statements, listed in alignment.statements with
     their Lean names and blueprint labels, agent-reviewed, with comparator challenges. 7
     follow from LMLExplore and are proved: Propositions 1 and 2, Corollary 1, (6), (9) and
-    the GROW property of the t-test e-variable (theorem_2_grow). 15 are sorry: Theorem 1 in
-    its four versions and Corollary 2, Proposition 3, Examples 1–4, (22), (29), Theorem 2,
+    the GROW property of the t-test e-variable (theorem_2_grow). Phase 2: Theorem 1 and
+    Corollary 2 proved (2026-12-04), from the σ-convexity of the Bayes marginals and the
+    uniqueness of the reverse information projection (ForLMLExplore). 13 are sorry: the GROW,
+    REGROW and full versions of Theorem 1, Proposition 3, Examples 1–4, (22), (29), Theorem 2,
     the safe t-test with minimum effect sizes and the corrected (32). Five errors of the
     paper are in notes/paper-errata.md (E1–E5).
-  sorry_count: 15
+  sorry_count: 13
   sorry_in_definitions: 0
 
 automation:
@@ -152,7 +154,7 @@ alignment:
     - source: "thm:1 — Theorem 1"
       lean: "Grunwald2024Safe.theorem_1"
       module: "Grunwald2024Safe.GdHK2024.Theorem1"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: >-
         Essential uniqueness is stated μ-almost everywhere, which implies the paper's P_θ-
@@ -160,7 +162,7 @@ alignment:
     - source: "cor:2 — Corollary 2"
       lean: "Grunwald2024Safe.corollary_2"
       module: "Grunwald2024Safe.GdHK2024.Corollary2"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: >-
         Concludes equality of the Bayes marginals as measures, which implies essential

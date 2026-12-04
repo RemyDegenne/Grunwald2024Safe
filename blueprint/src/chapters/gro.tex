@@ -24,8 +24,8 @@ density $q$ is positive $\mu$-almost everywhere.
   \label{thm:1}
   \lean{Grunwald2024Safe.theorem_1}
   \leanok
-  \uses{def:priors, lem:bayes-mixtures, lem:numeraire, lem:sigma-convex-duality,
-    lem:log-optimal-unique, lem:kl-min-unique}
+  \uses{def:priors, lem:bayes-duality, lem:numeraire, lem:evar-finite, lem:log-optimal-unique,
+    lem:kl-min-unique}
   Let $Q$ be a probability measure with full support and density $q$, and assume
   $\inf_{W_0 \in \Wcal(\Theta_0)} \D(Q \| P_{W_0}) < \infty$. Then there is a sub-probability
   measure $P_0^*$ with density $p_0^*$ such that $E^* = q / p_0^*$ is an e-variable (10), and,
@@ -38,20 +38,22 @@ density $q$ is positive $\mu$-almost everywhere.
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:bayes-mixtures, lem:numeraire, lem:sigma-convex-duality, lem:log-optimal-unique,
+  \leanok
+  \uses{def:priors, lem:bayes-duality, lem:numeraire, lem:evar-finite, lem:log-optimal-unique,
     lem:kl-min-unique}
   The paper relies on the reverse information projection of Li's thesis. Here: take $P_0^*$ to be
-  Statlib's reverse information projection of $Q$ on $\Hcal_0$ and $E^*$ the numeraire
-  (Lemma~\ref{lem:numeraire}); since $Q$ and $\mu$ are equivalent, $q / p_0^*$ is the numeraire
-  $\mu$-almost everywhere, hence an e-variable, with
-  $\Exp_{Q}[\log E^*] = \sup_E \Exp_{Q}[\log E] = \D(Q \| P_0^*)$. The Bayes marginals of the priors
-  on $\Theta_0$ form a $\sigma$-convex set between $\Hcal_0$ and its effective null
-  (Lemma~\ref{lem:bayes-mixtures}), so the largest e-power is the infimum of the divergence over
-  them (Lemma~\ref{lem:sigma-convex-duality}). Essential uniqueness: an e-variable with the same
-  finite expected logarithm is the numeraire $Q$-almost surely (Lemma~\ref{lem:log-optimal-unique}),
-  hence $\mu$-almost everywhere. If $P_{W_0^*}$ attains the infimum, it and $P_0^*$ both minimize the
-  strictly convex $\D(Q \| \cdot)$ over the effective null (Lemma~\ref{lem:kl-min-unique}), and they
-  are absolutely continuous with respect to $\mu$, which is equivalent to $Q$.
+  Statlib's reverse information projection of $Q$ on $\Hcal_0$, and $N$ the numeraire
+  (Lemma~\ref{lem:numeraire}). The largest e-power $\Exp_{Q}[\log N] = \D(Q \| P_0^*)$ is
+  $\inf_W \D(Q \| P_W)$ (Lemma~\ref{lem:bayes-duality}), finite by assumption, so $N$ is
+  $Q$-almost surely finite (Lemma~\ref{lem:evar-finite}) and $Q \ll P_0^*$. Then
+  $q / p_0^* = dQ/dP_0^* = N$ $Q$-almost surely, hence $\mu$-almost everywhere since $\mu \ll Q$,
+  and $P_\theta$-almost surely for every $\theta$: $E^*$ is an e-variable with
+  $\Exp_{Q}[\log E^*] = \sup_E \Exp_{Q}[\log E]$. Essential uniqueness: an e-variable with the
+  same finite expected logarithm is the numeraire $Q$-almost surely
+  (Lemma~\ref{lem:log-optimal-unique}), hence $\mu$-almost everywhere. If $P_{W_0^*}$ attains the
+  infimum, it is a member of the effective null (Lemma~\ref{lem:bayes-mixtures}), absolutely
+  continuous with respect to $\mu$ and so to $Q$, that minimizes $\D(Q \| \cdot)$: it is $P_0^*$
+  (Lemma~\ref{lem:kl-min-unique}).
 \end{proof}
 
 \begin{corollary}[{\cite[Corollary 2]{GdHK24}}]
@@ -67,11 +69,16 @@ density $q$ is positive $\mu$-almost everywhere.
 \end{corollary}
 
 \begin{proof}
-  \uses{thm:1}
-  $\Exp_{Q}[\log (q / p_{W_0})] = \D(Q \| P_{W_0}) \ge \inf_W \D(Q \| P_W) = \sup_E \Exp_{Q}[\log E]$,
-  so $q / p_{W_0}$ is GRO and equals $E^*$ essentially (Theorem~\ref{thm:1}); since $q$ is positive
-  and finite $\mu$-almost everywhere, $p_{W_0} = p_0^*$ $\mu$-almost everywhere. The same argument
-  applies to any prior attaining the minimum, and to any prior whose Bayes factor is an e-variable.
+  \leanok
+  \uses{lem:bayes-mixtures, lem:bayes-duality, lem:kl-min-unique, lem:ripr-likelihood-ratio}
+  Every Bayes marginal $P_W$ is in the effective null (Lemma~\ref{lem:bayes-mixtures}), so
+  $\D(Q \| P_W) \ge \sup_E \Exp_{Q}[\log E]$, which is finite (Lemma~\ref{lem:bayes-duality}).
+  So a prior $W$ whose Bayes factor $q / p_W$ is an e-variable has $P_W = P_0^*$, the reverse
+  information projection (Lemma~\ref{lem:ripr-likelihood-ratio}): this applies to $W_0$ and gives
+  (b), and $\D(Q \| P_{W_0}) = \D(Q \| P_0^*) = \inf_W \D(Q \| P_W)$. A sub-probability measure
+  $P_0$ with $q / p_0$ an e-variable and $\D(Q \| P_0) = \inf_W \D(Q \| P_W)$ is $P_0^*$ by the
+  same lemma, and a prior attaining the minimum has $P_W = P_0^*$ by
+  Lemma~\ref{lem:kl-min-unique}.
 \end{proof}
 
 \begin{proposition}[{\cite[Example 2, (14)]{GdHK24}}]

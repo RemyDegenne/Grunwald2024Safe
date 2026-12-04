@@ -6,6 +6,8 @@ Authors: Remy Degenne
 module
 
 public import Grunwald2024Safe.GdHK2024.Defs
+public import Grunwald2024Safe.ForLMLExplore.EValues.EffectiveSet.BayesMixture
+public import Grunwald2024Safe.ForLMLExplore.EValues.Numeraire.Minimizer
 
 /-!
 # Corollary 2: the GRO e-variable is the only Bayes factor with numerator `q`
@@ -57,6 +59,42 @@ theorem corollary_2 (hκ : ∀ θ, κ θ ≪ μ) (hΘ₀ : MeasurableSet Θ₀) 
       κ ∘ₘ W = κ ∘ₘ W₀) ∧
     ∀ W ∈ priors Θ₀, IsEVar (fun y ↦ Q.rnDeriv μ y / (κ ∘ₘ W).rnDeriv μ y) (κ '' Θ₀) →
       κ ∘ₘ W = κ ∘ₘ W₀ := by
-  sorry
+  set S := κ '' Θ₀
+  have hS : ∀ P ∈ S, P Set.univ ≤ 1 := by
+    rintro _ ⟨θ, -, rfl⟩
+    exact prob_le_one
+  have hSμ : ∀ P ∈ S, P ≪ μ := by
+    rintro _ ⟨θ, -, rfl⟩
+    exact hκ θ
+  have h_dual : maxEPower Q S = ⨅ W ∈ priors Θ₀, klIntegral Q (κ ∘ₘ W) :=
+    maxEPower_image_eq_iInf_klIntegral_comp (fun θ _ ↦ hκ θ) (fun θ _ ↦ prob_le_one) hΘ₀
+  have h_top : maxEPower Q S ≠ ⊤ := h_dual ▸ h_fin
+  have hR_kl : maxEPower Q S = klIntegral Q (ripr Q S) := by
+    rw [maxEPower_def]
+    exact maxUtility_eq_klIntegral_ripr hS
+  -- a Bayes marginal is the reverse information projection as soon as its Bayes factor is an
+  -- e-variable
+  have h_ripr (W : Measure Θ) (hW : W ∈ priors Θ₀)
+      (hEW : IsEVar (fun y ↦ Q.rnDeriv μ y / (κ ∘ₘ W).rnDeriv μ y) S) : ripr Q S = κ ∘ₘ W := by
+    obtain ⟨hW, hWΘ₀⟩ := hW
+    have hW_mem : κ ∘ₘ W ∈ effectiveSet S := comp_mem_effectiveSet_image prob_le_one hWΘ₀
+    refine ripr_eq_of_isEVar_div_rnDeriv hS hQμ hμQ
+      (absolutelyContinuous_of_mem_effectiveSet hW_mem hSμ) hEW ?_ h_top
+    rw [maxEPower_def]
+    exact maxUtility_le_klIntegral_of_mem_effectiveSet hS hW_mem
+  have hR₀ : ripr Q S = κ ∘ₘ W₀ := h_ripr W₀ hW₀ hE
+  refine ⟨fun P₀ hP₀μ hP₀ hEP₀ h_kl ↦ ?_, ?_, fun W hW h_kl ↦ ?_, fun W hW hEW ↦ ?_⟩
+  · have : IsFiniteMeasure P₀ := ⟨hP₀.trans_lt ENNReal.one_lt_top⟩
+    rw [← hR₀]
+    exact (ripr_eq_of_isEVar_div_rnDeriv hS hQμ hμQ hP₀μ hEP₀ (h_dual.trans h_kl.symm).le
+      h_top).symm
+  · rw [← hR₀, ← hR_kl, h_dual]
+  · obtain ⟨hW, hWΘ₀⟩ := hW
+    have hW_mem : κ ∘ₘ W ∈ effectiveSet S := comp_mem_effectiveSet_image prob_le_one hWΘ₀
+    rw [← hR₀]
+    exact (ripr_eq_of_klIntegral_le_maxEPower hS hW_mem
+      ((absolutelyContinuous_of_mem_effectiveSet hW_mem hSμ).trans hμQ)
+      (h_kl.trans h_dual.symm).le h_top).symm
+  · rw [← hR₀, h_ripr W hW hEW]
 
 end Grunwald2024Safe

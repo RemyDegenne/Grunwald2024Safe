@@ -239,17 +239,66 @@ goes to \texttt{ForLMLExplore/}.
 
 \begin{lemma}
   \label{lem:mlr-dominance}
+  \lean{ProbabilityTheory.lintegral_withDensity_le_of_monovary, ProbabilityTheory.lintegral_withDensity_le_of_antivary, ProbabilityTheory.eintegral_withDensity_le_of_monovary, ProbabilityTheory.HasMonotoneLikelihoodRatio.lintegral_le, ProbabilityTheory.HasMonotoneLikelihoodRatio.eintegral_le}
+  \leanok
   \uses{def:mlr}
-  If the densities $p_\theta$ have a monotone likelihood ratio in $t$ and $\theta \le \theta'$,
-  then $\Exp_{P_\theta}[g(t)] \le \Exp_{P_{\theta'}}[g(t)]$ for every nondecreasing measurable
-  $g : \R \to [0, \infty]$, and the same holds for $[-\infty, \infty]$-valued $g$ with the extended
-  integral.
+  If the densities $p_\theta$ of probability measures $P_\theta$ have a monotone likelihood ratio
+  in $t$ and $\theta \le \theta'$, then $\Exp_{P_\theta}[g] \le \Exp_{P_{\theta'}}[g]$ for every
+  measurable $g : \mathcal Y \to [0, \infty]$ that varies monotonically with $t$ ($t(y) < t(y')$
+  implies $g(y) \le g(y')$), for instance a nondecreasing function of $t$, and the same holds for
+  $[-\infty, \infty]$-valued $g$ with the extended integral. The statistic need not be measurable.
 \end{lemma}
 
 \begin{proof}
-  For indicators of upper half-lines, $P_\theta(t > c) \le P_{\theta'}(t > c)$ follows from
-  integrating the cross-product inequality over $\{t \le c\} \times \{t > c\}$; then the layer-cake
-  formula, and positive and negative parts separately.
+  \leanok
+  With $p = p_\theta$ and $q = p_{\theta'}$, the rearrangement inequality gives, for all $y, y'$,
+  $p(y') g(y') q(y) + p(y) g(y) q(y') \le q(y') g(y') p(y) + q(y) g(y) p(y')$, since $g(y') - g(y)$
+  and $q(y') p(y) - q(y) p(y')$ have the same sign (when $t(y) = t(y')$ the second vanishes).
+  Integrating over $(y, y')$ gives $2 \Exp_{P_\theta}[g] \le 2 \Exp_{P_{\theta'}}[g]$. A function
+  varying oppositely to $t$ satisfies the reverse inequality, by the same argument for the reversed
+  order on the values of $t$; the extended integral follows from the positive and negative parts.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:mlr-numeraire}
+  \lean{ProbabilityTheory.HasMonotoneLikelihoodRatio.isEVar_div, ProbabilityTheory.HasMonotoneLikelihoodRatio.isNumeraire_div, ProbabilityTheory.eintegral_log_div_eq_klIntegral, ProbabilityTheory.HasMonotoneLikelihoodRatio.iInf_eintegral_log_div, ProbabilityTheory.HasMonotoneLikelihoodRatio.isGreatest_iInf_eintegral_log}
+  \leanok
+  \uses{def:mlr, lem:mlr-dominance, lem:numeraire}
+  Let the densities $p_i$ of probability measures $P_i$ have a monotone likelihood ratio in $t$,
+  let $i_0$ be the greatest element of a set $S$ of parameters and $i_0 \le i_1$, with $p_{i_0}$
+  positive and finite. Then $p_{i_1} / p_{i_0}$ is an e-variable for $\{P_i : i \in S\}$ and the
+  numeraire under $P_{i_1}$ (Ramdas and Wang, Proposition 2.18). If moreover $i_1$ is the least
+  element of a set $U$ of parameters,
+  $\inf_{i \in U} \Exp_{P_i}[\log (p_{i_1} / p_{i_0})] = \D(P_{i_1} \| P_{i_0})$, and this is the
+  largest $\inf_{i \in U} \Exp_{P_i}[\log E]$ over the e-variables $E$ for $\{P_i : i \in S\}$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:mlr-dominance, lem:numeraire}
+  The likelihood ratio varies monotonically with $t$. Its expectation under $P_i$, $i \in S$, is at
+  most its expectation $1$ under $P_{i_0}$ by Lemma~\ref{lem:mlr-dominance}. As a likelihood ratio
+  against the member $P_{i_0}$ of the null that is an e-variable, it is the numeraire under
+  $P_{i_1}$ (Lemma~\ref{lem:numeraire}), so it maximizes $\Exp_{P_{i_1}}[\log E]$, where its value is
+  $\D(P_{i_1} \| P_{i_0})$. Its expected logarithm under $P_i$, $i \in U$, is at least that under
+  $P_{i_1}$ by Lemma~\ref{lem:mlr-dominance}, so for every e-variable $E$,
+  $\inf_{i \in U} \Exp_{P_i}[\log E] \le \Exp_{P_{i_1}}[\log E] \le \D(P_{i_1} \| P_{i_0}) =
+  \inf_{i \in U} \Exp_{P_i}[\log (p_{i_1} / p_{i_0})]$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:expfamily-mlr}
+  \lean{ProbabilityTheory.hasMonotoneLikelihoodRatio_ofReal_exp}
+  \leanok
+  \uses{def:mlr}
+  The densities $y \mapsto \exp(\eta T(y) - c(\eta))$, $\eta \in \R$, have a monotone likelihood
+  ratio in $T$, for any function $c$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  For $\eta < \eta'$ and $T(y) \le T(y')$, the inequality of the definition is
+  $(\eta' - \eta)(T(y') - T(y)) \ge 0$ after taking logarithms.
 \end{proof}
 
 \begin{lemma}

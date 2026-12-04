@@ -59,11 +59,13 @@ status:
     follow from LMLExplore and are proved: Propositions 1 and 2, Corollary 1, (6), (9) and
     the GROW property of the t-test e-variable (theorem_2_grow). Phase 2: Theorem 1 and
     Corollary 2 proved (2026-12-04), from the σ-convexity of the Bayes marginals and the
-    uniqueness of the reverse information projection (ForLMLExplore). 13 are sorry: the GROW,
-    REGROW and full versions of Theorem 1, Proposition 3, Examples 1–4, (22), (29), Theorem 2,
-    the safe t-test with minimum effect sizes and the corrected (32). Five errors of the
-    paper are in notes/paper-errata.md (E1–E5).
-  sorry_count: 11
+    uniqueness of the reverse information projection (ForLMLExplore); Example 3 and the
+    corrected (32) proved (2026-12-04), from Gaussian computations; Proposition 3 and
+    Example 4 proved (2026-12-04), through monotone likelihood ratios (ForLMLExplore). 9 are
+    sorry: the GROW, REGROW and full versions of Theorem 1, Examples 1 and 2, (22), (29),
+    Theorem 2 and the safe t-test with minimum effect sizes. Five errors of the paper are in
+    notes/paper-errata.md (E1–E5).
+  sorry_count: 9
   sorry_in_definitions: 0
 
 automation:
@@ -197,7 +199,7 @@ alignment:
     - source: "prop:3 — Proposition 3, (18)"
       lean: "Grunwald2024Safe.proposition_3"
       module: "Grunwald2024Safe.GdHK2024.Proposition3"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: >-
         Positive finite densities, so that the likelihood ratio is defined everywhere (the
@@ -206,7 +208,7 @@ alignment:
     - source: "ex:4 — Example 4"
       lean: "Grunwald2024Safe.example_4"
       module: "Grunwald2024Safe.GdHK2024.Example4"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: >-
         Natural parametrization instead of the mean-value one, an increasing

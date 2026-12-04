@@ -32,7 +32,7 @@ criterion asks for an e-variable attaining
   \label{prop:3}
   \lean{Grunwald2024Safe.proposition_3}
   \leanok
-  \uses{def:mlr, lem:mlr-dominance, lem:numeraire}
+  \uses{def:mlr, lem:mlr-dominance, lem:numeraire, lem:mlr-numeraire}
   Let the densities $p_\theta$, $\theta \in \Theta \subseteq \R$, be positive and finite, with a
   monotone likelihood ratio in a statistic $T = t(Y)$. For $\delta^- < \delta^+$ in $\Theta$, the
   null $\Theta_0 = \{\theta \le \delta^-\}$ and the alternative $\Theta_1 = \{\theta \ge \delta^+\}$
@@ -42,8 +42,10 @@ criterion asks for an e-variable attaining
 \end{proposition}
 
 \begin{proof}
-  \uses{lem:mlr-dominance, lem:numeraire}
-  Appendix B.2 of the paper. The likelihood ratio $E^*$ is a nondecreasing function of $T$, so by
+  \leanok
+  \uses{lem:mlr-dominance, lem:numeraire, lem:mlr-numeraire}
+  Appendix B.2 of the paper; in Lean, Lemma~\ref{lem:mlr-numeraire} for the family restricted to
+  $\Theta$, with $S = \Theta_0$ and $U = \Theta_1$. The likelihood ratio $E^*$ is a nondecreasing function of $T$, so by
   stochastic dominance (Lemma~\ref{lem:mlr-dominance}),
   $\Exp_{P_\theta}[E^*] \le \Exp_{P_{\delta^-}}[E^*] \le 1$ for $\theta \le \delta^-$, and
   $\Exp_{P_\theta}[\log E^*] \ge \Exp_{P_{\delta^+}}[\log E^*] = \D(P_{\delta^+} \| P_{\delta^-})$ for
@@ -54,7 +56,7 @@ criterion asks for an e-variable attaining
 
 \begin{definition}[Monotone likelihood ratio]
   \label{def:mlr}
-  \lean{Grunwald2024Safe.HasMonotoneLikelihoodRatio}
+  \lean{Grunwald2024Safe.HasMonotoneLikelihoodRatio, ProbabilityTheory.HasMonotoneLikelihoodRatio, Grunwald2024Safe.hasMonotoneLikelihoodRatio_iff}
   \leanok
   The densities $p_\theta$, $\theta \in \Theta \subseteq \R$, have a monotone likelihood ratio in a
   statistic $t$ if for $\theta < \theta'$ the ratio $p_{\theta'} / p_\theta$ is a nondecreasing
@@ -66,7 +68,7 @@ criterion asks for an e-variable attaining
   \label{ex:4}
   \lean{Grunwald2024Safe.example_4}
   \leanok
-  \uses{prop:3, lem:expfamily-numeraire}
+  \uses{prop:3, lem:expfamily-mlr, lem:expfamily-numeraire}
   For $n$ i.i.d.\ observations from a one-parameter exponential family $\rho_\eta$ with
   log-partition function $\psi$, natural parameters in the interior of the natural parameter
   space, the null $\{\eta \le \eta^-\}$ and the alternative $\{\eta \ge \eta^+\}$, the likelihood
@@ -76,10 +78,14 @@ criterion asks for an e-variable attaining
 \end{proposition}
 
 \begin{proof}
-  \uses{prop:3, lem:expfamily-numeraire}
-  The family of the $n$-samples has a monotone likelihood ratio in $\sum_i T(Y_i)$, and
-  Proposition~\ref{prop:3} applies. Directly: the likelihood ratio is an e-variable by the
-  convexity of $\psi$ (Lemma~\ref{lem:expfamily-numeraire}), and its expected logarithm under
-  $\rho_\eta^n$ is $n((\eta^+ - \eta^-) \psi'(\eta) + \psi(\eta^-) - \psi(\eta^+))$, nondecreasing in
-  $\eta$.
+  \leanok
+  \uses{prop:3, lem:expfamily-mlr}
+  The $n$-samples have densities $y \mapsto \exp(\eta \sum_i T(y_i) - n \psi(\eta))$ with respect to
+  $\rho^n$, positive and finite, with a monotone likelihood ratio in $\sum_i T(y_i)$
+  (Lemma~\ref{lem:expfamily-mlr}), and Proposition~\ref{prop:3} applies. The ratio of the densities
+  at $\eta^+$ and $\eta^-$ is the product of the likelihood ratios of the observations, and the
+  divergence between the product measures is $n \D(\rho_{\eta^+} \| \rho_{\eta^-})$ by
+  tensorization. Directly: the likelihood ratio is an e-variable by the convexity of $\psi$
+  (Lemma~\ref{lem:expfamily-numeraire}), and its expected logarithm under $\rho_\eta^n$ is
+  $n((\eta^+ - \eta^-) \psi'(\eta) + \psi(\eta^-) - \psi(\eta^+))$, nondecreasing in $\eta$.
 \end{proof}

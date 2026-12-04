@@ -16,7 +16,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R8 | Exponential families: the boundary likelihood ratio is the numeraire of a one-sided null | exists | `ProbabilityTheory.isNumeraire_expFamily_image` | – | |
 | R9 | The t-test e-variable is GROW under a logarithmic moment | exists | `ProbabilityTheory.isGreatest_iInf_eintegral_log_tTestAlt` | – | |
 | R10 | Bayes marginals over priors on a null: σ-convex, in the effective null; the GRO e-variable for Bayes mixtures and its uniqueness (Theorem 1, Corollary 2) | target | EValues 1.2 | proved | `ForLMLExplore/EValues/EffectiveSet/BayesMixture.lean`, `ForLMLExplore/EValues/Numeraire/Minimizer.lean`, `GdHK2024/Theorem1.lean`, `GdHK2024/Corollary2.lean` |
-| R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | todo | `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
+| R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | proved | `ForLMLExplore/Probability/MonotoneLikelihoodRatio.lean`, `ForLMLExplore/EValues/Numeraire/MonotoneLikelihoodRatio.lean`, `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
 | R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | todo | `GdHK2024/Example1.lean` |
 | R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | todo | `GdHK2024/Theorem2.lean` |
 | R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | todo | `GdHK2024/Equation29.lean` |
@@ -48,7 +48,12 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   port should define the monotone likelihood ratio for densities with respect to a σ-finite
   measure (the cross-product form of `HasMonotoneLikelihoodRatio`), prove stochastic dominance for
   `[0, ∞]`- and `[-∞, ∞]`-valued nondecreasing functions of the statistic, and derive the numeraire
-  statement; the GROW part of Proposition 3 goes beyond the target and belongs with S1.
+  statement; the GROW part of Proposition 3 goes beyond the target and belongs with S1. Done in
+  `ForLMLExplore/`: `HasMonotoneLikelihoodRatio p t` for a family indexed by a preorder (the
+  paper's version on a set `Θ` is its restriction to the subtype, `hasMonotoneLikelihoodRatio_iff`),
+  stochastic dominance for every function that varies monotonically with `t` (`Monovary`, the
+  statistic need not be measurable), `isNumeraire_div`, and the GROW statement
+  `isGreatest_iInf_eintegral_log` alongside.
 - R12: EValues 4.1's likelihood ratio processes, for the Bayes mixture `κ ∘ₘ W`: the chain rule of
   the Bayes factor through Mathlib's `posterior`.
 - R13: the t-test file proves its bound through private log-polar coordinates; the port makes the

@@ -19,5 +19,22 @@
     },
     "identifiers": {"arxiv": "1906.07801"},
     "version": "v5"
+  },
+  "RW": {
+    "uri": "https://arxiv.org/abs/2410.23614",
+    "citation": {
+      "id": "RW",
+      "type": "article-journal",
+      "title": "Hypothesis Testing with E-values",
+      "author": [
+        {"family": "Ramdas", "given": "Aaditya"},
+        {"family": "Wang", "given": "Ruodu"}
+      ],
+      "container-title": "Foundations and Trends in Statistics",
+      "volume": "1",
+      "issued": {"date-parts": [[2025]]}
+    },
+    "identifiers": {"arxiv": "2410.23614"},
+    "version": "v6"
   }
 }

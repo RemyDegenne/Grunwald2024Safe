@@ -15,8 +15,8 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R7 | Log-optimal e-variables are the numeraire, finite case | exists | `ProbabilityTheory.IsEVar.ae_eq_numeraire_of_maxEPower_le` | – | |
 | R8 | Exponential families: the boundary likelihood ratio is the numeraire of a one-sided null | exists | `ProbabilityTheory.isNumeraire_expFamily_image` | – | |
 | R9 | The t-test e-variable is GROW under a logarithmic moment | exists | `ProbabilityTheory.isGreatest_iInf_eintegral_log_tTestAlt` | – | |
-| R10 | Bayes marginals over priors on a null: σ-convex, in the effective null; the GRO e-variable for Bayes mixtures and its uniqueness (Theorem 1, Corollary 2) | target | EValues 1.2 | proved | `ForLMLExplore/EValues/EffectiveSet/BayesMixture.lean`, `ForLMLExplore/EValues/Numeraire/Minimizer.lean`, `GdHK2024/Theorem1.lean`, `GdHK2024/Corollary2.lean` |
-| R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | proved | `ForLMLExplore/Probability/MonotoneLikelihoodRatio.lean`, `ForLMLExplore/EValues/Numeraire/MonotoneLikelihoodRatio.lean`, `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
+| R10 | Bayes marginals over priors on a null: σ-convex, in the effective null; the GRO e-variable for Bayes mixtures and its uniqueness (Theorem 1, Corollary 2) | target | EValues 1.2 | PR #773 | `ForLMLExplore/EValues/EffectiveSet/BayesMixture.lean`, `ForLMLExplore/EValues/Numeraire/Minimizer.lean`, `GdHK2024/Theorem1.lean`, `GdHK2024/Corollary2.lean` |
+| R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | PR #774 | `ForLMLExplore/Probability/MonotoneLikelihoodRatio.lean`, `ForLMLExplore/EValues/Numeraire/MonotoneLikelihoodRatio.lean`, `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
 | R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | proved | `ForLMLExplore/Probability/Kernel/Posterior.lean`, `GdHK2024/Example1.lean` |
 | R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | proved | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Theorem2.lean` |
 | R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | proved | `ForLMLExplore/MeasureTheory/Constructions/HaarToSphere.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Equation29.lean` |
@@ -43,6 +43,13 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   a finite largest e-power, and the identification of the reverse information projection by a
   likelihood ratio that is an e-variable (Corollary 2). The last two fit next to LMLExplore's
   `ripr_eq_of_isEVar_rnDeriv` in `LMLExplore/EValues/Numeraire.lean`.
+  PR #773 ports the two files with no new file and changes some names, for the bump to apply:
+  `eintegral_log_rnDeriv_eq_klIntegral` becomes `klIntegral_eq_eintegral_log_rnDeriv`;
+  `IsEVar.ae_ne_top_of_maxEPower_ne_top` becomes `absolutelyContinuousSet_of_maxEPower_ne_top`
+  (any `Q`), followed by `AbsolutelyContinuousSet.ae_ne_top`;
+  `absolutelyContinuous_of_isEVar_div_rnDeriv` is replaced by
+  `Measure.absolutelyContinuous_of_ae_rnDeriv_ne_zero`, and `ripr_eq_of_isEVar_div_rnDeriv`
+  assumes `R ≪ Q` instead of `μ ≪ Q`. `theorem_1` and `corollary_2` stay in the paper.
 - R11: EValues 1.2 asks for "families with a monotone likelihood ratio, whose likelihood ratio of
   `θ'` to `θ₀ ≤ θ'` is the numeraire of `{P θ | θ ≤ θ₀}` under `P θ'` [RW, Proposition 2.18]". The
   port should define the monotone likelihood ratio for densities with respect to a σ-finite
@@ -54,6 +61,10 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   stochastic dominance for every function that varies monotonically with `t` (`Monovary`, the
   statistic need not be measurable), `isNumeraire_div`, and the GROW statement
   `isGreatest_iInf_eintegral_log` alongside.
+  PR #774 ports the definition, the stochastic dominance and `isEVar_div`, `isNumeraire_div`,
+  under weaker hypotheses, but not the GROW statement `isGreatest_iInf_eintegral_log` (beyond the
+  EValues target): at the bump it stays in `ForLMLExplore/`, re-proved on top of LMLExplore's
+  version.
 - R12: EValues 4.1's likelihood ratio processes, for the Bayes mixture `κ ∘ₘ W`: the chain rule of
   the Bayes factor through Mathlib's `posterior`. As proved:
   `ForLMLExplore/Probability/Kernel/Posterior.lean` holds Bayes' formula for a kernel with jointly

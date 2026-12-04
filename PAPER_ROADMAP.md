@@ -18,7 +18,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R10 | Bayes marginals over priors on a null: σ-convex, in the effective null; the GRO e-variable for Bayes mixtures and its uniqueness (Theorem 1, Corollary 2) | target | EValues 1.2 | proved | `ForLMLExplore/EValues/EffectiveSet/BayesMixture.lean`, `ForLMLExplore/EValues/Numeraire/Minimizer.lean`, `GdHK2024/Theorem1.lean`, `GdHK2024/Corollary2.lean` |
 | R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | proved | `ForLMLExplore/Probability/MonotoneLikelihoodRatio.lean`, `ForLMLExplore/EValues/Numeraire/MonotoneLikelihoodRatio.lean`, `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
 | R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | todo | `GdHK2024/Example1.lean` |
-| R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | todo | `GdHK2024/Theorem2.lean` |
+| R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | proved | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Theorem2.lean` |
 | R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | todo | `GdHK2024/Equation29.lean` |
 | R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | todo | `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
 | R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | todo | `GdHK2024/Equation22.lean` |
@@ -57,7 +57,20 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 - R12: EValues 4.1's likelihood ratio processes, for the Bayes mixture `κ ∘ₘ W`: the chain rule of
   the Bayes factor through Mathlib's `posterior`.
 - R13: the t-test file proves its bound through private log-polar coordinates; the port makes the
-  reduction public and states the infimum of the divergence over priors on the scale.
+  reduction public and states the infimum of the divergence over priors on the scale. As proved:
+  `ForLMLExplore/EValues/ScaleFamily.lean` appends to LMLExplore's `EValues/ScaleFamily.lean` the
+  lower bound by data processing (`klDiv_snd_le_klDiv_bind_scaleAlt`, with `snd_bind_scaleNull`),
+  the Laplace priors that come within `ε` (`exists_klDiv_bind_scaleAlt_le`, the part of
+  `exists_eintegral_eintegral_log_scaleAlt_le` that does not involve e-variables, which could then
+  call it) and the infimum over pairs of priors (`iInf_klDiv_bind_scaleAlt`).
+  `ForLMLExplore/EValues/TTest.lean` holds, for LMLExplore's `EValues/TTest.lean`, the public
+  versions of its private `logPolar`, `expPolar`, `map_logPolar_tTestNull`,
+  `map_logPolar_tTestAlt`, `integrable_id_map_log_norm_stdGaussian` and
+  `integrable_fst_map_logPolar_tTestAlt` (same names and proofs: the port deletes the private
+  copies), with `klDiv_map_logPolar`, the measurability of the null and the alternative in the
+  scale (`measurable_tTestAlt`, `measurable_tTestNull`), the laws of the direction and of the
+  log-polar coordinates under mixtures over the scale, and the infimum
+  `iInf_klDiv_bind_tTestAlt` with its two halves.
 - R14: EValues 1.5's t-test item speaks of "the Bayes factor of the t-test with a prior `W` on the
   effect size", while LMLExplore states its result for the likelihood ratio of the direction and
   notes that the identity with the Bayes factor is not formalized; this item supplies it, through

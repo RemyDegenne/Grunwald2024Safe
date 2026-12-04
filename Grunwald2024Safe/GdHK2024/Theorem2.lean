@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import Grunwald2024Safe.GdHK2024.Defs
+import Grunwald2024Safe.ForLMLExplore.EValues.TTest
 import TauCeti.Analysis.Normed.Module.Normalize.Measurable
 
 /-!
@@ -53,14 +54,22 @@ under the null.
 
 The first expression of (30), the infimum over the priors on `(δ, σ)` with marginal `W` on `δ` and
 independent coordinates, is the same infimum. The paper assumes a moment of order `2 + ε` of `W`;
-the data space is any finite-dimensional inner product space and `v` any vector. -/
+the data space is any finite-dimensional inner product space and `v` any vector.
+
+The proof is `ProbabilityTheory.iInf_klDiv_bind_tTestAlt`: the data-processing inequality along
+the direction for the lower bound, and Laplace priors on the log-scale, through the scale family
+of the log-polar coordinates, for the upper bound. -/
 theorem theorem_2 (W : Measure ℝ) [IsProbabilityMeasure W] (v : E)
     (hW : Integrable (fun δ ↦ log (1 + |δ|)) W) :
     ⨅ Wσ ∈ priors (Ioi (0 : ℝ)), ⨅ Wσ' ∈ priors (Ioi (0 : ℝ)),
         klDiv (Wσ.bind (tTestAlt W v)) (Wσ'.bind (tTestNull E)) =
       klDiv ((tTestAlt W v 1).map NormedSpace.normalize)
         ((stdGaussian E).map NormedSpace.normalize) := by
-  sorry
+  have h : priors (Ioi (0 : ℝ)) =
+      {Wσ : Measure ℝ | IsProbabilityMeasure Wσ ∧ ∀ᵐ σ ∂Wσ, 0 < σ} :=
+    Set.ext fun _ ↦ and_congr_right fun _ ↦ ae_iff.symm
+  rw [h]
+  exact iInf_klDiv_bind_tTestAlt W v hW
 
 /-- **The t-test e-variable is GROW** [GdHK24, §4.3, (28)]. For a prior `W` on the effect size with
 a logarithmic moment and a mean direction `v`, the likelihood ratio
@@ -91,13 +100,7 @@ theorem theorem_2_grow (W : Measure ℝ) [IsProbabilityMeasure W] (v : E)
   set QM := (tTestAlt W v 1).map NormedSpace.normalize
   set PM := (stdGaussian E).map NormedSpace.normalize
   have hac : QM ≪ PM := map_normalize_tTestAlt_absolutelyContinuous W v
-  have hQ : Measurable (tTestAlt W v) := by
-    refine Measure.measurable_of_measurable_coe _ fun s hs ↦ ?_
-    have hF : Measurable fun q : ℝ × (ℝ × E) ↦ q.1 • (q.2.1 • v + q.2.2) := by fun_prop
-    convert measurable_measure_prodMk_left (ν := W.prod (stdGaussian E)) (hF hs) using 1
-    funext σ
-    rw [tTestAlt_def, Measure.map_apply (by fun_prop) hs]
-    rfl
+  have hQ : Measurable (tTestAlt W v) := measurable_tTestAlt W v
   have h_dirac : ∀ σ ∈ Ioi (0 : ℝ), Measure.dirac σ ∈ priors (Ioi (0 : ℝ)) := fun σ hσ ↦
     ⟨inferInstance, by
       rw [Measure.dirac_apply' _ measurableSet_Ioi.compl,
@@ -105,13 +108,7 @@ theorem theorem_2_grow (W : Measure ℝ) [IsProbabilityMeasure W] (v : E)
   have h_map : ∀ Wσ ∈ priors (Ioi (0 : ℝ)),
       (Wσ.bind (tTestAlt W v)).map NormedSpace.normalize = QM := by
     rintro Wσ ⟨hprob, hW0⟩
-    ext s hs
-    rw [Measure.map_apply TauCeti.measurable_normalize hs,
-      Measure.bind_apply (TauCeti.measurable_normalize hs) hQ.aemeasurable]
-    have h_ae : ∀ᵐ σ ∂Wσ, tTestAlt W v σ (NormedSpace.normalize ⁻¹' s) = QM s := by
-      filter_upwards [ae_iff.2 hW0] with σ hσ
-      rw [← Measure.map_apply TauCeti.measurable_normalize hs, map_normalize_tTestAlt W v hσ]
-    rw [lintegral_congr_ae h_ae, lintegral_const, measure_univ, mul_one]
+    exact map_normalize_bind_tTestAlt W v (ae_iff.2 hW0)
   have hr' : Measurable fun m ↦ ENNReal.log (QM.rnDeriv PM m) :=
     (Measure.measurable_rnDeriv _ _).ennreal_log
   have h_val : ∀ Wσ ∈ priors (Ioi (0 : ℝ)), ∫ᵉ y, ENNReal.log (QM.rnDeriv PM

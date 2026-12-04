@@ -61,11 +61,12 @@ status:
     Corollary 2 proved (2026-12-04), from the σ-convexity of the Bayes marginals and the
     uniqueness of the reverse information projection (ForLMLExplore); Example 3 and the
     corrected (32) proved (2026-12-04), from Gaussian computations; Proposition 3 and
-    Example 4 proved (2026-12-04), through monotone likelihood ratios (ForLMLExplore). 9 are
-    sorry: the GROW, REGROW and full versions of Theorem 1, Examples 1 and 2, (22), (29),
-    Theorem 2 and the safe t-test with minimum effect sizes. Five errors of the paper are in
+    Example 4 proved (2026-12-04), through monotone likelihood ratios (ForLMLExplore); Theorem
+    2 proved (2026-12-04), through the public log-polar reduction of the t-test to a scale
+    family (ForLMLExplore). 8 are sorry: the GROW, REGROW and full versions of Theorem 1,
+    Examples 1 and 2, (22), (29) and the safe t-test with minimum effect sizes. Five errors of the paper are in
     notes/paper-errata.md (E1–E5).
-  sorry_count: 9
+  sorry_count: 8
   sorry_in_definitions: 0
 
 automation:
@@ -252,7 +253,7 @@ alignment:
     - source: "thm:2 — Theorem 2, (30)"
       lean: "Grunwald2024Safe.theorem_2"
       module: "Grunwald2024Safe.GdHK2024.Theorem2"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: >-
         A logarithmic moment of W instead of a moment of order 2 + ε; any finite-dimensional

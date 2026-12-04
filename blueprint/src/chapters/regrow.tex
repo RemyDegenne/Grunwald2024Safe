@@ -137,7 +137,7 @@ $P_{W, \sigma}$ does not depend on $\sigma$; write $P^{[V]}_W$ for it.
   \label{thm:2}
   \lean{Grunwald2024Safe.theorem_2}
   \leanok
-  \uses{lem:scale-mixture-kl}
+  \uses{lem:ttest-kl-inf}
   For a prior $W$ on the effect size with $\Exp_{W}[\log (1 + |\delta|)] < \infty$,
   \[
     \inf_{W[\sigma], W'[\sigma]} \D(P_{W, W[\sigma]} \| P_{0, W'[\sigma]})
@@ -148,10 +148,12 @@ $P_{W, \sigma}$ does not depend on $\sigma$; write $P^{[V]}_W$ for it.
 \end{theorem}
 
 \begin{proof}
-  \uses{lem:scale-mixture-kl}
+  \leanok
+  \uses{lem:ttest-kl-inf}
   $\ge$: data processing along $y \mapsto y / \|y\|$, the law of the direction of a scale mixture
-  being the law at scale one. $\le$: Lemma~\ref{lem:scale-mixture-kl}, with Laplace priors on the
-  log-scale whose rate tends to zero.
+  being the law at scale one. $\le$: Lemma~\ref{lem:scale-mixture-kl} in log-polar coordinates,
+  with Laplace priors on the log-scale whose rate tends to zero
+  (Lemma~\ref{lem:ttest-kl-inf}).
 \end{proof}
 
 \begin{theorem}[{\cite[\S 4.3, (28)]{GdHK24}}]

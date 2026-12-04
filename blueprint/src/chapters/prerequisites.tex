@@ -119,8 +119,8 @@ goes to \texttt{ForLMLExplore/}.
   For a scale family in log-polar coordinates and a prior $\rho$ on the log-scale whose translates
   by $u$ are at most $e^{b|u|} \rho$, the divergence between the mixtures of the alternatives and of
   the nulls is at most the divergence of the directions plus $b$ times first moments. For the t-test
-  this goes through the log-polar coordinates of \texttt{LMLExplore.EValues.TTest}, which are
-  private there.
+  this goes through the log-polar coordinates of Lemma~\ref{lem:log-polar}, which are private in
+  \texttt{LMLExplore.EValues.TTest}.
 \end{lemma}
 
 \begin{proof}
@@ -376,6 +376,71 @@ goes to \texttt{ForLMLExplore/}.
 \end{lemma}
 
 \section{The t-test and Bayesian updating}
+
+\begin{lemma}
+  \label{lem:scale-kl-inf}
+  \lean{ProbabilityTheory.klDiv_snd_le_klDiv_bind_scaleAlt, ProbabilityTheory.exists_klDiv_bind_scaleAlt_le, ProbabilityTheory.iInf_klDiv_bind_scaleAlt}
+  \leanok
+  \uses{lem:scale-mixture-kl}
+  For a scale family in log-polar coordinates, with null $\nu \otimes \pi_0$ shifted by the
+  log-scale and alternative $Q$ shifted by the log-scale, the divergence between the
+  $\rho$-mixture of the alternatives and the $\rho'$-mixture of the nulls is at least the divergence
+  $\D(Q^{\mathrm{dir}} \| \pi_0)$ of the directions, for all priors $\rho$, $\rho'$ on the
+  log-scale. If the log-radius has a first moment under $\nu$ and under $Q$, it is the infimum
+  over the pairs of priors.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:scale-mixture-kl}
+  The direction has law $Q^{\mathrm{dir}}$ under every mixture of the alternatives and $\pi_0$
+  under every mixture of the nulls, so the lower bound is data processing along the direction.
+  For the upper bound, Lemma~\ref{lem:scale-mixture-kl} with the Laplace prior of rate
+  $b = \epsilon / (\Exp_Q |u| + \Exp_\nu |u| + 1)$ gives $\D(Q^{\mathrm{dir}} \| \pi_0) + \epsilon$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:log-polar}
+  \lean{ProbabilityTheory.logPolar, ProbabilityTheory.expPolar, ProbabilityTheory.klDiv_map_logPolar, ProbabilityTheory.map_logPolar_tTestNull, ProbabilityTheory.map_logPolar_tTestAlt, ProbabilityTheory.map_logPolar_bind_tTestNull, ProbabilityTheory.map_logPolar_bind_tTestAlt}
+  \leanok
+  The log-polar coordinates $y \mapsto (\log \|y\|, y / \|y\|)$ have the measurable left inverse
+  $(u, m) \mapsto e^u m$, so they preserve divergences. In positive dimension, they send
+  $P_{W, \sigma}$ to the shift by $\log \sigma$ of the law $Q$ of the log-polar coordinates under
+  $P_{W, 1}$, and $P_{0, \sigma}$ to the shift by $\log \sigma$ of $\nu \otimes \pi_0$, with $\nu$
+  the law of $\log \|Z\|$ and $\pi_0$ that of $Z / \|Z\|$; so they send the mixtures over the scale
+  $e^t$, $t \sim \rho$, to the $\rho$-mixtures of the scale family.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  $\sigma (\delta v + Z)$ has log-polar coordinates $(\log \|\delta v + Z\| + \log \sigma,
+  (\delta v + Z) / \|\delta v + Z\|)$ off the null set $\{0\}$, and the log-radius of a standard
+  Gaussian vector is independent of its direction (LMLExplore).
+\end{proof}
+
+\begin{lemma}
+  \label{lem:ttest-kl-inf}
+  \lean{ProbabilityTheory.klDiv_map_normalize_le_klDiv_bind_tTestAlt, ProbabilityTheory.exists_klDiv_bind_tTestAlt_le, ProbabilityTheory.iInf_klDiv_bind_tTestAlt}
+  \leanok
+  \uses{lem:scale-kl-inf, lem:log-polar}
+  For all priors $W[\sigma]$, $W'[\sigma]$ on $(0, \infty)$,
+  $\D(P_{W, W[\sigma]} \| P_{0, W'[\sigma]}) \ge \D(P_W^{[V]} \| P_0^{[V]})$. Under a logarithmic
+  moment of $W$, for every $\epsilon > 0$ some prior $W[\sigma]$ has
+  $\D(P_{W, W[\sigma]} \| P_{0, W[\sigma]}) \le \D(P_W^{[V]} \| P_0^{[V]}) + \epsilon$, so the
+  divergence of the directions is the infimum over the pairs of priors on the scale.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:scale-kl-inf, lem:log-polar}
+  The law of the direction under a mixture over the scale is its law at scale one, so the lower
+  bound is data processing along $y \mapsto y / \|y\|$. For the upper bound, in positive dimension,
+  take $W[\sigma]$ the image of the prior $\rho$ of Lemma~\ref{lem:scale-kl-inf} by the
+  exponential: the log-polar coordinates preserve the divergence and send the two mixtures to the
+  $\rho$-mixtures of the scale family (Lemma~\ref{lem:log-polar}), whose log-radius has first
+  moments under the logarithmic moment of $W$ (LMLExplore). In dimension zero, $v = 0$ and the
+  alternative is the null.
+\end{proof}
 
 \begin{lemma}
   \label{lem:direction-density}

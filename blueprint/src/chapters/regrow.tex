@@ -69,15 +69,15 @@ $\sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))$.
   $\Exp_{W_1}[\D(P_\theta \| P_{W_1})]$.
 \end{proof}
 
-\begin{theorem}[{\cite[Theorem 1, full generality, (25)--(27)]{GdHK24}}]
+\begin{theorem}[{\cite[Theorem 1, full generality, (25)--(27)]{GdHK24}}, corrected]
   \label{thm:1-full}
   \lean{Grunwald2024Safe.theorem_1_full}
   \leanok
-  \uses{thm:1, lem:regrow-upper, lem:regrow-lower}
+  \uses{thm:1, lem:bayes-duality, lem:regrow-lower}
   Let $V = g(Y)$ be a coarsening whose laws $P_\theta^{[V]}$ have densities with respect to $\nu$,
-  with full support for $\theta \in \Theta_1$, let the $P_\theta$, $\theta \in \Theta_1$, have
-  pairwise finite divergences, $f$ bounded on $\Theta_1$, $\Wcal_1$ a convex set of priors on
-  $\Theta_1$ and $W_1^* \in \Wcal_1$ with (25):
+  with full support for $\theta \in \Theta_1$, let $f$ be bounded on $\Theta_1$, $\Wcal_1$ a convex
+  set of priors on $\Theta_1$ and $W_1^* \in \Wcal_1$ with
+  $\D(P_W^{[V]} \| P_{W_1^*}^{[V]}) < \infty$ for every $W \in \Wcal_1$ and (25):
   $\inf_{W_1 \in \Wcal_1} \inf_{W_0} (\D(P_{W_1} \| P_{W_0}) - f(W_1))
     = \min_{W_1 \in \Wcal_1} \inf_{W_0} (\D(P_{W_1}^{[V]} \| P_{W_0}^{[V]}) - f(W_1))
     = \inf_{W_0} \D(P_{W_1^*}^{[V]} \| P_{W_0}^{[V]}) - f(W_1^*) < \infty$.
@@ -94,31 +94,12 @@ $\sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))$.
   $P_0^{*[V]} = P_{W_0^*}^{[V]}$. The essential uniqueness that the paper also claims is not stated
   (erratum E4).
 
-  As stated, with the paper's hypothesis of finite divergences between the $P_\theta$,
-  $\theta \in \Theta_1$, the theorem is false (erratum E6): when $\Theta_1$ is infinite, a prior of
-  $\Wcal_1$ can have its Bayes marginal at infinite divergence from $P_{W_1^*}$, and then
-  $\Exp_{P_W}[\log E^f]$ can be $-\infty$. The Lean statement is blocked until the user decides;
-  Lemma~\ref{thm:1-full-corrected} proves the corrected form.
+  The paper assumes finite divergences between the $P_\theta$, $\theta \in \Theta_1$, instead of
+  $\D(P_W^{[V]} \| P_{W_1^*}^{[V]}) < \infty$ for $W \in \Wcal_1$. With that hypothesis the theorem
+  is false (erratum E6): when $\Theta_1$ is infinite, a prior of $\Wcal_1$ can have its Bayes
+  marginal at infinite divergence from $P_{W_1^*}$, and then $\Exp_{P_W}[\log E^f]$ can be
+  $-\infty$. The space of the coarsening need not be countably generated.
 \end{theorem}
-
-\begin{proof}
-  \uses{thm:1, lem:regrow-upper, lem:regrow-lower}
-  As for Theorem~\ref{thm:1-regrow}, on the coarsening: Theorem~\ref{thm:1} on $V$ gives
-  $P_0^{*[V]}$ and the e-variable; the upper bound over all e-variables of $Y$ is
-  Lemma~\ref{lem:regrow-upper} with (25); the lower bound is Lemma~\ref{lem:regrow-lower} on $V$
-  with the convex set $\Wcal_1$.
-\end{proof}
-
-\begin{lemma}[{\cite[Theorem 1, full generality, (25)--(27)]{GdHK24}}, corrected]
-  \label{thm:1-full-corrected}
-  \lean{Grunwald2024Safe.theorem_1_full_of_klDiv_ne_top}
-  \leanok
-  \uses{thm:1, lem:bayes-duality, lem:regrow-lower}
-  The conclusion of Theorem~\ref{thm:1-full} holds when the finiteness of the divergences between
-  the $P_\theta$, $\theta \in \Theta_1$, is replaced by
-  $\D(P_W^{[V]} \| P_{W_1^*}^{[V]}) < \infty$ for every $W \in \Wcal_1$ (erratum E6). The data
-  space need not be countably generated.
-\end{lemma}
 
 \begin{proof}
   \leanok

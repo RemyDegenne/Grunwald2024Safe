@@ -35,7 +35,7 @@ config `<name>.json`; the list is `targets.txt`:
 | Example 4 (exponential families) | `example_4` |
 | Theorem 1, further generalisation, (19), (20) (REGROW) | `theorem_1_regrow` |
 | (22) (redundancy–capacity) | `equation_22` |
-| Theorem 1, full generality, (25)–(27) (errata E3, E4) | `theorem_1_full` |
+| Theorem 1, full generality, (25)–(27) (errata E3, E4, E6) | `theorem_1_full` |
 | (28), (29) (the right Haar Bayes factor of the t-test) | `equation_29` |
 | Theorem 2, (30) (the divergence of the t-test) | `theorem_2` |
 | §4.3, (28) (the t-test e-variable is GROW) | `theorem_2_grow` |

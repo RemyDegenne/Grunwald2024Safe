@@ -139,8 +139,10 @@ found. Entries are numbered `E1`, `E2`, … and never renumbered.
   is not affected: its infimum is over `θ ∈ Θ₁`, only the divergences `D(P_θ ‖ P_{W₁*})` are
   needed, and they are finite under the paper's condition (restrict `W₁*` to a set where
   `θ' ↦ D(P_θ ‖ P_θ')` is bounded).
-- **Lean:** `Grunwald2024Safe.theorem_1_full`, frozen with the paper's hypothesis, is false and
-  blocked. `Grunwald2024Safe.theorem_1_full_of_klDiv_ne_top` proves the corrected form.
+- **Lean:** `Grunwald2024Safe.theorem_1_full`, frozen at the end of phase 1 with the paper's
+  hypothesis, was false and blocked. Decision of the user (2026-12-04): it is restated in the
+  corrected form, with `D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞` for every `W ∈ 𝒲₁` in place of the paper's
+  hypothesis, and proved; the comparator challenge is regenerated for that statement.
   `Grunwald2024Safe.theorem_1_regrow` and `Grunwald2024Safe.theorem_1_grow` hold with the paper's
   hypothesis and are proved.
 - **Kind:** missing hypothesis (a gap in the proof, and a false statement).

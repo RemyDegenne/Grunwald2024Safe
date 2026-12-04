@@ -68,11 +68,12 @@ status:
     with densities (ForLMLExplore); the GROW and REGROW versions of Theorem 1 proved
     (2026-12-04), through a direct minimax step along segments of priors (ForLMLExplore); (29)
     proved (2026-12-04), through the density of the direction and the mixture of a scale family
-    over the right Haar measure (ForLMLExplore). 3 are sorry: the full version of Theorem 1,
-    blocked because it is false as stated (E6; a corrected form is proved), (22) and the safe
-    t-test with minimum effect sizes. Six errors of the paper are in notes/paper-errata.md
+    over the right Haar measure (ForLMLExplore); the full version of Theorem 1, false as
+    frozen (E6), restated with finite divergences between the Bayes marginals on the user's
+    decision and proved (2026-12-04). 2 are sorry: (22) and the safe t-test with minimum
+    effect sizes. Six errors of the paper are in notes/paper-errata.md
     (E1–E6).
-  sorry_count: 3
+  sorry_count: 2
   sorry_in_definitions: 0
 
 automation:
@@ -240,14 +241,15 @@ alignment:
     - source: "thm:1-full — Theorem 1, full generality, (25)–(27)"
       lean: "Grunwald2024Safe.theorem_1_full"
       module: "Grunwald2024Safe.GdHK2024.Theorem1Full"
-      status: "blocked"
-      blocked: "E6"
+      status: "proved"
       relation: "hasPart"
-      erratum: "E4"
+      erratum: "E3, E4, E6"
       note: >-
-        Without the essential uniqueness, whose proof covers only V = Y (E4); the projection
-        property of P₀* is stated on the coarsening (E3); full support of the laws of the
-        coarsening.
+        Assumes D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞ for W ∈ 𝒲₁ instead of finite divergences between
+        the members of the alternative, with which the paper's statement is false (E6; decided
+        by the user, 2026-12-04); without the essential uniqueness, whose proof covers only V =
+        Y (E4); the projection property of P₀* is stated on the coarsening (E3); full support of
+        the laws of the coarsening.
     - source: "eq:29 — (28), (29)"
       lean: "Grunwald2024Safe.equation_29"
       module: "Grunwald2024Safe.GdHK2024.Equation29"

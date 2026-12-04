@@ -20,7 +20,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | proved | `ForLMLExplore/Probability/Kernel/Posterior.lean`, `GdHK2024/Example1.lean` |
 | R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | proved | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Theorem2.lean` |
 | R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | proved | `ForLMLExplore/MeasureTheory/Constructions/HaarToSphere.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Equation29.lean` |
-| R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | todo | `ForLMLExplore/InformationTheory/KullbackLeibler/MixtureSegment.lean`, `ForLMLExplore/EValues/Numeraire/Minimax.lean`, `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
+| R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | proved | `ForLMLExplore/InformationTheory/KullbackLeibler/MixtureSegment.lean`, `ForLMLExplore/EValues/Numeraire/Minimax.lean`, `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
 | R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | todo | `GdHK2024/Equation22.lean` |
 | R17 | Scale families with a general null; monotone likelihood ratio of the laws of the direction (noncentral t); the safe t-test with minimum effect sizes | staged | S3 | todo | `GdHK2024/SafeTTest.lean` |
 | R18 | Independent Bernoulli observations against the i.i.d. Bernoulli null: the reverse information projection is the i.i.d. law at the average parameter (Example 2) | staged | S4 | proved | `ForLMLExplore/Probability/Distributions/ProdBernoulli.lean`, `ForLMLExplore/EValues/Numeraire/ProdBernoulli.lean`, `GdHK2024/Example2.lean` |
@@ -105,9 +105,9 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   `map_smul_add_stdGaussian_eq_withDensity`). The paper's file identifies the Bayes factor with
   the likelihood ratio of the direction; a port could state that identity in LMLExplore's
   `EValues/TTest.lean` with the explicit density.
-- R15: the GROW and REGROW versions are proved, and the full version in a corrected form
-  (`theorem_1_full_of_klDiv_ne_top`); the full version as stated is false (erratum E6) and its
-  `sorry` stays until the user decides. The minimax step is done directly, without the
+- R15: the GROW, REGROW and full versions are proved. The full version as frozen was false
+  (erratum E6); on the user's decision (2026-12-04) `theorem_1_full` assumes finite divergences
+  between the Bayes marginals of `𝒲₁` and `P_{W₁*}` on the coarsening instead. The minimax step is done directly, without the
   saddle-point theorem of Grünwald and Dawid: `MixtureSegment.lean` holds the two facts on the
   relative entropy of mixtures (`KL((1 - t) R + t P ‖ R) = o(t)` when `KL(P ‖ R) < ∞`, and
   `KL(μ ‖ κ ∘ₘ π) < ∞` when `KL(μ ‖ κ a) < ∞` for `π`-almost every `a`), next to LMLExplore's

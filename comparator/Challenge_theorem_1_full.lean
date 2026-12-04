@@ -1,6 +1,21 @@
 module
 
 public import LMLExplore.EValues.TTest
+public import LMLExplore.EValues.KLInf
+public import Statlib.ForMathlib.MeasureTheory.Integral.EReal.Kernel
+public import LMLExplore.InformationTheory.KullbackLeibler.Domination
+public import Statlib.ForMathlib.InformationTheory.KullbackLeibler.EIntegral
+public import Statlib.ForMathlib.MeasureTheory.Integral.EReal.Bochner
+public import Mathlib.InformationTheory.KullbackLeibler.Basic
+public import Mathlib.Probability.Kernel.Composition.MeasureComp
+public import LMLExplore.InformationTheory.KullbackLeibler.Convex
+public import LMLExplore.InformationTheory.KullbackLeibler.Mixture
+public import TauCeti.InformationTheory.KullbackLeibler.ChainRule
+public import LMLExplore.EValues.EffectiveSet.Basic
+public import LMLExplore.EValues.Numeraire
+public import LMLExplore.EValues.Numeraire.LogOptimal
+public import LMLExplore.MeasureTheory.Integral.EReal
+public import LMLExplore.EValues.EffectiveSet.CountableMixture
 
 /-! # Standalone extraction for `Grunwald2024Safe.theorem_1_full`
 Definitions are copied verbatim; theorem proofs are replaced by `sorry`.
@@ -13,8 +28,14 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 -- Namespace stubs (so later `open`s resolve).
+namespace MeasureTheory
+end MeasureTheory
+namespace ProbabilityTheory
+end ProbabilityTheory
 namespace Grunwald2024Safe
 end Grunwald2024Safe
+namespace InformationTheory
+end InformationTheory
 
 -- ═══ Grunwald2024Safe.GdHK2024.Defs ═══
 @[expose] public section
@@ -38,14 +59,13 @@ end
 open MeasureTheory ProbabilityTheory InformationTheory
 open scoped ENNReal
 namespace Grunwald2024Safe
-variable {Θ 𝓨 𝓥 : Type*} {mΘ : MeasurableSpace Θ} {m𝓨 : MeasurableSpace 𝓨} {m𝓥 : MeasurableSpace 𝓥} [MeasurableSpace.CountablyGenerated 𝓥] {κ : Kernel Θ 𝓨} [IsMarkovKernel κ] {ν : Measure 𝓥} [SigmaFinite ν] {Θ₀ Θ₁ : Set Θ}
+variable {Θ 𝓨 𝓥 : Type*} {mΘ : MeasurableSpace Θ} {m𝓨 : MeasurableSpace 𝓨} {m𝓥 : MeasurableSpace 𝓥} {κ : Kernel Θ 𝓨} [IsMarkovKernel κ] {ν : Measure 𝓥} [SigmaFinite ν] {Θ₀ Θ₁ : Set Θ}
 
-/-- **Theorem 1 in full generality** [GdHK24, Theorem 1, full generality, (25)–(27)]. Let the
-members `P_θ`, `θ ∈ Θ₁`, of the alternative
-have finite divergences `D(P_θ ‖ P_θ')` between them, let `V = g(Y)` be a coarsening of the data
-whose laws `P_θ^[V]` have densities with respect to `ν`, with full support for `θ ∈ Θ₁`, let the
-offset `f` be measurable and bounded on `Θ₁`, `f(W) = ∫ f dW`, and let `𝒲₁` be a convex set of
-priors on `Θ₁`. Assume (25): the prior `W₁*` of `𝒲₁` satisfies
+/-- **Theorem 1 in full generality** [GdHK24, Theorem 1, full generality, (25)–(27)]. Let
+`V = g(Y)` be a coarsening of the data whose laws `P_θ^[V]` have densities with respect to `ν`, with
+full support for `θ ∈ Θ₁`, let the offset `f` be measurable and bounded on `Θ₁`, `f(W) = ∫ f dW`,
+let `𝒲₁` be a convex set of priors on `Θ₁`, and let `W₁* ∈ 𝒲₁` be such that
+`D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞` for every `W ∈ 𝒲₁`. Assume (25):
 `inf_{W₁ ∈ 𝒲₁} inf_{W₀} (D(P_{W₁} ‖ P_{W₀}) - f(W₁))
   = inf_{W₁ ∈ 𝒲₁} inf_{W₀} (D(P_{W₁}^[V] ‖ P_{W₀}^[V]) - f(W₁))
   = inf_{W₀} D(P_{W₁*}^[V] ‖ P_{W₀}^[V]) - f(W₁*)`, which is finite.
@@ -59,16 +79,23 @@ Then there is a sub-probability measure `P₀*^[V]` on the coarsening, with dens
 * if `D(P_{W₁*}^[V] ‖ P₀*^[V]) = D(P_{W₁*}^[V] ‖ P_{W₀*}^[V])` for a prior `W₀*` on `Θ₀`, then
   `P₀*^[V] = P_{W₀*}^[V]`.
 
-The essential uniqueness of `E^f` claimed in the paper is not part of the statement, see erratum
-E4. The space of the coarsening is countably generated, the full support is that of the laws of
-the coarsening, and only the coarsened laws need densities. -/
-theorem theorem_1_full (hΘ₀ : MeasurableSet Θ₀) (hΘ₁ : MeasurableSet Θ₁)
-    (h_kl : ∀ θ ∈ Θ₁, ∀ θ' ∈ Θ₁, klDiv (κ θ) (κ θ') ≠ ∞)
+The paper assumes `D(P_θ ‖ P_θ') < ∞` for `θ, θ' ∈ Θ₁` instead of `D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞`.
+Its proof in Appendix A.2 uses the finiteness of the divergences between the Bayes marginals of
+`𝒲₁`, which the finiteness between the `P_θ` does not give, and the conclusion fails without it
+(erratum E6). Only the divergences to `P_{W₁*}` on the coarsening are needed: the lower bound for
+`W ∈ 𝒲₁` is the first-order condition of the minimality of `W₁*` along the segment from `W₁*` to
+`W` (`ProbabilityTheory.le_eintegral_log_numeraire_of_le_maxEPower`), without the saddle-point
+theorem the paper uses. The essential uniqueness of `E^f` claimed in the paper is not part of the
+statement, see erratum E4. The full support is that of the laws of the coarsening, and only the
+coarsened laws need densities. The space of the coarsening need not be countably generated, and
+`Θ₁` need not be measurable. -/
+theorem theorem_1_full (hΘ₀ : MeasurableSet Θ₀)
     {g : 𝓨 → 𝓥} (hg : Measurable g) (hκν : ∀ θ, (κ θ).map g ≪ ν)
     (h_supp : ∀ θ ∈ Θ₁, ν ≪ (κ θ).map g)
     {f : Θ → ℝ} (hf : Measurable f) (hf_bdd : ∃ C, ∀ θ ∈ Θ₁, |f θ| ≤ C)
     {𝒲₁ : Set (Measure Θ)} (h𝒲₁ : 𝒲₁ ⊆ priors Θ₁) (h𝒲₁_conv : Convex ℝ≥0∞ 𝒲₁)
     {W₁ : Measure Θ} (hW₁ : W₁ ∈ 𝒲₁)
+    (h_kl : ∀ W ∈ 𝒲₁, klDiv ((κ ∘ₘ W).map g) ((κ ∘ₘ W₁).map g) ≠ ∞)
     (h_coarse : ⨅ W ∈ 𝒲₁, ⨅ W₀ ∈ priors Θ₀,
         (klIntegral (κ ∘ₘ W) (κ ∘ₘ W₀) - ((∫ θ, f θ ∂W : ℝ) : EReal)) =
       ⨅ W ∈ 𝒲₁, ⨅ W₀ ∈ priors Θ₀,

@@ -19,19 +19,17 @@ on the coarsening at a prior `W₁*` of `𝒲₁` (25), then the REGROW e-variab
 `f` and to `𝒲₁` is the Bayes factor `p'_{W₁*}(V) / p'₀*(V)` of the coarsened data (26), (27). This
 is the version that applies to the t-test, where the infimum over the data is not attained.
 
-With the paper's hypothesis, finite divergences between the members `P_θ`, `θ ∈ Θ₁`, of the
-alternative, the statement is false when `Θ₁` is infinite (erratum E6): a prior of `𝒲₁` can have
-its Bayes marginal at infinite divergence from `P_{W₁*}`, and the expected logarithm of `E^f`
-under it can be `-∞`. The proof of the paper needs finite divergences between the Bayes marginals.
-With `D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞` for `W ∈ 𝒲₁` instead, the conclusion holds.
+The paper assumes finite divergences between the members `P_θ`, `θ ∈ Θ₁`, of the alternative.
+With that hypothesis the statement is false when `Θ₁` is infinite (erratum E6): a prior of `𝒲₁` can
+have its Bayes marginal at infinite divergence from `P_{W₁*}`, and the expected logarithm of `E^f`
+under it can be `-∞`. The proof of the paper needs finite divergences between the Bayes marginals,
+and the statement here assumes `D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞` for `W ∈ 𝒲₁` instead.
 
 ## Main statements
 
-* `Grunwald2024Safe.theorem_1_full`: [GdHK24, Theorem 1, full generality, (25)–(27)], as frozen
-  at the end of phase 1, with the paper's hypothesis; false (erratum E6), and not proved.
-* `Grunwald2024Safe.theorem_1_full_of_klDiv_ne_top`: [GdHK24, Theorem 1, full generality,
-  (25)–(27)], corrected: the same conclusion, with finite divergences from `P_{W₁*}` on the
-  coarsening instead of finite divergences between the members of the alternative.
+* `Grunwald2024Safe.theorem_1_full`: [GdHK24, Theorem 1, full generality, (25)–(27)], with finite
+  divergences from `P_{W₁*}` on the coarsening instead of finite divergences between the members
+  of the alternative (erratum E6), and without the essential uniqueness (erratum E4).
 
 ## References
 
@@ -47,15 +45,14 @@ open scoped ENNReal
 namespace Grunwald2024Safe
 
 variable {Θ 𝓨 𝓥 : Type*} {mΘ : MeasurableSpace Θ} {m𝓨 : MeasurableSpace 𝓨}
-  {m𝓥 : MeasurableSpace 𝓥} [MeasurableSpace.CountablyGenerated 𝓥]
+  {m𝓥 : MeasurableSpace 𝓥}
   {κ : Kernel Θ 𝓨} [IsMarkovKernel κ] {ν : Measure 𝓥} [SigmaFinite ν] {Θ₀ Θ₁ : Set Θ}
 
-/-- **Theorem 1 in full generality** [GdHK24, Theorem 1, full generality, (25)–(27)]. Let the
-members `P_θ`, `θ ∈ Θ₁`, of the alternative
-have finite divergences `D(P_θ ‖ P_θ')` between them, let `V = g(Y)` be a coarsening of the data
-whose laws `P_θ^[V]` have densities with respect to `ν`, with full support for `θ ∈ Θ₁`, let the
-offset `f` be measurable and bounded on `Θ₁`, `f(W) = ∫ f dW`, and let `𝒲₁` be a convex set of
-priors on `Θ₁`. Assume (25): the prior `W₁*` of `𝒲₁` satisfies
+/-- **Theorem 1 in full generality** [GdHK24, Theorem 1, full generality, (25)–(27)]. Let
+`V = g(Y)` be a coarsening of the data whose laws `P_θ^[V]` have densities with respect to `ν`, with
+full support for `θ ∈ Θ₁`, let the offset `f` be measurable and bounded on `Θ₁`, `f(W) = ∫ f dW`,
+let `𝒲₁` be a convex set of priors on `Θ₁`, and let `W₁* ∈ 𝒲₁` be such that
+`D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞` for every `W ∈ 𝒲₁`. Assume (25):
 `inf_{W₁ ∈ 𝒲₁} inf_{W₀} (D(P_{W₁} ‖ P_{W₀}) - f(W₁))
   = inf_{W₁ ∈ 𝒲₁} inf_{W₀} (D(P_{W₁}^[V] ‖ P_{W₀}^[V]) - f(W₁))
   = inf_{W₀} D(P_{W₁*}^[V] ‖ P_{W₀}^[V]) - f(W₁*)`, which is finite.
@@ -69,53 +66,17 @@ Then there is a sub-probability measure `P₀*^[V]` on the coarsening, with dens
 * if `D(P_{W₁*}^[V] ‖ P₀*^[V]) = D(P_{W₁*}^[V] ‖ P_{W₀*}^[V])` for a prior `W₀*` on `Θ₀`, then
   `P₀*^[V] = P_{W₀*}^[V]`.
 
-The essential uniqueness of `E^f` claimed in the paper is not part of the statement, see erratum
-E4. The space of the coarsening is countably generated, the full support is that of the laws of
-the coarsening, and only the coarsened laws need densities. -/
-theorem theorem_1_full (hΘ₀ : MeasurableSet Θ₀) (hΘ₁ : MeasurableSet Θ₁)
-    (h_kl : ∀ θ ∈ Θ₁, ∀ θ' ∈ Θ₁, klDiv (κ θ) (κ θ') ≠ ∞)
-    {g : 𝓨 → 𝓥} (hg : Measurable g) (hκν : ∀ θ, (κ θ).map g ≪ ν)
-    (h_supp : ∀ θ ∈ Θ₁, ν ≪ (κ θ).map g)
-    {f : Θ → ℝ} (hf : Measurable f) (hf_bdd : ∃ C, ∀ θ ∈ Θ₁, |f θ| ≤ C)
-    {𝒲₁ : Set (Measure Θ)} (h𝒲₁ : 𝒲₁ ⊆ priors Θ₁) (h𝒲₁_conv : Convex ℝ≥0∞ 𝒲₁)
-    {W₁ : Measure Θ} (hW₁ : W₁ ∈ 𝒲₁)
-    (h_coarse : ⨅ W ∈ 𝒲₁, ⨅ W₀ ∈ priors Θ₀,
-        (klIntegral (κ ∘ₘ W) (κ ∘ₘ W₀) - ((∫ θ, f θ ∂W : ℝ) : EReal)) =
-      ⨅ W ∈ 𝒲₁, ⨅ W₀ ∈ priors Θ₀,
-        (klIntegral ((κ ∘ₘ W).map g) ((κ ∘ₘ W₀).map g) - ((∫ θ, f θ ∂W : ℝ) : EReal)))
-    (h_min : ⨅ W ∈ 𝒲₁, ⨅ W₀ ∈ priors Θ₀,
-        (klIntegral ((κ ∘ₘ W).map g) ((κ ∘ₘ W₀).map g) - ((∫ θ, f θ ∂W : ℝ) : EReal)) =
-      (⨅ W₀ ∈ priors Θ₀, klIntegral ((κ ∘ₘ W₁).map g) ((κ ∘ₘ W₀).map g)) -
-        ((∫ θ, f θ ∂W₁ : ℝ) : EReal))
-    (h_fin : ⨅ W₀ ∈ priors Θ₀, klIntegral ((κ ∘ₘ W₁).map g) ((κ ∘ₘ W₀).map g) ≠ ⊤) :
-    ∃ P₀ : Measure 𝓥, P₀ ≪ ν ∧ P₀ Set.univ ≤ 1 ∧
-      klIntegral ((κ ∘ₘ W₁).map g) P₀ =
-        ⨅ W₀ ∈ priors Θ₀, klIntegral ((κ ∘ₘ W₁).map g) ((κ ∘ₘ W₀).map g) ∧
-      IsEVar (fun y ↦ ((κ ∘ₘ W₁).map g).rnDeriv ν (g y) / P₀.rnDeriv ν (g y)) (κ '' Θ₀) ∧
-      ⨅ W ∈ 𝒲₁, (∫ᵉ y, ENNReal.log (((κ ∘ₘ W₁).map g).rnDeriv ν (g y) / P₀.rnDeriv ν (g y))
-          ∂(κ ∘ₘ W) - ((∫ θ, f θ ∂W : ℝ) : EReal)) =
-        ⨆ (E : 𝓨 → ℝ≥0∞) (_ : IsEVar E (κ '' Θ₀)),
-          ⨅ W ∈ 𝒲₁, (∫ᵉ y, ENNReal.log (E y) ∂(κ ∘ₘ W) - ((∫ θ, f θ ∂W : ℝ) : EReal)) ∧
-      (⨆ (E : 𝓨 → ℝ≥0∞) (_ : IsEVar E (κ '' Θ₀)),
-          ⨅ W ∈ 𝒲₁, (∫ᵉ y, ENNReal.log (E y) ∂(κ ∘ₘ W) - ((∫ θ, f θ ∂W : ℝ) : EReal))) =
-        klIntegral ((κ ∘ₘ W₁).map g) P₀ - ((∫ θ, f θ ∂W₁ : ℝ) : EReal) ∧
-      ∀ W₀ ∈ priors Θ₀, klIntegral ((κ ∘ₘ W₁).map g) P₀ =
-          klIntegral ((κ ∘ₘ W₁).map g) ((κ ∘ₘ W₀).map g) →
-        P₀ = (κ ∘ₘ W₀).map g := by
-  sorry
-
-omit [MeasurableSpace.CountablyGenerated 𝓥] in
-/-- **Theorem 1 in full generality, with finite divergences between the Bayes marginals**
-[GdHK24, Theorem 1, full generality, (25)–(27)], corrected as in erratum E6: the conclusion of
-`theorem_1_full`, under the hypothesis `D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞` for every `W ∈ 𝒲₁` instead
-of the finiteness of the divergences between the members of the alternative. The proof in
-Appendix A.2 of the paper uses the finiteness of the divergences between the Bayes marginals of
-`𝒲₁`, which the finiteness between the `P_θ`, `θ ∈ Θ₁`, does not give (erratum E6), and the
-conclusion fails without it. Only the divergences to `P_{W₁*}` on the coarsening are needed: the
-lower bound for `W ∈ 𝒲₁` is the first-order condition of the minimality of `W₁*` along the segment
-from `W₁*` to `W` (`ProbabilityTheory.le_eintegral_log_numeraire_of_le_maxEPower`). The data
-space need not be countably generated, nor `Θ₁` measurable. -/
-lemma theorem_1_full_of_klDiv_ne_top (hΘ₀ : MeasurableSet Θ₀)
+The paper assumes `D(P_θ ‖ P_θ') < ∞` for `θ, θ' ∈ Θ₁` instead of `D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞`.
+Its proof in Appendix A.2 uses the finiteness of the divergences between the Bayes marginals of
+`𝒲₁`, which the finiteness between the `P_θ` does not give, and the conclusion fails without it
+(erratum E6). Only the divergences to `P_{W₁*}` on the coarsening are needed: the lower bound for
+`W ∈ 𝒲₁` is the first-order condition of the minimality of `W₁*` along the segment from `W₁*` to
+`W` (`ProbabilityTheory.le_eintegral_log_numeraire_of_le_maxEPower`), without the saddle-point
+theorem the paper uses. The essential uniqueness of `E^f` claimed in the paper is not part of the
+statement, see erratum E4. The full support is that of the laws of the coarsening, and only the
+coarsened laws need densities. The space of the coarsening need not be countably generated, and
+`Θ₁` need not be measurable. -/
+theorem theorem_1_full (hΘ₀ : MeasurableSet Θ₀)
     {g : 𝓨 → 𝓥} (hg : Measurable g) (hκν : ∀ θ, (κ θ).map g ≪ ν)
     (h_supp : ∀ θ ∈ Θ₁, ν ≪ (κ θ).map g)
     {f : Θ → ℝ} (hf : Measurable f) (hf_bdd : ∃ C, ∀ θ ∈ Θ₁, |f θ| ≤ C)

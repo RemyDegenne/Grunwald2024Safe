@@ -1,0 +1,122 @@
+\chapter{The GRO e-variable}
+\label{chap:gro}
+
+This chapter follows Section~2 of \cite{GdHK24}. For a sub-probability measure $P$, the divergence
+$\D(Q \| P) = \Exp_{Q}[\log (q / p)]$ is Statlib's \texttt{klIntegral}; for probability measures it
+is the Kullback--Leibler divergence. A probability measure $Q$ has \emph{full support} when its
+density $q$ is positive $\mu$-almost everywhere.
+
+\begin{proposition}[{\cite[(9)]{GdHK24}}]
+  \label{eq:9}
+  \lean{Grunwald2024Safe.equation_9}
+  \leanok
+  For a simple null $\{P_0\}$ with density $p_0$, the e-variables are exactly the likelihood ratios
+  $q / p_0$ of the sub-probability densities $q$, up to $P_0$-null sets.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Given $E$, take $q = E p_0$, with $\int q \, d\mu = \Exp_{P_0}[E] \le 1$; conversely
+  $\Exp_{P_0}[q / p_0] = \int p_0 \cdot q / p_0 \, d\mu \le \int q \, d\mu \le 1$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 1, (10), (11)]{GdHK24}}]
+  \label{thm:1}
+  \lean{Grunwald2024Safe.theorem_1}
+  \leanok
+  \uses{def:priors, lem:bayes-mixtures, lem:numeraire, lem:sigma-convex-duality,
+    lem:log-optimal-unique, lem:kl-min-unique}
+  Let $Q$ be a probability measure with full support and density $q$, and assume
+  $\inf_{W_0 \in \Wcal(\Theta_0)} \D(Q \| P_{W_0}) < \infty$. Then there is a sub-probability
+  measure $P_0^*$ with density $p_0^*$ such that $E^* = q / p_0^*$ is an e-variable (10), and,
+  essentially uniquely,
+  \[
+    \sup_{E \in \Ecal(\Theta_0)} \Exp_{Q}[\log E] = \Exp_{Q}[\log E^*]
+    = \inf_{W_0 \in \Wcal(\Theta_0)} \D(Q \| P_{W_0}) = \D(Q \| P_0^*). \tag{11}
+  \]
+  If the infimum is attained at $W_0^*$, then $P_0^* = P_{W_0^*}$.
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:bayes-mixtures, lem:numeraire, lem:sigma-convex-duality, lem:log-optimal-unique,
+    lem:kl-min-unique}
+  The paper relies on the reverse information projection of Li's thesis. Here: take $P_0^*$ to be
+  Statlib's reverse information projection of $Q$ on $\Hcal_0$ and $E^*$ the numeraire
+  (Lemma~\ref{lem:numeraire}); since $Q$ and $\mu$ are equivalent, $q / p_0^*$ is the numeraire
+  $\mu$-almost everywhere, hence an e-variable, with
+  $\Exp_{Q}[\log E^*] = \sup_E \Exp_{Q}[\log E] = \D(Q \| P_0^*)$. The Bayes marginals of the priors
+  on $\Theta_0$ form a $\sigma$-convex set between $\Hcal_0$ and its effective null
+  (Lemma~\ref{lem:bayes-mixtures}), so the largest e-power is the infimum of the divergence over
+  them (Lemma~\ref{lem:sigma-convex-duality}). Essential uniqueness: an e-variable with the same
+  finite expected logarithm is the numeraire $Q$-almost surely (Lemma~\ref{lem:log-optimal-unique}),
+  hence $\mu$-almost everywhere. If $P_{W_0^*}$ attains the infimum, it and $P_0^*$ both minimize the
+  strictly convex $\D(Q \| \cdot)$ over the effective null (Lemma~\ref{lem:kl-min-unique}), and they
+  are absolutely continuous with respect to $\mu$, which is equivalent to $Q$.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 2]{GdHK24}}]
+  \label{cor:2}
+  \lean{Grunwald2024Safe.corollary_2}
+  \leanok
+  \uses{thm:1}
+  In the setting of Theorem~\ref{thm:1}, let $W_0$ be a prior on $\Theta_0$ such that
+  $q / p_{W_0}$ is an e-variable. Then $P_{W_0}$ is the measure $P_0^*$ of Theorem~\ref{thm:1}
+  (so if $P_{W_0}$ is not essentially equal to $P_0^*$, then $q / p_{W_0}$ is not an e-variable);
+  (a) $W_0$ attains $\min_{W} \D(Q \| P_W)$, essentially uniquely; and (b) every prior $W$ with
+  $q / p_W$ an e-variable has $P_W = P_{W_0}$.
+\end{corollary}
+
+\begin{proof}
+  \uses{thm:1}
+  $\Exp_{Q}[\log (q / p_{W_0})] = \D(Q \| P_{W_0}) \ge \inf_W \D(Q \| P_W) = \sup_E \Exp_{Q}[\log E]$,
+  so $q / p_{W_0}$ is GRO and equals $E^*$ essentially (Theorem~\ref{thm:1}); since $q$ is positive
+  and finite $\mu$-almost everywhere, $p_{W_0} = p_0^*$ $\mu$-almost everywhere. The same argument
+  applies to any prior attaining the minimum, and to any prior whose Bayes factor is an e-variable.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 2, (14)]{GdHK24}}]
+  \label{ex:2}
+  \lean{Grunwald2024Safe.example_2}
+  \leanok
+  \uses{lem:numeraire}
+  Let $Y_i \in \{0, 1\}$, $i \in \iota$, be independent with $P(Y_i = 1) = \theta_i$, let
+  $\bar\theta$ be the average of the $\theta_i$, assumed in $(0, 1)$, and let the null be the
+  i.i.d.\ Bernoulli laws $P_m$, $m \in [0, 1]$. The likelihood ratio $E^*$ of the alternative to
+  $P_{\bar\theta}$ is an e-variable and the GRO e-variable under the alternative, with value
+  $\D(P_\theta \| P_{\bar\theta})$, and $P_{\bar\theta}$ attains $\inf_W \D(P_\theta \| P_W)$ over the
+  priors on $[0, 1]$. For the $2 \times 2$ table, $\theta_i = \mu_{1|a}$ or $\mu_{1|b}$ by the
+  category of observation $i$, and $\bar\theta = \mu^\circ$.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:numeraire}
+  The paper cites Turner, Ly and Grünwald. For $m \in [0, 1]$,
+  $\Exp_{P_m}[E^*] = \prod_i \bigl(m \theta_i / \bar\theta + (1 - m)(1 - \theta_i)/(1 - \bar\theta)\bigr)$
+  is log-concave in $m$, equal to one at $m = \bar\theta$, where its logarithmic derivative is
+  $\sum_i (\theta_i / \bar\theta - (1 - \theta_i)/(1 - \bar\theta)) = 0$; so it is at most one. A
+  likelihood ratio against a member of the null that is an e-variable is the numeraire
+  (Lemma~\ref{lem:numeraire}), and the duality gives the value and the minimizing prior.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 3, (15)]{GdHK24}}]
+  \label{ex:3}
+  \lean{Grunwald2024Safe.example_3}
+  \leanok
+  \uses{eq:6}
+  For $n$ i.i.d.\ observations $\Normal(\mu, 1)$, the null $\mu = 0$ and the prior
+  $\Normal(0, 1)$ on $\mu$, the Bayes factor $E = p_W(Y) / p_0(Y)$ is an e-variable, and with
+  $\breve\mu_n = (\sum_{i \le n} Y_i)/(n + 1)$,
+  \[ \log E = -\tfrac12 \log (n + 1) + \tfrac12 (n + 1) \breve\mu_n^2 \]
+  (the paper omits the left-hand side, erratum E1), so $E \ge 20$ exactly when
+  $|\breve\mu_n| \ge \sqrt{(2 \log 20 + \log (n + 1))/(n + 1)}$ (15), with $2 \log 20 \approx 5.99$.
+  Moreover $\breve\mu_n - \hat\mu_n = -\hat\mu_n / (n + 1)$ for the maximum likelihood estimator
+  $\hat\mu_n$ (erratum E2).
+\end{proposition}
+
+\begin{proof}
+  \uses{eq:6}
+  The e-variable is (6). The Gaussian integral
+  $\int \prod_i \varphi(Y_i - m) \varphi(m) \, dm
+    = (n + 1)^{-1/2} \exp\bigl((\sum_i Y_i)^2 / (2(n + 1))\bigr) \prod_i \varphi(Y_i)$
+  gives the formula, and the threshold is a rearrangement.
+\end{proof}

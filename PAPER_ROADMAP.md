@@ -1,12 +1,106 @@
-# Paper roadmap: <title of the paper>
+# Paper roadmap: Safe testing
 
-Paper: PAPEROWNER/PAPERREPO · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 942eb2f42a39 · Refreshed 2026-12-04
 
 ## Items
 
 | Id | Item | Tag | Link | Status | Files |
 |---|---|---|---|---|---|
+| R1 | E-variables are conservative p-variables (Markov) | exists | `ProbabilityTheory.IsEVar.isPVar_inv` | – | |
+| R2 | Conditional e-variables and their running products, test supermartingales | exists | `ProbabilityTheory.isTestSupermartingale_prod` | – | |
+| R3 | Values of test supermartingales at stopping times, possibly infinite | exists | `ProbabilityTheory.IsTestSupermartingale.isEVar_stoppedValueLimsup` | – | |
+| R4 | Ville's inequality for test supermartingales | exists | `ProbabilityTheory.IsTestSupermartingale.measure_exists_inv_le_le` | – | |
+| R5 | Numeraire, reverse information projection and the duality with the effective null | exists | `ProbabilityTheory.maxEPower_eq_klInf_effectiveSet` | – | |
+| R6 | σ-convex sets between a dominated null and its effective null: countable mixtures suffice | exists | `ProbabilityTheory.maxEPower_eq_iInf_klIntegral_of_isSigmaConvex` | – | |
+| R7 | Log-optimal e-variables are the numeraire, finite case | exists | `ProbabilityTheory.IsEVar.ae_eq_numeraire_of_maxEPower_le` | – | |
+| R8 | Exponential families: the boundary likelihood ratio is the numeraire of a one-sided null | exists | `ProbabilityTheory.isNumeraire_expFamily_image` | – | |
+| R9 | The t-test e-variable is GROW under a logarithmic moment | exists | `ProbabilityTheory.isGreatest_iInf_eintegral_log_tTestAlt` | – | |
+| R10 | Bayes marginals over priors on a null: σ-convex, in the effective null; the GRO e-variable for Bayes mixtures and its uniqueness (Theorem 1, Corollary 2) | target | EValues 1.2 | todo | `GdHK2024/Theorem1.lean`, `GdHK2024/Corollary2.lean` |
+| R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | todo | `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
+| R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | todo | `GdHK2024/Example1.lean` |
+| R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | todo | `GdHK2024/Theorem2.lean` |
+| R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | todo | `GdHK2024/Equation29.lean` |
+| R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | todo | `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
+| R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | todo | `GdHK2024/Equation22.lean` |
+| R17 | Scale families with a general null; monotone likelihood ratio of the laws of the direction (noncentral t); the safe t-test with minimum effect sizes | staged | S3 | todo | `GdHK2024/SafeTTest.lean` |
+| R18 | Independent Bernoulli observations against the i.i.d. Bernoulli null: the reverse information projection is the i.i.d. law at the average parameter (Example 2) | staged | S4 | todo | `GdHK2024/Example2.lean` |
+| R19 | The paper's own statements: (6), (9), the z-test Bayes factor (Example 3) and the sample size of the GROW z-test ((32)) | paper | | todo | `GdHK2024/Equation6.lean`, `GdHK2024/Equation9.lean`, `GdHK2024/Example3.lean`, `GdHK2024/Equation32.lean` |
 
 ## Notes
 
+- R10: EValues 1.2 lists "the GROW theorem of [GdHK24, Theorem 1] for Bayes mixtures over a
+  null" among the corollaries of the identification of numeraires; LMLExplore's
+  `maxEPower_eq_iInf_klIntegral_of_isSigmaConvex` already gives the value, so the port adds the
+  σ-convexity of the Bayes marginals of a kernel over the priors on a measurable set, their
+  membership in the effective null, and the uniqueness of the minimizer of `klIntegral Q ·` over a
+  convex set (on the support of `Q`). State them for any Markov kernel, not only for densities.
+- R11: EValues 1.2 asks for "families with a monotone likelihood ratio, whose likelihood ratio of
+  `θ'` to `θ₀ ≤ θ'` is the numeraire of `{P θ | θ ≤ θ₀}` under `P θ'` [RW, Proposition 2.18]". The
+  port should define the monotone likelihood ratio for densities with respect to a σ-finite
+  measure (the cross-product form of `HasMonotoneLikelihoodRatio`), prove stochastic dominance for
+  `[0, ∞]`- and `[-∞, ∞]`-valued nondecreasing functions of the statistic, and derive the numeraire
+  statement; the GROW part of Proposition 3 goes beyond the target and belongs with S1.
+- R12: EValues 4.1's likelihood ratio processes, for the Bayes mixture `κ ∘ₘ W`: the chain rule of
+  the Bayes factor through Mathlib's `posterior`.
+- R13: the t-test file proves its bound through private log-polar coordinates; the port makes the
+  reduction public and states the infimum of the divergence over priors on the scale.
+- R14: EValues 1.5's t-test item speaks of "the Bayes factor of the t-test with a prior `W` on the
+  effect size", while LMLExplore states its result for the likelihood ratio of the direction and
+  notes that the identity with the Bayes factor is not formalized; this item supplies it, through
+  the density of the direction under a density on a finite-dimensional inner product space
+  (Mathlib's `homeomorphUnitSphereProd`).
+- R17: the safe t-test needs LMLExplore's scale-family bound for a null that is itself a shifted
+  law with a dependent radius (generalizing `iInf_eintegral_log_scaleAlt_le`), and the monotone
+  likelihood ratio of the laws of the direction of `N(δ v, I)` in `⟨Y / ‖Y‖, v⟩` (Kruskal 1954 for
+  the noncentral t-distribution).
+- R19: (6), (9) and (32) are proved or elementary; Example 3 is a Gaussian computation.
+
 ## Proposed targets
+
+### S1. GROW and REGROW e-variables from the joint information projection
+
+For a Markov kernel `κ : Kernel Θ 𝓨` with densities with respect to a σ-finite measure, measurable
+`Θ₀, Θ₁ ⊆ Θ`, a measurable offset `f` bounded on `Θ₁` and a convex set `𝒲₁` of priors on `Θ₁`:
+if a prior `W₁* ∈ 𝒲₁` attains `inf_{W₁ ∈ 𝒲₁} inf_{W₀} (D(P_{W₁} ‖ P_{W₀}) - f(W₁))` and the members
+of the alternative have full support and pairwise finite divergences, then the Bayes factor of
+`P_{W₁*}` against its reverse information projection on the null is an e-variable attaining
+`sup_E inf_{W ∈ 𝒲₁} (E_{P_W} [log E] - f(W))`, essentially uniquely, with the value
+`D(P_{W₁*} ‖ P₀*) - f(W₁*)` [GdHK24, Theorem 1, generalisations]; the version with a coarsening
+`V = g(Y)` whose infimum is attained on `V` and equal to that on `Y` [GdHK24, Theorem 1, full
+generality], without uniqueness. The proof is a direct minimax step along the segments
+`(1 - λ) W₁* + λ W` (the divergence of a mixture towards one of its components is `o(λ)`), in place
+of the saddle-point theorem of P. D. Grünwald and A. P. Dawid, *Game theory, maximum entropy,
+minimum discrepancy and robust Bayesian decision theory*, Ann. Statist. 32 (2004). LMLRoadmaps
+lists composite-alternative GROW over finitely additive closures [RLRR26] as outside EValues; this
+target is the classical attained case.
+
+### S2. The redundancy–capacity theorem
+
+For a Markov kernel `κ : Kernel Θ 𝓨`, a reference `P₀` and a set `Θ₁` on which `D(P_θ ‖ P₀)` is
+bounded: the compensation identity
+`D(P_W ‖ P₀) - E_{θ ∼ W} [D(P_θ ‖ P₀)] = -E_{θ ∼ W} [D(P_θ ‖ P_W)]`, and, when a prior attains the
+capacity `sup_W E_{θ ∼ W} [D(P_θ ‖ P_W)]`, the equality of the capacity with the minimax redundancy
+`inf_P sup_{θ ∈ Θ₁} D(P_θ ‖ P)` over sub-probability measures, attained by the Bayes marginal
+(T. M. Cover and J. A. Thomas, *Elements of information theory*, §13.1; Gallager's
+redundancy–capacity theorem), and its reading as the REGROW e-variable of a simple null
+[GdHK24, (22)].
+
+### S3. Scale families with a general null and the safe t-test
+
+LMLExplore's GROW bound for scale families in log-polar coordinates, for a null that is the family
+of the shifts `scaleAlt Q₀ t` of an arbitrary law `Q₀` of (log-radius, direction) instead of
+`scaleNull ν π₀ t` with an independent radius, under first moments of the log-radius; the monotone
+likelihood ratio of the laws of the direction of `N(δ v, I)`, `δ ∈ ℝ`, in `⟨Y / ‖Y‖, v⟩`
+(W. Kruskal, *The monotonicity of the ratio of two noncentral t density functions*, Ann. Math.
+Statist. 25 (1954)); and the safe t-test with minimum effect sizes: the likelihood ratio of the
+direction at `δ⁺` against `δ⁻` is GROW for `{δ ≥ δ⁺}` against `{δ ≤ δ⁻}`, at every scale
+[GdHK24, §4.3; PLdHG24]. LMLRoadmaps lists group invariance through amenable groups [PLdHG24] as
+outside EValues; this target is the scale group of the t-test.
+
+### S4. E-values for 2 × 2 contingency tables
+
+For independent Bernoulli observations with parameters `θ_i` and the null of the i.i.d. Bernoulli
+laws, the reverse information projection of the alternative is the i.i.d. law at the average
+`θ̄`, so the numeraire is the likelihood ratio against it [GdHK24, Example 2; R. Turner, A. Ly and
+P. Grünwald, *Safe tests and always-valid confidence intervals for contingency tables and beyond*,
+arXiv:2106.02693], with the stratified version for several categories.

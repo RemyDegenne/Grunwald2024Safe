@@ -1,7 +1,7 @@
 # A paper project on top of LMLExplore. LMLExplore brings Mathlib, Tau Ceti and LML at the versions
 # it pins: never require them here, or at other revisions (`scripts/check-pins.sh` checks).
-name = "PaperLib"
-defaultTargets = ["PaperLib"]
+name = "Grunwald2024Safe"
+defaultTargets = ["Grunwald2024Safe"]
 lintDriver = "batteries/runLinter"
 
 [leanOptions]
@@ -25,7 +25,7 @@ name = "checkdecls"
 git = "https://github.com/PatrickMassot/checkdecls.git"
 
 [[lean_lib]]
-name = "PaperLib"
+name = "Grunwald2024Safe"
 
 # Comparator (https://github.com/leanprover/comparator) challenge and solution modules for the
 # headline results listed in formalization.yaml; see comparator/README.md. One library with a stub
@@ -39,4 +39,26 @@ leanOptions = { weak.linter.mathlibStandardSet = false, weak.linter.style.header
 globs = [
   "Comparator",
   "Solution",
+  "Challenge_proposition_1",
+  "Challenge_equation_6",
+  "Challenge_proposition_2_1",
+  "Challenge_proposition_2_2",
+  "Challenge_corollary_1",
+  "Challenge_example_1",
+  "Challenge_equation_9",
+  "Challenge_theorem_1",
+  "Challenge_corollary_2",
+  "Challenge_example_2",
+  "Challenge_example_3",
+  "Challenge_theorem_1_grow",
+  "Challenge_proposition_3",
+  "Challenge_example_4",
+  "Challenge_theorem_1_regrow",
+  "Challenge_equation_22",
+  "Challenge_theorem_1_full",
+  "Challenge_equation_29",
+  "Challenge_theorem_2",
+  "Challenge_theorem_2_grow",
+  "Challenge_safe_tTest",
+  "Challenge_equation_32",
 ]

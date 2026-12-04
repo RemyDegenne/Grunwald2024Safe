@@ -5,55 +5,69 @@
 version: "v0.4"
 
 project:
-  name: "PAPERREPO"
+  name: "Grunwald2024Safe"
   description: >-
-    <One paragraph: which paper, which results, on which libraries (LMLExplore, and through it
-    LML, Tau Ceti and Mathlib), in which generality, and the two-phase plan (phase 1 sorry-ed
-    headline statements with comparator challenges, phase 2 proofs).>
+    A Lean 4 formalization of the main text of "Safe testing" by Peter Grünwald, Rianne de Heide
+    and Wouter M. Koolen (J. R. Stat. Soc. Ser. B 86, 2024, arXiv:1906.07801v5): e-variables and
+    optional continuation, the GRO e-variable as a Bayes factor against the reverse information
+    projection (Theorem 1 and its GROW, REGROW and full versions), monotone likelihood ratios, the
+    redundancy–capacity theorem, the Bayesian and safe t-tests (Theorem 2) and the sample size of
+    the GROW z-test. It builds on LMLExplore (and through it Statlib, LML, Tau Ceti and Mathlib),
+    whose e-values library already holds much of the paper, in the generality of the literature.
+    Phase 1: headline statements with comparator challenges; phase 2: proofs.
   authors:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   responsible_maintainers:
-    - "PAPERAUTHOR"
+    - "Remy Degenne"
   license: "Apache-2.0"
-  repository: "https://github.com/PAPEROWNER/PAPERREPO"
-  blueprint: "https://PAPEROWNER.github.io/PAPERREPO/blueprint/"
+  repository: "https://github.com/RemyDegenne/Grunwald2024Safe"
+  blueprint: "https://RemyDegenne.github.io/Grunwald2024Safe/blueprint/"
 
 repository:
   role: "substantive-development"
 
 sources:
-  - title: "<Paper title>"
+  - title: "Safe testing"
     authors:
-      - "<Paper author>"
-    id: "<Venue year, paper number or arXiv id, with the revision whose numbering the citations use>"
-    type: "conference-paper"
-    location: "<Which results of the paper are formalized; see status.scope>"
+      - "Peter Grünwald"
+      - "Rianne de Heide"
+      - "Wouter M. Koolen"
+    id: "J. R. Stat. Soc. Ser. B 86 (2024) 1091–1128, doi:10.1093/jrsssb/qkae011; arXiv:1906.07801v5, whose numbering the citations use"
+    type: "journal-article"
+    location: "Main text, Sections 1–6: Propositions 1–3, Corollaries 1–2, Theorem 1 (four versions), Theorem 2, Examples 1–4, (6), (9), (22), (29), (32); see status.scope"
     relationship: "formalizes"
     license: ""
     author_endorsement: "not-contacted"
     note: >-
-      <Where the paper source lives (source/), that the blueprint is a derived artifact of this
-      project, and whether the formalizer is an author. Errors found in the paper are in
-      notes/paper-errata.md.>
+      The arXiv sources of v5 are in source/. The blueprint is a derived artifact of this
+      project. The formalizer is not an author. Errors found in the paper are in
+      notes/paper-errata.md.
 
 related_formalizations: []   # earlier or parallel formalizations of this paper, if any
 
 classification:
-  arxiv: ["<primary arXiv category>"]
+  arxiv: ["math.ST"]
   msc2020:
-    - "<MSC code>"   # <meaning>
+    - "62F03"   # Parametric hypothesis testing
+    - "62L10"   # Sequential statistical analysis
+    - "94A17"   # Measures of information, entropy
 
 status:
   scope: >-
-    <Phase 1: list every headline result with its Lean name and blueprint label.
-    Phase 2: what is proved, what is not, and the dated history of major changes.>
-  sorry_count: 0
+    Phase 1 done (2026-12-04): 22 headline statements, listed in alignment.statements with
+    their Lean names and blueprint labels, agent-reviewed, with comparator challenges. 7
+    follow from LMLExplore and are proved: Propositions 1 and 2, Corollary 1, (6), (9) and
+    the GROW property of the t-test e-variable (theorem_2_grow). 15 are sorry: Theorem 1 in
+    its four versions and Corollary 2, Proposition 3, Examples 1–4, (22), (29), Theorem 2,
+    the safe t-test with minimum effect sizes and the corrected (32). Five errors of the
+    paper are in notes/paper-errata.md (E1–E5).
+  sorry_count: 15
   sorry_in_definitions: 0
 
 automation:
   methods:
     - method: "agent"
-      models: ["<the Claude models that wrote the code, e.g. claude-opus-5-5>"]
+      models: ["claude-opus-5-5"]
       framework: "Claude Code"
       tool_setup: >-
         The formalize-paper skill of the lml plugin
@@ -65,14 +79,15 @@ review:
   # unchecked until the phase-1 statement check; then self-assessed once the user has checked the
   # statements (author-verified when the user is an author of the paper), agent-reviewed while only
   # an agent has.
-  status: "unchecked"
-  reviewers: []
+  status: "agent-reviewed"
+  reviewers: ["Claude Opus 5.5 (the formalizing agent), 2026-12-04"]
   notes: >-
-    <Who checked the headline statements against the paper, and when. Comparator checks that the
-    project proves exactly them.>
+    The formalizing agent checked each headline statement against arXiv:1906.07801v5 on
+    2026-12-04, set its relation and recorded the errors of the paper (E1–E5). No human has
+    checked them yet. Comparator checks that the project proves exactly these statements.
 
 alignment:
-  namespace: "PaperLib"
+  namespace: "Grunwald2024Safe"
   note: >-
     The full source-to-Lean map is the blueprint: each environment of blueprint/src/chapters/*.tex
     carries a \lean{} tag. Only the headline statements are repeated here. Each has its Literature
@@ -80,9 +95,187 @@ alignment:
     statement is more general), narrowMatch (the paper's is) or hasPart; and its entry in
     notes/paper-errata.md when the paper had to be corrected.
   statements:
-    - source: "<blueprint label> — <Theorem 1 of the paper>"
-      lean: "PaperLib.<name>"
-      module: "PaperLib.PaperResults.<File>"
-      status: "stated"
+    - source: "prop:1 — Proposition 1"
+      lean: "Grunwald2024Safe.proposition_1"
+      module: "Grunwald2024Safe.GdHK2024.Proposition1"
+      status: "proved"
+      relation: "broadMatch"
+      note: >-
+        Any null of measures, every level α ∈ [0, ∞]; the p-variable is LMLExplore's IsPVar.
+    - source: "eq:6 — (6)"
+      lean: "Grunwald2024Safe.equation_6"
+      module: "Grunwald2024Safe.GdHK2024.Equation6"
+      status: "proved"
       relation: "exactMatch"
-      # erratum: "E1"
+      note: >-
+        Positive density of P₀ written μ ≪ P₀; any prior W on the parameter space.
+    - source: "prop:2-1 — Proposition 2 (1)"
+      lean: "Grunwald2024Safe.proposition_2_1"
+      module: "Grunwald2024Safe.GdHK2024.Proposition2"
+      status: "proved"
+      relation: "broadMatch"
+      note: >-
+        Conditional e-variables in LMLExplore's set-integral form (IsCondEVar), equivalent
+        to Definition 1; null members of mass at most one.
+    - source: "prop:2-2 — Proposition 2 (2)"
+      lean: "Grunwald2024Safe.proposition_2_2"
+      module: "Grunwald2024Safe.GdHK2024.Proposition2"
+      status: "proved"
+      relation: "closeMatch"
+      note: >-
+        The value at τ = ∞, which the paper leaves implicit, is the upper limit of the
+        process, almost surely its limit.
+    - source: "cor:1 — Corollary 1"
+      lean: "Grunwald2024Safe.corollary_1"
+      module: "Grunwald2024Safe.GdHK2024.Corollary1"
+      status: "proved"
+      relation: "broadMatch"
+      note: >-
+        Every level α ∈ [0, ∞]; null members of mass at most one.
+    - source: "ex:1 — Example 1, (8)"
+      lean: "Grunwald2024Safe.example_1"
+      module: "Grunwald2024Safe.GdHK2024.Example1"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        Two batches of fixed sizes, independent given θ, with Mathlib's posterior; the paper
+        lets the second sample size depend on the first batch. States the conditional
+        e-variable property of the second Bayes factor and the identity (8), for μ₁-almost
+        every first batch.
+    - source: "eq:9 — (9)"
+      lean: "Grunwald2024Safe.equation_9"
+      module: "Grunwald2024Safe.GdHK2024.Equation9"
+      status: "proved"
+      relation: "closeMatch"
+      note: >-
+        The correspondence holds up to P₀-null sets, for measurable E and σ-finite P₀.
+    - source: "thm:1 — Theorem 1"
+      lean: "Grunwald2024Safe.theorem_1"
+      module: "Grunwald2024Safe.GdHK2024.Theorem1"
+      status: "stated"
+      relation: "broadMatch"
+      note: >-
+        Essential uniqueness is stated μ-almost everywhere, which implies the paper's P_θ-
+        almost surely for every θ; Θ₀ is measurable.
+    - source: "cor:2 — Corollary 2"
+      lean: "Grunwald2024Safe.corollary_2"
+      module: "Grunwald2024Safe.GdHK2024.Corollary2"
+      status: "stated"
+      relation: "broadMatch"
+      note: >-
+        Concludes equality of the Bayes marginals as measures, which implies essential
+        equality.
+    - source: "ex:2 — Example 2, (14)"
+      lean: "Grunwald2024Safe.example_2"
+      module: "Grunwald2024Safe.GdHK2024.Example2"
+      status: "stated"
+      relation: "broadMatch"
+      note: >-
+        Independent Bernoulli observations with arbitrary parameters θ_i, of average in (0,
+        1); the 2 × 2 table is the case of two categories. The paper cites Turner, Ly and
+        Grünwald for the RIPr.
+    - source: "ex:3 — Example 3, (15)"
+      lean: "Grunwald2024Safe.example_3"
+      module: "Grunwald2024Safe.GdHK2024.Example3"
+      status: "stated"
+      relation: "closeMatch"
+      erratum: "E2"
+      note: >-
+        The paper's display has no left-hand side (E1) and rounds 2 log 20 to 5.99; the last
+        conjunct states the corrected difference between the Bayes and maximum likelihood
+        estimators (E2).
+    - source: "thm:1-grow — Theorem 1, first generalisation, (16)"
+      lean: "Grunwald2024Safe.theorem_1_grow"
+      module: "Grunwald2024Safe.GdHK2024.Theorem1Grow"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        The data space is countably generated (for the measurability of θ ↦ D(P_θ ‖ ·));
+        essential uniqueness μ-almost everywhere.
+    - source: "prop:3 — Proposition 3, (18)"
+      lean: "Grunwald2024Safe.proposition_3"
+      module: "Grunwald2024Safe.GdHK2024.Proposition3"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        Positive finite densities, so that the likelihood ratio is defined everywhere (the
+        paper leaves 0/0 implicit); Θ need not be connected. Also states the GROW value
+        D(P_δ⁺ ‖ P_δ⁻), (42) of the proof.
+    - source: "ex:4 — Example 4"
+      lean: "Grunwald2024Safe.example_4"
+      module: "Grunwald2024Safe.GdHK2024.Example4"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        Natural parametrization instead of the mean-value one, an increasing
+        reparametrization; parameters in the interior of the natural parameter space.
+    - source: "thm:1-regrow — Theorem 1, further generalisation, (19), (20)"
+      lean: "Grunwald2024Safe.theorem_1_regrow"
+      module: "Grunwald2024Safe.GdHK2024.Theorem1Regrow"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        Measurable offset bounded on Θ₁; countably generated data space; essential
+        uniqueness μ-almost everywhere.
+    - source: "eq:22 — (22)"
+      lean: "Grunwald2024Safe.equation_22"
+      module: "Grunwald2024Safe.GdHK2024.Equation22"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        Under the hypotheses of the further generalisation for the simple null and the
+        offset D(P_θ ‖ P_θ₀); the infimum over sub-probability densities q is over sub-
+        probability measures absolutely continuous with respect to μ.
+    - source: "thm:1-full — Theorem 1, full generality, (25)–(27)"
+      lean: "Grunwald2024Safe.theorem_1_full"
+      module: "Grunwald2024Safe.GdHK2024.Theorem1Full"
+      status: "stated"
+      relation: "hasPart"
+      erratum: "E4"
+      note: >-
+        Without the essential uniqueness, whose proof covers only V = Y (E4); the projection
+        property of P₀* is stated on the coarsening (E3); full support of the laws of the
+        coarsening.
+    - source: "eq:29 — (28), (29)"
+      lean: "Grunwald2024Safe.equation_29"
+      module: "Grunwald2024Safe.GdHK2024.Equation29"
+      status: "stated"
+      relation: "closeMatch"
+      note: >-
+        The coarsening is the direction Y/‖Y‖ instead of Y/|Y_1| (the same σ-algebra on {Y_1
+        ≠ 0}); any finite-dimensional inner product space and mean direction; also states
+        that tTestDensity is the density of the alternative.
+    - source: "thm:2 — Theorem 2, (30)"
+      lean: "Grunwald2024Safe.theorem_2"
+      module: "Grunwald2024Safe.GdHK2024.Theorem2"
+      status: "stated"
+      relation: "broadMatch"
+      note: >-
+        A logarithmic moment of W instead of a moment of order 2 + ε; any finite-dimensional
+        inner product space and mean direction; the coarsening is the direction Y/‖Y‖.
+    - source: "thm:2-grow — §4.3, the GROW property of (28)"
+      lean: "Grunwald2024Safe.theorem_2_grow"
+      module: "Grunwald2024Safe.GdHK2024.Theorem2"
+      status: "proved"
+      relation: "broadMatch"
+      note: >-
+        A logarithmic moment of W instead of a moment of order 2 + ε; GROW among all
+        e-variables relative to the priors on the scale, which with the marginal W on δ are
+        the paper's 𝒲₁.
+    - source: "safe-ttest — §4.3, safe t-test with minimum effect sizes"
+      lean: "Grunwald2024Safe.safe_tTest"
+      module: "Grunwald2024Safe.GdHK2024.SafeTTest"
+      status: "stated"
+      relation: "broadMatch"
+      note: >-
+        GROW among all e-variables for the null {δ ≤ δ⁻}; the paper shows the optimality
+        among its REGROW e-variables E*_δ.
+    - source: "eq:32 — (32)"
+      lean: "Grunwald2024Safe.equation_32"
+      module: "Grunwald2024Safe.GdHK2024.Equation32"
+      status: "stated"
+      relation: "closeMatch"
+      erratum: "E5"
+      note: >-
+        States the corrected power condition (z_β + √(z_β² + 2 log (1/α)))² ≤ n δ² instead
+        of the paper's formula (E5).

@@ -1,0 +1,197 @@
+\chapter{REGROW, nuisance parameters and the t-test}
+\label{chap:regrow}
+
+This chapter follows Section~4 of \cite{GdHK24}. For an offset $f$, bounded on $\Theta_1$, with
+$f(W) = \Exp_{\theta \sim W}[f(\theta)]$, the REGROW criterion asks for an e-variable attaining
+$\sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))$.
+
+\begin{theorem}[{\cite[Theorem 1, further generalisation, (19), (20)]{GdHK24}}]
+  \label{thm:1-regrow}
+  \lean{Grunwald2024Safe.theorem_1_regrow}
+  \leanok
+  \uses{thm:1, lem:regrow-upper, lem:regrow-lower}
+  Let the $P_\theta$, $\theta \in \Theta_1$, have full support and pairwise finite divergences, let
+  $f$ be bounded on $\Theta_1$, and let the prior $W_1^*$ on $\Theta_1$ attain
+  $\inf_{W_1, W_0} (\D(P_{W_1} \| P_{W_0}) - f(W_1)) = \inf_{W_0} \D(P_{W_1^*} \| P_{W_0}) - f(W_1^*)
+  < \infty$. Then there is a sub-probability measure $P_0^*$ with
+  $\D(P_{W_1^*} \| P_0^*) = \inf_{W_0} \D(P_{W_1^*} \| P_{W_0})$ such that
+  $E^f = p_{W_1^*} / p_0^*$ (19) is an e-variable and, essentially uniquely,
+  \[
+    \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E^f] - f(\theta))
+    = \sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))
+    = \D(P_{W_1^*} \| P_0^*) - f(W_1^*). \tag{20}
+  \]
+  If $\D(P_{W_1^*} \| P_0^*) = \D(P_{W_1^*} \| P_{W_0^*})$, then $P_0^* = P_{W_0^*}$.
+\end{theorem}
+
+\begin{proof}
+  \uses{thm:1, lem:regrow-upper, lem:regrow-lower}
+  Appendix A.2 of the paper, with the minimax step done directly. $P_0^*$ and the e-variable
+  property come from Theorem~\ref{thm:1} applied to $Q = P_{W_1^*}$. The upper bound is
+  Lemma~\ref{lem:regrow-upper}, the lower bound for $E^f$ is Lemma~\ref{lem:regrow-lower}. An
+  e-variable attaining (20) has $\Exp_{P_{W_1^*}}[\log E] \ge \D(P_{W_1^*} \| P_0^*)$, the GRO value of
+  $P_{W_1^*}$, so it is $E^f$ by the uniqueness of Theorem~\ref{thm:1}. The last claim is that of
+  Theorem~\ref{thm:1}.
+\end{proof}
+
+\begin{proposition}[{\cite[(22)]{GdHK24}}, redundancy--capacity]
+  \label{eq:22}
+  \lean{Grunwald2024Safe.equation_22}
+  \leanok
+  \uses{thm:1-regrow, eq:9, lem:compensation}
+  For a simple null $\{P_{\theta_0}\}$ and the offset $f(\theta) = \D(P_\theta \| P_{\theta_0})$,
+  bounded on $\Theta_1$, under the hypotheses of Theorem~\ref{thm:1-regrow},
+  \[
+    \sup_{\theta \in \Theta_1} \D(P_\theta \| P_{W_1^*}) = \inf_{q} \sup_{\theta \in \Theta_1}
+    \D(P_\theta \| q) = \sup_{W_1} \Exp_{\theta \sim W_1}[\D(P_\theta \| P_{W_1})],
+  \]
+  the infimum over the sub-probability densities $q$ and the last supremum over the priors on
+  $\Theta_1$.
+\end{proposition}
+
+\begin{proof}
+  \uses{thm:1-regrow, eq:9, lem:compensation}
+  By (9), the e-variables are the $q / p_{\theta_0}$, and
+  $\Exp_{P_\theta}[\log (q / p_{\theta_0})] - f(\theta) = -\D(P_\theta \| q)$. Taking negatives in (20)
+  gives the first equality. The value $\D(P_{W_1^*} \| P_{\theta_0}) - f(W_1^*)$ is
+  $-\Exp_{W_1^*}[\D(P_\theta \| P_{W_1^*})]$ by the compensation identity
+  (Lemma~\ref{lem:compensation}), and by the same identity $W_1^*$ maximizes
+  $\Exp_{W_1}[\D(P_\theta \| P_{W_1})]$.
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 1, full generality, (25)--(27)]{GdHK24}}]
+  \label{thm:1-full}
+  \lean{Grunwald2024Safe.theorem_1_full}
+  \leanok
+  \uses{thm:1, lem:regrow-upper, lem:regrow-lower}
+  Let $V = g(Y)$ be a coarsening whose laws $P_\theta^{[V]}$ have densities with respect to $\nu$,
+  with full support for $\theta \in \Theta_1$, let the $P_\theta$, $\theta \in \Theta_1$, have
+  pairwise finite divergences, $f$ bounded on $\Theta_1$, $\Wcal_1$ a convex set of priors on
+  $\Theta_1$ and $W_1^* \in \Wcal_1$ with (25):
+  $\inf_{W_1 \in \Wcal_1} \inf_{W_0} (\D(P_{W_1} \| P_{W_0}) - f(W_1))
+    = \min_{W_1 \in \Wcal_1} \inf_{W_0} (\D(P_{W_1}^{[V]} \| P_{W_0}^{[V]}) - f(W_1))
+    = \inf_{W_0} \D(P_{W_1^*}^{[V]} \| P_{W_0}^{[V]}) - f(W_1^*) < \infty$.
+  Then there is a sub-probability measure $P_0^{*[V]}$ with
+  $\D(P_{W_1^*}^{[V]} \| P_0^{*[V]}) = \inf_{W_0} \D(P_{W_1^*}^{[V]} \| P_{W_0}^{[V]})$ (erratum E3)
+  such that $E^f = p'_{W_1^*}(V) / p_0^{*\prime}(V)$ (26) is an e-variable and
+  \[
+    \inf_{W \in \Wcal_1} (\Exp_{P_W}[\log E^f] - f(W))
+    = \sup_{E} \inf_{W \in \Wcal_1} (\Exp_{P_W}[\log E] - f(W))
+    = \D(P_{W_1^*}^{[V]} \| P_0^{*[V]}) - f(W_1^*), \tag{27}
+  \]
+  the supremum being over all the e-variables, functions of $Y$. If
+  $\D(P_{W_1^*}^{[V]} \| P_0^{*[V]}) = \D(P_{W_1^*}^{[V]} \| P_{W_0^*}^{[V]})$, then
+  $P_0^{*[V]} = P_{W_0^*}^{[V]}$. The essential uniqueness that the paper also claims is not stated
+  (erratum E4).
+\end{theorem}
+
+\begin{proof}
+  \uses{thm:1, lem:regrow-upper, lem:regrow-lower}
+  As for Theorem~\ref{thm:1-regrow}, on the coarsening: Theorem~\ref{thm:1} on $V$ gives
+  $P_0^{*[V]}$ and the e-variable; the upper bound over all e-variables of $Y$ is
+  Lemma~\ref{lem:regrow-upper} with (25); the lower bound is Lemma~\ref{lem:regrow-lower} on $V$
+  with the convex set $\Wcal_1$.
+\end{proof}
+
+\section{The t-test}
+
+The data are $Y \in E$, a finite-dimensional inner product space ($E = \R^n$ in the paper); under
+$P_{\delta, \sigma}$, $Y = \sigma (\delta v + Z)$ with $Z$ standard Gaussian and a mean direction
+$v$ ($v = (1, \dots, 1)$ in the paper), and $P_{W, \sigma}$ mixes $\delta \sim W$. The null is
+$\{P_{0, \sigma} : \sigma > 0\}$. The coarsening is the direction $V = Y / \|Y\|$, which generates the
+same $\sigma$-algebra as the paper's $Y / |Y_1|$ on $\{Y_1 \neq 0\}$, and whose law under
+$P_{W, \sigma}$ does not depend on $\sigma$; write $P^{[V]}_W$ for it.
+
+\begin{definition}
+  \label{def:ttest-density}
+  \lean{Grunwald2024Safe.tTestDensity}
+  \leanok
+  The density of $P_{W, \sigma}$ with respect to the volume:
+  $p_{W, \sigma}(y) = \int (2\pi\sigma^2)^{-d/2} \exp(-\|y / \sigma - \delta v\|^2 / 2) \, dW(\delta)$,
+  with $d$ the dimension of $E$.
+\end{definition}
+
+\begin{proposition}[{\cite[(28), (29)]{GdHK24}}]
+  \label{eq:29}
+  \lean{Grunwald2024Safe.equation_29}
+  \leanok
+  \uses{def:ttest-density, lem:direction-density}
+  In positive dimension, $p_{W, \sigma}$ is the density of $P_{W, \sigma}$, and for almost every $y$
+  the Bayes factor with the right Haar prior $d\sigma / \sigma$ on the scale is the likelihood
+  ratio of the direction:
+  \[
+    \frac{\int_0^\infty p_{W, \sigma}(y) \, d\sigma / \sigma}{\int_0^\infty p_{0, \sigma}(y) \,
+    d\sigma / \sigma} = \frac{p'_W(V)}{p'_0(V)} = E^*. \tag{29}
+  \]
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:direction-density}
+  Appendix B.3 of the paper, which computes in the coordinates $(Y_1, V)$. Here: the substitution
+  $r = \|y\| / \sigma$ turns both integrals into $\|y\|^{-d}$ times
+  $\int_0^\infty r^{d-1} p_{\cdot, 1}(r V) \, dr$, the density of the law of the direction with
+  respect to the measure on the sphere (Lemma~\ref{lem:direction-density}).
+\end{proof}
+
+\begin{theorem}[{\cite[Theorem 2, (30)]{GdHK24}}]
+  \label{thm:2}
+  \lean{Grunwald2024Safe.theorem_2}
+  \leanok
+  \uses{lem:scale-mixture-kl}
+  For a prior $W$ on the effect size with $\Exp_{W}[\log (1 + |\delta|)] < \infty$,
+  \[
+    \inf_{W[\sigma], W'[\sigma]} \D(P_{W, W[\sigma]} \| P_{0, W'[\sigma]})
+    = \D(P_W^{[V]} \| P_0^{[V]}). \tag{30}
+  \]
+  The paper, quoting Pérez-Ortiz, Lardy, de Heide and Grünwald, assumes
+  $\Exp_{W}[|\delta|^{2 + \epsilon}] < \infty$.
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:scale-mixture-kl}
+  $\ge$: data processing along $y \mapsto y / \|y\|$, the law of the direction of a scale mixture
+  being the law at scale one. $\le$: Lemma~\ref{lem:scale-mixture-kl}, with Laplace priors on the
+  log-scale whose rate tends to zero.
+\end{proof}
+
+\begin{theorem}[{\cite[\S 4.3, (28)]{GdHK24}}]
+  \label{thm:2-grow}
+  \lean{Grunwald2024Safe.theorem_2_grow}
+  \leanok
+  \uses{lem:ttest-grow}
+  Under a logarithmic moment of $W$, $E^* = p'_W(V) / p'_0(V)$ is an e-variable, with
+  $\Exp_{P_{0, \sigma}}[E^*] = 1$ for every $\sigma > 0$, and it is GROW relative to the priors on
+  $(\delta, \sigma)$ with marginal $W$ on $\delta$, with value $\D(P_W^{[V]} \| P_0^{[V]})$.
+\end{theorem}
+
+\begin{proof}
+  \leanok
+  \uses{lem:ttest-grow}
+  The paper combines Theorems~\ref{thm:2} and \ref{thm:1-full}. Here: LMLExplore's GROW theorem for
+  the t-test (Lemma~\ref{lem:ttest-grow}) gives the upper bound over the scales; a mixture over the
+  scale has the same law of the direction, so $E^*$ has the same expected logarithm under every
+  such prior, and Dirac priors reduce the infimum over priors to the infimum over scales.
+\end{proof}
+
+\begin{theorem}[{\cite[\S 4.3]{GdHK24}}, REGROW-GROW safe t-test with minimum effect sizes]
+  \label{safe-ttest}
+  \lean{Grunwald2024Safe.safe_tTest}
+  \leanok
+  \uses{lem:noncentral-t-mlr, lem:mlr-dominance, lem:scale-family-general-null}
+  For $\delta^- < \delta^+$, $E^*_{\delta^+} = p'_{\delta^+}(V) / p'_{\delta^-}(V)$ is an e-variable for
+  $\{P_{\delta, \sigma} : \delta \le \delta^-, \sigma > 0\}$, and it is GROW for
+  $\{P_{\delta, \sigma} : \delta \ge \delta^+, \sigma > 0\}$ among all the e-variables, with value
+  $\D(P_{\delta^+}^{[V]} \| P_{\delta^-}^{[V]})$.
+\end{theorem}
+
+\begin{proof}
+  \uses{lem:noncentral-t-mlr, lem:mlr-dominance, lem:scale-family-general-null}
+  The laws of the direction have a monotone likelihood ratio in $\langle V, v \rangle$
+  (Lemma~\ref{lem:noncentral-t-mlr}; they are the laws of the noncentral t-statistic, as
+  Appendix B.3 of the paper notes). Stochastic dominance (Lemma~\ref{lem:mlr-dominance}) gives the
+  e-variable property and the value along the alternative, as in Proposition~\ref{prop:3}. For the
+  upper bound, every e-variable $E$ has
+  $\inf_{\sigma} \Exp_{P_{\delta^+, \sigma}}[\log E] \le \D(P_{\delta^+}^{[V]} \| P_{\delta^-}^{[V]})$
+  (Lemma~\ref{lem:scale-family-general-null}). The paper shows the optimality of $E^*_{\delta^+}$
+  among its REGROW e-variables $E^*_\delta$.
+\end{proof}

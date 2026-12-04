@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_corollary_1",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Grunwald2024Safe.corollary_1"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

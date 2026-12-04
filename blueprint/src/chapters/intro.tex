@@ -1,0 +1,130 @@
+\chapter{E-variables and optional continuation}
+\label{chap:intro}
+
+This chapter follows Section~1 of \cite{GdHK24}. Throughout, a family of distributions
+$\{P_\theta : \theta \in \Theta\}$ of the data $Y \in \Ycal$ is a Markov kernel
+$\kappa : \Theta \to \Ycal$, and every $P_\theta$ has a density $p_\theta$ with respect to a
+$\sigma$-finite measure $\mu$. The null hypothesis is $\Hcal_0 = \{P_\theta : \theta \in \Theta_0\}$.
+An \emph{e-variable} for $\Hcal_0$ is a measurable $E : \Ycal \to [0, \infty]$ with
+$\Exp_{P}[E] \le 1$ for every $P \in \Hcal_0$ \cite[(1)]{GdHK24}; their set is $\Ecal(\Theta_0)$.
+A \emph{prior} on $\Theta_0$ is a probability measure $W$ on $\Theta$ with $W(\Theta_0^c) = 0$, and
+its \emph{Bayes marginal} is $P_W = \int P_\theta \, dW(\theta)$, with density
+$p_W = \int p_\theta \, dW(\theta)$ \cite[(4)]{GdHK24}.
+
+\begin{definition}[Priors]
+  \label{def:priors}
+  \lean{Grunwald2024Safe.priors}
+  \leanok
+  The set $\Wcal(\Theta_0)$ of priors on $\Theta_0$: the probability measures $W$ on $\Theta$ with
+  $W(\Theta_0^c) = 0$.
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 1]{GdHK24}}]
+  \label{prop:1}
+  \lean{Grunwald2024Safe.proposition_1}
+  \leanok
+  \uses{lem:evar-pvar}
+  If $E$ is an e-variable for $\Hcal_0$, then $1/E$ is a conservative p-value, and for every
+  $P \in \Hcal_0$ and every $\alpha$, $P(E \ge 1/\alpha) \le \alpha$ (3).
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Markov's inequality: LMLExplore's calibration of e-variables into p-variables.
+\end{proof}
+
+\begin{proposition}[{\cite[(6)]{GdHK24}}]
+  \label{eq:6}
+  \lean{Grunwald2024Safe.equation_6}
+  \leanok
+  Let $P_0$ have a density $p_0$ with respect to $\mu$ that is positive $\mu$-almost everywhere.
+  For every prior $W$, the Bayes factor $p_W / p_0$ satisfies $\Exp_{P_0}[p_W / p_0] = 1$; in
+  particular it is an e-variable for the simple null $\{P_0\}$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  $\Exp_{P_0}[p_W / p_0] = \int p_0 \cdot p_W / p_0 \, d\mu = \int p_W \, d\mu = 1$, since
+  $p_0 \in (0, \infty)$ $\mu$-almost everywhere and $P_W \ll \mu$.
+\end{proof}
+
+\begin{definition}[{\cite[Definition 1]{GdHK24}}]
+  \label{def:1}
+  Given a filtration $(\mathcal F_{(m)})_m$, an $\mathcal F_{(m-1)}$-conditional e-variable for
+  $\Hcal_0$ is an $\mathcal F_{(m)}$-measurable $E_{(m)} \ge 0$ with
+  $\Exp_{P}[E_{(m)} \mid \mathcal F_{(m-1)}] \le 1$ almost surely for every $P \in \Hcal_0$. In Lean this
+  is LMLExplore's \texttt{ProbabilityTheory.IsCondEVar}, in the equivalent form
+  $\int_{A} E_{(m)} \, dP \le P(A)$ for every $A \in \mathcal F_{(m-1)}$.
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 2 (1)]{GdHK24}}]
+  \label{prop:2-1}
+  \lean{Grunwald2024Safe.proposition_2_1}
+  \leanok
+  \uses{def:1, lem:prod-condevar}
+  For a collection of conditional e-variables $(E_{(m)})_m$, the running product
+  $E^{(m)} = \prod_{j \le m} E_{(j)}$ is a test supermartingale under every $P \in \Hcal_0$.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  LMLExplore's products of conditional e-variables.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 2 (2)]{GdHK24}}]
+  \label{prop:2-2}
+  \lean{Grunwald2024Safe.proposition_2_2}
+  \leanok
+  \uses{lem:stopped-evar}
+  The value of a test supermartingale at any stopping time $\tau$, possibly infinite, is an
+  e-variable: test supermartingales are e-processes. At $\tau = \infty$ the value is the upper
+  limit, almost surely the limit, of the process.
+\end{proposition}
+
+\begin{proof}
+  \leanok
+  Optional stopping for nonnegative supermartingales, with Fatou's lemma at $\tau = \infty$.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 1]{GdHK24}}, Ville--Robbins]
+  \label{cor:1}
+  \lean{Grunwald2024Safe.corollary_1}
+  \leanok
+  \uses{prop:2-1, lem:ville}
+  For a collection of conditional e-variables, every $P \in \Hcal_0$ and every $\alpha$,
+  $P(\exists m,\ E^{(m)} \ge 1/\alpha) \le \alpha$ (7).
+\end{corollary}
+
+\begin{proof}
+  \leanok
+  Ville's inequality for the test supermartingale of Proposition~\ref{prop:2-1}.
+\end{proof}
+
+\begin{proposition}[{\cite[Example 1, (8)]{GdHK24}}]
+  \label{ex:1}
+  \lean{Grunwald2024Safe.example_1}
+  \leanok
+  \uses{lem:posterior-density}
+  Let two batches of data $Y_{(1)} \in \Ycal_1$ and $Y_{(2)} \in \Ycal_2$ be independent given
+  $\theta$, with densities $p_{1}(\theta, \cdot)$ and $p_{2}(\theta, \cdot)$ with respect to
+  $\mu_1$ and $\mu_2$, let the simple null be the parameter $\theta_0$, with positive finite
+  densities, and let $W$ be a prior. With $E_{(1)} = p_{W}(y_1) / p_{\theta_0}(y_1)$ and
+  $E_{(2)} = p_{W(\cdot \mid y_1)}(y_2) / p_{\theta_0}(y_2)$, the Bayes factor of the second batch
+  with the posterior as prior:
+  \begin{enumerate}
+    \item $\Exp_{P_{\theta_0}}[E_{(2)}(y_1, \cdot)] \le 1$ for every $y_1$, so $E_{(2)}$ is a
+      conditional e-variable given the first batch;
+    \item $E_{(1)} E_{(2)} = p_W(y_1, y_2) / p_{\theta_0}(y_1, y_2)$ for $\mu_1$-almost every $y_1$
+      and every $y_2$: multiplying the e-variables is Bayesian updating.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:posterior-density}
+  The posterior predictive density of $y_2$ integrates to one, which gives the first claim. For
+  $(P_W)$-almost every $y_1$ the posterior $W(\cdot \mid y_1)$ has density
+  $p_{1}(\theta, y_1) / p_W(y_1)$ with respect to $W$ (Lemma~\ref{lem:posterior-density}), so
+  $p_W(y_1) \, p_{W(\cdot \mid y_1)}(y_2) = \int p_{1}(\theta, y_1) p_{2}(\theta, y_2) \, dW(\theta)$;
+  where $p_W(y_1) = 0$ both sides of the second claim vanish, and the exceptional set is
+  $\mu_1$-null on $\{p_W > 0\}$.
+\end{proof}

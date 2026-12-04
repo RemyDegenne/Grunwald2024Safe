@@ -1,0 +1,85 @@
+\chapter{The GROW e-variable}
+\label{chap:grow}
+
+This chapter follows Section~3 of \cite{GdHK24}. For a composite alternative
+$\Hcal_1 = \{P_\theta : \theta \in \Theta_1\}$, the GROW (growth-rate optimal in the worst case)
+criterion asks for an e-variable attaining
+\[
+  \grow(\Theta_1) = \sup_{E \in \Ecal(\Theta_0)} \inf_{\theta \in \Theta_1} \Exp_{P_\theta}[\log E]. \tag{16}
+\]
+
+\begin{theorem}[{\cite[Theorem 1, first generalisation, (16)]{GdHK24}}]
+  \label{thm:1-grow}
+  \lean{Grunwald2024Safe.theorem_1_grow}
+  \leanok
+  \uses{thm:1-regrow}
+  Let the $P_\theta$, $\theta \in \Theta_1$, have full support and pairwise finite divergences, and
+  let the prior $W_1^*$ on $\Theta_1$ attain
+  $\inf_{W_1, W_0} \D(P_{W_1} \| P_{W_0}) = \inf_{W_0} \D(P_{W_1^*} \| P_{W_0}) < \infty$. Then
+  there is a sub-probability measure $P_0^*$ with
+  $\D(P_{W_1^*} \| P_0^*) = \inf_{W_0} \D(P_{W_1^*} \| P_{W_0})$ such that
+  $E^* = p_{W_1^*} / p_0^*$ is an e-variable and, essentially uniquely,
+  $\inf_{\theta \in \Theta_1} \Exp_{P_\theta}[\log E^*] = \grow(\Theta_1) = \D(P_{W_1^*} \| P_0^*)$. If
+  $\D(P_{W_1^*} \| P_0^*) = \D(P_{W_1^*} \| P_{W_0^*})$, then $P_0^* = P_{W_0^*}$.
+\end{theorem}
+
+\begin{proof}
+  \uses{thm:1-regrow}
+  The case of a constant offset $f = 0$ in Theorem~\ref{thm:1-regrow}.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 3, (18)]{GdHK24}}]
+  \label{prop:3}
+  \lean{Grunwald2024Safe.proposition_3}
+  \leanok
+  \uses{def:mlr, lem:mlr-dominance, lem:numeraire}
+  Let the densities $p_\theta$, $\theta \in \Theta \subseteq \R$, be positive and finite, with a
+  monotone likelihood ratio in a statistic $T = t(Y)$. For $\delta^- < \delta^+$ in $\Theta$, the
+  null $\Theta_0 = \{\theta \le \delta^-\}$ and the alternative $\Theta_1 = \{\theta \ge \delta^+\}$
+  (18), the likelihood ratio $E^* = p_{\delta^+} / p_{\delta^-}$ is the GROW e-variable, with value
+  $\D(P_{\delta^+} \| P_{\delta^-})$: the priors $W_1^*$ and $W_0^*$ are the Dirac masses at
+  $\delta^+$ and $\delta^-$.
+\end{proposition}
+
+\begin{proof}
+  \uses{lem:mlr-dominance, lem:numeraire}
+  Appendix B.2 of the paper. The likelihood ratio $E^*$ is a nondecreasing function of $T$, so by
+  stochastic dominance (Lemma~\ref{lem:mlr-dominance}),
+  $\Exp_{P_\theta}[E^*] \le \Exp_{P_{\delta^-}}[E^*] \le 1$ for $\theta \le \delta^-$, and
+  $\Exp_{P_\theta}[\log E^*] \ge \Exp_{P_{\delta^+}}[\log E^*] = \D(P_{\delta^+} \| P_{\delta^-})$ for
+  $\theta \ge \delta^+$ (42). As a likelihood ratio against a member of the null, $E^*$ is the
+  numeraire under $P_{\delta^+}$, and the chain of inequalities (43) closes. The densities are
+  positive here so that the ratio is defined everywhere, which the paper leaves implicit.
+\end{proof}
+
+\begin{definition}[Monotone likelihood ratio]
+  \label{def:mlr}
+  \lean{Grunwald2024Safe.HasMonotoneLikelihoodRatio}
+  \leanok
+  The densities $p_\theta$, $\theta \in \Theta \subseteq \R$, have a monotone likelihood ratio in a
+  statistic $t$ if for $\theta < \theta'$ the ratio $p_{\theta'} / p_\theta$ is a nondecreasing
+  function of $t$: $p_{\theta'}(y) p_\theta(y') \le p_{\theta'}(y') p_\theta(y)$ whenever
+  $t(y) \le t(y')$.
+\end{definition}
+
+\begin{proposition}[{\cite[Example 4]{GdHK24}}]
+  \label{ex:4}
+  \lean{Grunwald2024Safe.example_4}
+  \leanok
+  \uses{prop:3, lem:expfamily-numeraire}
+  For $n$ i.i.d.\ observations from a one-parameter exponential family $\rho_\eta$ with
+  log-partition function $\psi$, natural parameters in the interior of the natural parameter
+  space, the null $\{\eta \le \eta^-\}$ and the alternative $\{\eta \ge \eta^+\}$, the likelihood
+  ratio $\prod_i \exp((\eta^+ - \eta^-) T(Y_i) + \psi(\eta^-) - \psi(\eta^+))$ is the GROW
+  e-variable, with value $n \D(\rho_{\eta^+} \| \rho_{\eta^-})$. The paper uses the mean-value
+  parametrization, an increasing reparametrization of the natural one.
+\end{proposition}
+
+\begin{proof}
+  \uses{prop:3, lem:expfamily-numeraire}
+  The family of the $n$-samples has a monotone likelihood ratio in $\sum_i T(Y_i)$, and
+  Proposition~\ref{prop:3} applies. Directly: the likelihood ratio is an e-variable by the
+  convexity of $\psi$ (Lemma~\ref{lem:expfamily-numeraire}), and its expected logarithm under
+  $\rho_\eta^n$ is $n((\eta^+ - \eta^-) \psi'(\eta) + \psi(\eta^-) - \psi(\eta^+))$, nondecreasing in
+  $\eta$.
+\end{proof}

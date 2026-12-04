@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_theorem_1_regrow",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Grunwald2024Safe.theorem_1_regrow"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

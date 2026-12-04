@@ -1,11 +1,28 @@
 /-
-Copyright (c) 2026 PAPERAUTHOR. All rights reserved.
+Copyright (c) 2026 Remy Degenne. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: PAPERAUTHOR
+Authors: Remy Degenne
 -/
--- One import per file proving a headline result of formalization.yaml, for instance
--- `import PaperLib.PaperResults.Theorem1`. Until then, the library's root.
-import PaperLib
+import Grunwald2024Safe.GdHK2024.Corollary1
+import Grunwald2024Safe.GdHK2024.Corollary2
+import Grunwald2024Safe.GdHK2024.Equation22
+import Grunwald2024Safe.GdHK2024.Equation29
+import Grunwald2024Safe.GdHK2024.Equation32
+import Grunwald2024Safe.GdHK2024.Equation6
+import Grunwald2024Safe.GdHK2024.Equation9
+import Grunwald2024Safe.GdHK2024.Example1
+import Grunwald2024Safe.GdHK2024.Example2
+import Grunwald2024Safe.GdHK2024.Example3
+import Grunwald2024Safe.GdHK2024.Example4
+import Grunwald2024Safe.GdHK2024.Proposition1
+import Grunwald2024Safe.GdHK2024.Proposition2
+import Grunwald2024Safe.GdHK2024.Proposition3
+import Grunwald2024Safe.GdHK2024.SafeTTest
+import Grunwald2024Safe.GdHK2024.Theorem1
+import Grunwald2024Safe.GdHK2024.Theorem1Full
+import Grunwald2024Safe.GdHK2024.Theorem1Grow
+import Grunwald2024Safe.GdHK2024.Theorem1Regrow
+import Grunwald2024Safe.GdHK2024.Theorem2
 
 /-! # Comparator solution module
 

@@ -1,5 +1,264 @@
 \chapter{Prerequisites}
 \label{chap:prerequisites}
 
-The library-shaped material the paper needs and that LMLExplore, LML, Tau Ceti and Mathlib do not
-provide, at the generality of the literature.
+The library-shaped material the paper needs, at the generality of the literature. The first
+section lists what LMLExplore and Statlib already provide; the others are new, and their Lean code
+goes to \texttt{ForLMLExplore/}.
+
+\section{In LMLExplore and Statlib}
+
+\begin{lemma}
+  \label{lem:evar-pvar}
+  \lean{ProbabilityTheory.IsEVar.isPVar_inv}
+  \leanok
+  The inverse of an e-variable is a p-variable, by Markov's inequality.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  LMLExplore.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:prod-condevar}
+  \lean{ProbabilityTheory.isTestSupermartingale_prod}
+  \leanok
+  Running products of conditional e-variables are test supermartingales.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  LMLExplore.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:stopped-evar}
+  \lean{ProbabilityTheory.IsTestSupermartingale.isEVar_stoppedValueLimsup}
+  \leanok
+  The value of a test supermartingale at a stopping time with values in $\N \cup \{\infty\}$ is an
+  e-variable.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  LMLExplore.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:ville}
+  \lean{ProbabilityTheory.IsTestSupermartingale.measure_exists_inv_le_le}
+  \leanok
+  Ville's inequality for test supermartingales.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  LMLExplore.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:numeraire}
+  \lean{ProbabilityTheory.maxEPower_eq_klInf_effectiveSet, ProbabilityTheory.maxUtility_eq_klIntegral_ripr}
+  \leanok
+  For a probability measure $Q$ and a null of measures of mass at most one, Statlib's numeraire is
+  the log-optimal e-variable, its expected logarithm is the divergence from $Q$ to the reverse
+  information projection, and the largest e-power is the smallest divergence from $Q$ to the
+  effective null. A likelihood ratio against a member of the null that is an e-variable is the
+  numeraire (\texttt{isNumeraire\_of\_ae\_eq\_rnDeriv} in LMLExplore).
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Statlib and LMLExplore.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:sigma-convex-duality}
+  For a null of measures of mass at most one dominated by a $\sigma$-finite measure, and a
+  $\sigma$-convex set $\mathcal C$ between the null and its effective null, the largest e-power under
+  $Q$ is $\inf_{m \in \mathcal C} \D(Q \| m)$: LMLExplore's
+  \texttt{maxEPower\_eq\_iInf\_klIntegral\_of\_isSigmaConvex} (countable mixtures suffice).
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:log-optimal-unique}
+  An e-variable whose expected logarithm under a finite $Q$ is at least the largest e-power, when
+  this is finite, is $Q$-almost surely the numeraire: LMLExplore's
+  \texttt{IsEVar.ae\_eq\_numeraire\_of\_maxEPower\_le}.
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:expfamily-numeraire}
+  For an exponential family and a one-sided null with greatest parameter $\theta_0 \le \theta_1$,
+  the likelihood ratio of $\rho_{\theta_1}$ to $\rho_{\theta_0}$ is an e-variable and the numeraire:
+  LMLExplore's \texttt{isEVar\_expFamily\_image} and \texttt{isNumeraire\_expFamily\_image}.
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:ttest-grow}
+  \lean{ProbabilityTheory.isGreatest_iInf_eintegral_log_tTestAlt}
+  \leanok
+  Under a logarithmic moment of the prior on the effect size, the likelihood ratio of the direction
+  is GROW for the t-test, with value the divergence between the laws of the direction.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  LMLExplore.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:scale-mixture-kl}
+  \lean{ProbabilityTheory.klDiv_bind_scaleAlt_le}
+  \leanok
+  For a scale family in log-polar coordinates and a prior $\rho$ on the log-scale whose translates
+  by $u$ are at most $e^{b|u|} \rho$, the divergence between the mixtures of the alternatives and of
+  the nulls is at most the divergence of the directions plus $b$ times first moments. For the t-test
+  this goes through the log-polar coordinates of \texttt{LMLExplore.EValues.TTest}, which are
+  private there.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  LMLExplore.
+\end{proof}
+
+\section{Bayes marginals and the reverse information projection}
+
+\begin{lemma}
+  \label{lem:bayes-mixtures}
+  \uses{def:priors}
+  For a Markov kernel $\kappa$ and a measurable $\Theta_0$, the Bayes marginals $\kappa \circ W$ of
+  the priors $W$ on $\Theta_0$ form a $\sigma$-convex set that contains $\kappa(\Theta_0)$ (Dirac
+  priors) and lies in the effective null of $\kappa(\Theta_0)$: every e-variable $E$ has
+  $\int E \, d(\kappa \circ W) = \int \int E \, d\kappa_\theta \, dW(\theta) \le 1$.
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:kl-min-unique}
+  For a probability measure $Q$ and a convex set $\mathcal C$ of finite measures, two members of
+  $\mathcal C$ at which $\D(Q \| \cdot)$ attains a finite minimum have equal densities $Q$-almost
+  everywhere.
+\end{lemma}
+
+\begin{proof}
+  $\D(Q \| \tfrac12(P + P')) < \tfrac12 \D(Q \| P) + \tfrac12 \D(Q \| P')$ unless
+  $dP/dQ = dP'/dQ$ $Q$-almost everywhere, by strict concavity of the logarithm.
+\end{proof}
+
+\section{Monotone likelihood ratios}
+
+\begin{lemma}
+  \label{lem:mlr-dominance}
+  \uses{def:mlr}
+  If the densities $p_\theta$ have a monotone likelihood ratio in $t$ and $\theta \le \theta'$,
+  then $\Exp_{P_\theta}[g(t)] \le \Exp_{P_{\theta'}}[g(t)]$ for every nondecreasing measurable
+  $g : \R \to [0, \infty]$, and the same holds for $[-\infty, \infty]$-valued $g$ with the extended
+  integral.
+\end{lemma}
+
+\begin{proof}
+  For indicators of upper half-lines, $P_\theta(t > c) \le P_{\theta'}(t > c)$ follows from
+  integrating the cross-product inequality over $\{t \le c\} \times \{t > c\}$; then the layer-cake
+  formula, and positive and negative parts separately.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:noncentral-t-mlr}
+  \uses{def:mlr}
+  The laws of the direction $Y / \|Y\|$ under $\Normal(\delta v, I)$, $\delta \in \R$, have a
+  monotone likelihood ratio in $\langle Y / \|Y\|, v \rangle$ (Kruskal, 1954, for the noncentral
+  t-distributions).
+\end{lemma}
+
+\begin{proof}
+  The density with respect to the measure on the sphere is
+  $e^{-\delta^2 \|v\|^2 / 2} \int_0^\infty r^{d-1} e^{-r^2/2} e^{r \delta \langle m, v \rangle} \, dr$, a
+  function of $\delta \langle m, v \rangle$; the likelihood ratio is nondecreasing exactly when
+  $x \mapsto x \Exp_x[r]$ is nondecreasing for the exponential tilts of $r^{d-1} e^{-r^2/2}$ on
+  $(0, \infty)$.
+\end{proof}
+
+\section{The minimax step of Theorem 1}
+
+\begin{lemma}
+  \label{lem:kl-mixture-finite}
+  If $\D(P \| P_\theta) < \infty$ for every $\theta$ in a set carrying a prior $W$, and
+  $\theta \mapsto \D(P \| P_\theta)$ is measurable, then $\D(P \| \int P_\theta \, dW) < \infty$.
+\end{lemma}
+
+\begin{proof}
+  Some set $A = \{\theta : \D(P \| P_\theta) \le n\}$ has $W(A) > 0$, and
+  $\D(P \| P_W) \le \log (1 / W(A)) + \D(P \| P_{W(\cdot \mid A)}) \le \log(1/W(A)) + n$ by convexity.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:kl-mixture-small}
+  If $\D(P \| R) < \infty$, then $\D((1 - \lambda) R + \lambda P \| R) / \lambda \to 0$ as
+  $\lambda \to 0$.
+\end{lemma}
+
+\begin{proof}
+  With $r = dP / dR$ and $\phi(x) = x \log x$,
+  $\phi(1 + \lambda (r - 1)) / \lambda \to r - 1$, between $r - 1$ and $r \log r$; dominated
+  convergence and $\Exp_{R}[r - 1] = 0$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:regrow-upper}
+  \uses{lem:numeraire, lem:bayes-mixtures}
+  For every e-variable $E$ for $\Hcal_0$ and every prior $W_1$ on $\Theta_1$,
+  $\Exp_{P_{W_1}}[\log E] \le \inf_{W_0} \D(P_{W_1} \| P_{W_0})$, and so
+  $\sup_E \inf_{W \in \Wcal_1} (\Exp_{P_W}[\log E] - f(W)) \le
+  \inf_{W \in \Wcal_1} \inf_{W_0} (\D(P_W \| P_{W_0}) - f(W))$.
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:regrow-lower}
+  \uses{lem:kl-mixture-finite, lem:kl-mixture-small, lem:regrow-upper}
+  Under the hypotheses of Theorem~\ref{thm:1-regrow}, for every $\theta \in \Theta_1$,
+  $\Exp_{P_\theta}[\log E^f] - f(\theta) \ge \D(P_{W_1^*} \| P_0^*) - f(W_1^*)$.
+\end{lemma}
+
+\begin{proof}
+  \uses{lem:kl-mixture-finite, lem:kl-mixture-small, lem:regrow-upper}
+  For $\lambda \in (0, 1)$, $W_\lambda = (1 - \lambda) W_1^* + \lambda \delta_\theta$ is a prior on
+  $\Theta_1$. By the minimality of $W_1^*$ and since $P_0^*$ is in the effective null,
+  $\D(P_{W_\lambda} \| P_0^*) - f(W_\lambda) \ge \D(P_{W_1^*} \| P_0^*) - f(W_1^*)$. Expanding
+  $\D(P_{W_\lambda} \| P_0^*) = (1 - \lambda) \D(P_{W_1^*} \| P_0^*) + \lambda \Exp_{P_\theta}[\log E^f]
+  + \D(P_{W_\lambda} \| P_{W_1^*})$ and dividing by $\lambda$, the last term vanishes as
+  $\lambda \to 0$ (Lemmas~\ref{lem:kl-mixture-finite} and \ref{lem:kl-mixture-small}). This
+  replaces the saddle-point theorem of Grünwald and Dawid and Posner's semicontinuity in the paper.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:compensation}
+  For a prior $W$ with $\Exp_{W}[\D(P_\theta \| P_0)] < \infty$,
+  $\D(P_W \| P_0) - \Exp_{W}[\D(P_\theta \| P_0)] = -\Exp_{W}[\D(P_\theta \| P_W)]$.
+\end{lemma}
+
+\section{The t-test and Bayesian updating}
+
+\begin{lemma}
+  \label{lem:direction-density}
+  For a probability measure on a finite-dimensional inner product space of dimension $d \ge 1$
+  with density $f$ with respect to the volume, the law of the direction $y / \|y\|$ has density
+  $m \mapsto \int_0^\infty r^{d-1} f(r m) \, dr$ with respect to the measure on the unit sphere of
+  Mathlib's polar decomposition of the volume.
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:scale-family-general-null}
+  \uses{lem:scale-mixture-kl}
+  For a scale family whose null is itself the family of the shifts of a law $Q_0$ of
+  (log-radius, direction), not necessarily with an independent radius, every e-variable $X$ for the
+  null has $\inf_t \Exp_{Q_t}[\log X] \le \D(Q^{\mathrm{dir}} \| Q_0^{\mathrm{dir}})$, under first
+  moments of the log-radius. This generalizes LMLExplore's \texttt{iInf\_eintegral\_log\_scaleAlt\_le}.
+\end{lemma}
+
+\begin{lemma}
+  \label{lem:posterior-density}
+  For a kernel $\kappa_1$ with jointly measurable densities $p_1(\theta, y)$ with respect to $\mu_1$
+  and a prior $W$, the posterior $(\kappa_1^\dagger W)(y)$ has density $p_1(\cdot, y) / p_W(y)$ with
+  respect to $W$, for $(\kappa_1 \circ W)$-almost every $y$.
+\end{lemma}

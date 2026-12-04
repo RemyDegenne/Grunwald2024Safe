@@ -1,14 +1,23 @@
 {
-  "PAPERKEY": {
-    "uri": "",
+  "GdHK24": {
+    "uri": "https://arxiv.org/abs/1906.07801",
     "citation": {
-      "id": "PAPERKEY",
-      "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
-      "issued": {"date-parts": [[2026]]}
+      "id": "GdHK24",
+      "type": "article-journal",
+      "title": "Safe testing",
+      "author": [
+        {"family": "Grünwald", "given": "Peter"},
+        {"family": "de Heide", "given": "Rianne"},
+        {"family": "Koolen", "given": "Wouter M."}
+      ],
+      "container-title": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "volume": "86",
+      "issue": "5",
+      "page": "1091-1128",
+      "DOI": "10.1093/jrsssb/qkae011",
+      "issued": {"date-parts": [[2024]]}
     },
-    "identifiers": {},
-    "version": ""
+    "identifiers": {"arxiv": "1906.07801"},
+    "version": "v5"
   }
 }

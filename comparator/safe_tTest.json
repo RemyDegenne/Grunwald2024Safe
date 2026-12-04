@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_safe_tTest",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Grunwald2024Safe.safe_tTest"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

@@ -1,0 +1,27 @@
+\chapter{Competitiveness: GRO and power}
+\label{chap:competitive}
+
+This chapter follows Section~6 of \cite{GdHK24}: the Gaussian location model with variance one,
+the null $\mu = 0$ and the minimum effect size $\delta > 0$, whose GROW e-variable is the
+likelihood ratio $p_\delta(Y^n) / p_0(Y^n)$ (Example~\ref{ex:4}).
+
+\begin{proposition}[{\cite[(32)]{GdHK24}}, corrected]
+  \label{eq:32}
+  \lean{Grunwald2024Safe.equation_32}
+  \leanok
+  \uses{ex:4}
+  Let $\alpha, \beta \in (0, 1)$ and $z_\beta$ the upper $\beta$-quantile of the standard Gaussian.
+  The test rejecting when $p_\delta(Y^n) / p_0(Y^n) \ge 1 / \alpha$ has power at least $1 - \beta$
+  under $P_\delta$ exactly when
+  $\bigl(z_\beta + \sqrt{z_\beta^2 + 2 \log (1/\alpha)}\bigr)^2 \le n \delta^2$, so the smallest such
+  $n$ is $\lceil (z_\beta + \sqrt{z_\beta^2 + 2 \log (1/\alpha)})^2 / \delta^2 \rceil$. The paper's
+  (32), $2 \log(1/\alpha) (1 + z_\beta / z_\alpha)^2 / \delta^2$, is not this value (erratum E5).
+\end{proposition}
+
+\begin{proof}
+  $\log (p_\delta / p_0)(Y^n) = n \delta \hat\mu - n \delta^2 / 2$ with $\hat\mu \sim \Normal(\delta, 1/n)$
+  under $P_\delta$, so the power is $P(Z \ge \log(1/\alpha) / (\sqrt n \delta) - \sqrt n \delta / 2)$
+  for a standard Gaussian $Z$, at least $1 - \beta$ exactly when
+  $\sqrt n \delta / 2 - \log(1/\alpha) / (\sqrt n \delta) \ge z_\beta$, a quadratic inequality in
+  $\sqrt n \delta$.
+\end{proof}

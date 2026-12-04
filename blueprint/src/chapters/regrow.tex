@@ -9,7 +9,7 @@ $\sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))$.
   \label{thm:1-regrow}
   \lean{Grunwald2024Safe.theorem_1_regrow}
   \leanok
-  \uses{thm:1, lem:regrow-upper, lem:regrow-lower}
+  \uses{thm:1, lem:bayes-duality, lem:kl-mixture-finite, lem:regrow-upper, lem:regrow-lower}
   Let the $P_\theta$, $\theta \in \Theta_1$, have full support and pairwise finite divergences, let
   $f$ be bounded on $\Theta_1$, and let the prior $W_1^*$ on $\Theta_1$ attain
   $\inf_{W_1, W_0} (\D(P_{W_1} \| P_{W_0}) - f(W_1)) = \inf_{W_0} \D(P_{W_1^*} \| P_{W_0}) - f(W_1^*)
@@ -25,13 +25,23 @@ $\sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))$.
 \end{theorem}
 
 \begin{proof}
-  \uses{thm:1, lem:regrow-upper, lem:regrow-lower}
-  Appendix A.2 of the paper, with the minimax step done directly. $P_0^*$ and the e-variable
-  property come from Theorem~\ref{thm:1} applied to $Q = P_{W_1^*}$. The upper bound is
-  Lemma~\ref{lem:regrow-upper}, the lower bound for $E^f$ is Lemma~\ref{lem:regrow-lower}. An
-  e-variable attaining (20) has $\Exp_{P_{W_1^*}}[\log E] \ge \D(P_{W_1^*} \| P_0^*)$, the GRO value of
-  $P_{W_1^*}$, so it is $E^f$ by the uniqueness of Theorem~\ref{thm:1}. The last claim is that of
-  Theorem~\ref{thm:1}.
+  \leanok
+  \uses{thm:1, lem:bayes-duality, lem:kl-mixture-finite, lem:regrow-upper, lem:regrow-lower}
+  Appendix A.2 of the paper, with the minimax step done directly. Let $Q = P_{W_1^*}$, which has
+  full support since the $P_\theta$, $\theta \in \Theta_1$, do. $P_0^*$, the e-variable property
+  and the identification of $E^f$ with the numeraire of $Q$ come from Theorem~\ref{thm:1} applied
+  to $Q$, and $D^* = \inf_{W_0} \D(Q \| P_{W_0})$ is the largest e-power at $Q$
+  (Lemma~\ref{lem:bayes-duality}). Upper bound: for every e-variable $E$,
+  $\inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta)) \le \Exp_Q[\log E] - f(W_1^*)
+  \le D^* - f(W_1^*)$ (Lemma~\ref{lem:regrow-upper}). Lower bound: for $\theta \in \Theta_1$ and
+  $t \in (0, 1)$, $(1 - t) W_1^* + t \delta_\theta$ is a prior on $\Theta_1$, so the minimality of
+  $W_1^*$ and Lemma~\ref{lem:bayes-duality} say that the largest e-power at
+  $(1 - t) Q + t P_\theta$ is at least $D^* + t (f(\theta) - f(W_1^*))$. Since
+  $\D(P_\theta \| Q) < \infty$ (Lemma~\ref{lem:kl-mixture-finite}, from the finite divergences
+  between the members of the alternative), Lemma~\ref{lem:regrow-lower} gives
+  $\Exp_{P_\theta}[\log E^f] - f(\theta) \ge D^* - f(W_1^*)$. Uniqueness: an e-variable attaining
+  (20) has $\Exp_Q[\log E] \ge D^*$ by the upper bound, the GRO value of $Q$, so it is $E^f$ by
+  the uniqueness of Theorem~\ref{thm:1}. The last claim is that of Theorem~\ref{thm:1}.
 \end{proof}
 
 \begin{proposition}[{\cite[(22)]{GdHK24}}, redundancy--capacity]
@@ -83,6 +93,12 @@ $\sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))$.
   $\D(P_{W_1^*}^{[V]} \| P_0^{*[V]}) = \D(P_{W_1^*}^{[V]} \| P_{W_0^*}^{[V]})$, then
   $P_0^{*[V]} = P_{W_0^*}^{[V]}$. The essential uniqueness that the paper also claims is not stated
   (erratum E4).
+
+  As stated, with the paper's hypothesis of finite divergences between the $P_\theta$,
+  $\theta \in \Theta_1$, the theorem is false (erratum E6): when $\Theta_1$ is infinite, a prior of
+  $\Wcal_1$ can have its Bayes marginal at infinite divergence from $P_{W_1^*}$, and then
+  $\Exp_{P_W}[\log E^f]$ can be $-\infty$. The Lean statement is blocked until the user decides;
+  Lemma~\ref{thm:1-full-corrected} proves the corrected form.
 \end{theorem}
 
 \begin{proof}
@@ -91,6 +107,32 @@ $\sup_{E} \inf_{\theta \in \Theta_1} (\Exp_{P_\theta}[\log E] - f(\theta))$.
   $P_0^{*[V]}$ and the e-variable; the upper bound over all e-variables of $Y$ is
   Lemma~\ref{lem:regrow-upper} with (25); the lower bound is Lemma~\ref{lem:regrow-lower} on $V$
   with the convex set $\Wcal_1$.
+\end{proof}
+
+\begin{lemma}[{\cite[Theorem 1, full generality, (25)--(27)]{GdHK24}}, corrected]
+  \label{thm:1-full-corrected}
+  \lean{Grunwald2024Safe.theorem_1_full_of_klDiv_ne_top}
+  \leanok
+  \uses{thm:1, lem:bayes-duality, lem:regrow-lower}
+  The conclusion of Theorem~\ref{thm:1-full} holds when the finiteness of the divergences between
+  the $P_\theta$, $\theta \in \Theta_1$, is replaced by
+  $\D(P_W^{[V]} \| P_{W_1^*}^{[V]}) < \infty$ for every $W \in \Wcal_1$ (erratum E6). The data
+  space need not be countably generated.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{thm:1, lem:bayes-duality, lem:regrow-lower}
+  Let $Q = P_{W_1^*}^{[V]}$. Theorem~\ref{thm:1}, applied to the laws of $V$ and $Q$, gives
+  $P_0^{*[V]}$ and the e-variable $q / p_0^*$ on the coarsening, the numeraire of $Q$, so that
+  $E^f$, its composition with $g$, is an e-variable for the null on the data. Upper bound: for
+  every e-variable $E$ of the data and $W \in \Wcal_1$, $\Exp_{P_W}[\log E]$ is at most the largest
+  e-power at $P_W$, at most $\inf_{W_0} \D(P_W \| P_{W_0})$ by weak duality, and (25) turns the
+  infimum over $W$ of these, minus $f(W)$, into $D^* - f(W_1^*)$. Lower bound: for $W \in \Wcal_1$
+  and $t \in (0, 1)$, $(1 - t) W_1^* + t W \in \Wcal_1$, so (25) and Lemma~\ref{lem:bayes-duality}
+  on the coarsening make the largest e-power at $(1 - t) Q + t P_W^{[V]}$ at least
+  $D^* + t (f(W) - f(W_1^*))$, and Lemma~\ref{lem:regrow-lower} gives
+  $\Exp_{P_W}[\log E^f] - f(W) \ge D^* - f(W_1^*)$.
 \end{proof}
 
 \section{The t-test}

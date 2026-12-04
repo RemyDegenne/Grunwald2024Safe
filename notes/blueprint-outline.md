@@ -88,7 +88,7 @@ ratio against a member of the null, hence the numeraire (LMLExplore
 
 | Label | Result | Lean | Status |
 |---|---|---|---|
-| `thm:1-grow` | Theorem 1, first generalisation, (16) | `theorem_1_grow` | to prove: special case `f = 0` of `thm:1-regrow` |
+| `thm:1-grow` | Theorem 1, first generalisation, (16) | `theorem_1_grow` | proved (2026-12-04): the case `f = 0` of `thm:1-regrow` |
 | `prop:3` | Proposition 3, (18), (42) | `proposition_3` | to prove |
 | `ex:4` | Example 4: exponential families | `example_4` | to prove |
 
@@ -104,9 +104,9 @@ LMLExplore's `isEVar_expFamily_image` and the monotonicity of the mean `ψ'`.
 
 | Label | Result | Lean | Status |
 |---|---|---|---|
-| `thm:1-regrow` | Theorem 1, further generalisation, (19), (20) | `theorem_1_regrow` | to prove |
+| `thm:1-regrow` | Theorem 1, further generalisation, (19), (20) | `theorem_1_regrow` | proved (2026-12-04) |
 | `eq:22` | (22): redundancy–capacity for simple nulls | `equation_22` | to prove |
-| `thm:1-full` | Theorem 1, full generality, (25)–(27), without the essential uniqueness | `theorem_1_full` | to prove; errata E3, E4 |
+| `thm:1-full` | Theorem 1, full generality, (25)–(27), without the essential uniqueness | `theorem_1_full` | blocked: false as stated (erratum E6); the corrected form `theorem_1_full_of_klDiv_ne_top` (`thm:1-full-corrected`) is proved; errata E3, E4 |
 | `eq:29` | (28), (29): right Haar Bayes factor = direction likelihood ratio, and `tTestDensity` is the density | `equation_29` | to prove |
 | `thm:2` | Theorem 2, (30), under a logarithmic moment | `theorem_2` | to prove |
 | `thm:2-grow` | the GROW property of (28) derived after Theorem 2 | `theorem_2_grow` | proved (LMLExplore `isGreatest_iInf_eintegral_log_tTestAlt`) |
@@ -129,6 +129,13 @@ Proof route of the generalisations (Appendix A.2, with the minimax step done dir
    `P_{W₁*}`, so `E = E^f` by `thm:1` applied to `Q = P_{W₁*}` (full support from that of the
    `P_θ`, `θ ∈ Θ₁`).
 4. Full generality: the same on the coarsening `𝓥` with `ν`, plus (25) for the upper bound.
+As formalized (round of 2026-12-04): step 2 is the first-order condition of the largest e-power
+along the segment (`lem:regrow-lower`), through the supergradient inequality
+`maxEPower P S ≤ E_P [log N_Q] + KL(P ‖ Q)` (`lem:maxepower-supergradient`), instead of the
+expansion of `D(P_{W_λ} ‖ P₀*)`. Step 4 fails as the paper states it: the lower bound at a prior
+`W ∈ 𝒲₁` needs `D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞`, which the finite divergences between the `P_θ`,
+`θ ∈ Θ₁`, do not give (erratum E6, with a counterexample); with that hypothesis it goes through
+(`thm:1-full-corrected`).
 (22): `thm:1-regrow` with `Θ₀ = {θ₀}`, `f(θ) = D(P_θ ‖ P_θ₀)`, `eq:9` for the e-variables of the
 simple null, and the compensation identity
 `D(P_W ‖ P₀) - E_W [D(P_θ ‖ P₀)] = -E_W [D(P_θ ‖ P_W)]` (`lem:compensation`).
@@ -178,7 +185,9 @@ New, library-shaped (to `ForLMLExplore/`), with their labels:
   nondecreasing functions of the statistic.
 - `lem:kl-mixture-finite`, `lem:kl-mixture-small` — `D(P ‖ ∫ P_θ' dW)` finite under pointwise
   finiteness; `D((1-λ)R + λP ‖ R) = o(λ)` when `D(P ‖ R) < ∞`.
-- `lem:regrow-upper`, `lem:regrow-lower` — the minimax argument of the generalisations.
+- `lem:regrow-upper`, `lem:maxepower-supergradient`, `lem:regrow-lower` — the minimax argument of
+  the generalisations: the worst case is at most the average; the logarithm of the numeraire is a
+  supergradient of the largest e-power; the first-order condition along a segment (2026-12-04).
 - `lem:compensation` — the compensation identity for mixtures.
 - `lem:direction-density` — the density of the direction under a density on `E`.
 - `lem:noncentral-t-mlr` — MLR of the direction laws of the Gaussian location family.

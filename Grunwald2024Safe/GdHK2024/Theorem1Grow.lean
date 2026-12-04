@@ -6,6 +6,7 @@ Authors: Remy Degenne
 module
 
 public import Grunwald2024Safe.GdHK2024.Defs
+import Grunwald2024Safe.GdHK2024.Theorem1Regrow
 
 /-!
 # Theorem 1, first generalisation: the GROW e-variable
@@ -71,6 +72,8 @@ theorem theorem_1_grow (hκ : ∀ θ, κ θ ≪ μ) (hΘ₀ : MeasurableSet Θ�
         E =ᵐ[μ] fun y ↦ (κ ∘ₘ W₁).rnDeriv μ y / P₀.rnDeriv μ y) ∧
       ∀ W₀ ∈ priors Θ₀, klIntegral (κ ∘ₘ W₁) P₀ = klIntegral (κ ∘ₘ W₁) (κ ∘ₘ W₀) →
         P₀ = κ ∘ₘ W₀ := by
-  sorry
+  have h := theorem_1_regrow hκ hΘ₀ hΘ₁ h_kl h_supp (f := fun _ ↦ 0) measurable_const
+    ⟨0, fun _ _ ↦ by simp⟩ hW₁ (by simpa using h_min) h_fin
+  simpa using h
 
 end Grunwald2024Safe

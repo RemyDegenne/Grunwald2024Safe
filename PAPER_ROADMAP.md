@@ -20,7 +20,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | proved | `ForLMLExplore/Probability/Kernel/Posterior.lean`, `GdHK2024/Example1.lean` |
 | R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | proved | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Theorem2.lean` |
 | R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | todo | `GdHK2024/Equation29.lean` |
-| R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | todo | `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
+| R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | todo | `ForLMLExplore/InformationTheory/KullbackLeibler/MixtureSegment.lean`, `ForLMLExplore/EValues/Numeraire/Minimax.lean`, `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
 | R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | todo | `GdHK2024/Equation22.lean` |
 | R17 | Scale families with a general null; monotone likelihood ratio of the laws of the direction (noncentral t); the safe t-test with minimum effect sizes | staged | S3 | todo | `GdHK2024/SafeTTest.lean` |
 | R18 | Independent Bernoulli observations against the i.i.d. Bernoulli null: the reverse information projection is the i.i.d. law at the average parameter (Example 2) | staged | S4 | proved | `ForLMLExplore/Probability/Distributions/ProdBernoulli.lean`, `ForLMLExplore/EValues/Numeraire/ProdBernoulli.lean`, `GdHK2024/Example2.lean` |
@@ -84,6 +84,20 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   notes that the identity with the Bayes factor is not formalized; this item supplies it, through
   the density of the direction under a density on a finite-dimensional inner product space
   (Mathlib's `homeomorphUnitSphereProd`).
+- R15: the GROW and REGROW versions are proved, and the full version in a corrected form
+  (`theorem_1_full_of_klDiv_ne_top`); the full version as stated is false (erratum E6) and its
+  `sorry` stays until the user decides. The minimax step is done directly, without the
+  saddle-point theorem of Grünwald and Dawid: `MixtureSegment.lean` holds the two facts on the
+  relative entropy of mixtures (`KL((1 - t) R + t P ‖ R) = o(t)` when `KL(P ‖ R) < ∞`, and
+  `KL(μ ‖ κ ∘ₘ π) < ∞` when `KL(μ ‖ κ a) < ∞` for `π`-almost every `a`), next to LMLExplore's
+  `InformationTheory/KullbackLeibler/Mixture.lean`; `Minimax.lean` holds the supergradient
+  inequality `maxEPower P S ≤ E_P [log N_Q] + KL(P ‖ Q)` for the numeraire `N_Q` of `Q`, the
+  first-order condition of a minimizer of the largest e-power along a segment, the integrability
+  of the positive part of the logarithm of an e-variable, and the bound of a worst case over the
+  components of a mixture by its average (a lemma on extended integrals, for
+  `LMLExplore/MeasureTheory/Integral/EReal.lean`). The port to S1 should state the GROW theorem
+  for any set of priors closed under the segments towards Dirac masses, or towards the priors at
+  finite divergence, as in the corrected full version.
 - R17: the safe t-test needs LMLExplore's scale-family bound for a null that is itself a shifted
   law with a dependent radius (generalizing `iInf_eintegral_log_scaleAlt_le`), and the monotone
   likelihood ratio of the laws of the direction of `N(δ v, I)` in `⟨Y / ‖Y‖, v⟩` (Kruskal 1954 for
@@ -112,8 +126,11 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 
 For a Markov kernel `κ : Kernel Θ 𝓨` with densities with respect to a σ-finite measure, measurable
 `Θ₀, Θ₁ ⊆ Θ`, a measurable offset `f` bounded on `Θ₁` and a convex set `𝒲₁` of priors on `Θ₁`:
-if a prior `W₁* ∈ 𝒲₁` attains `inf_{W₁ ∈ 𝒲₁} inf_{W₀} (D(P_{W₁} ‖ P_{W₀}) - f(W₁))` and the members
-of the alternative have full support and pairwise finite divergences, then the Bayes factor of
+if a prior `W₁* ∈ 𝒲₁` attains `inf_{W₁ ∈ 𝒲₁} inf_{W₀} (D(P_{W₁} ‖ P_{W₀}) - f(W₁))`, the members
+of the alternative have full support and the Bayes marginals of `𝒲₁` are at finite divergence
+from `P_{W₁*}` (for the infimum over `θ ∈ Θ₁` and `𝒲₁` all the priors on `Θ₁`, pairwise finite
+divergences between the members of the alternative suffice; they do not in general, see erratum
+E6 of the paper project), then the Bayes factor of
 `P_{W₁*}` against its reverse information projection on the null is an e-variable attaining
 `sup_E inf_{W ∈ 𝒲₁} (E_{P_W} [log E] - f(W))`, essentially uniquely, with the value
 `D(P_{W₁*} ‖ P₀*) - f(W₁*)` [GdHK24, Theorem 1, generalisations]; the version with a coarsening

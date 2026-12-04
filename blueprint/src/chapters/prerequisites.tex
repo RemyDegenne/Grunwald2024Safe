@@ -319,54 +319,109 @@ goes to \texttt{ForLMLExplore/}.
 
 \section{The minimax step of Theorem 1}
 
+These lemmas replace the saddle-point theorem of Grünwald and Dawid and Posner's semicontinuity,
+which the paper uses in Appendix A.2: the minimality of $W_1^*$ is used along the segments from
+$W_1^*$ to the other priors, where the divergence from $P_{W_1^*}$ is $o(t)$.
+
 \begin{lemma}
   \label{lem:kl-mixture-finite}
-  If $\D(P \| P_\theta) < \infty$ for every $\theta$ in a set carrying a prior $W$, and
-  $\theta \mapsto \D(P \| P_\theta)$ is measurable, then $\D(P \| \int P_\theta \, dW) < \infty$.
+  \lean{InformationTheory.klDiv_comp_ne_top}
+  \leanok
+  Let $\kappa$ be a Markov kernel whose source is countable or whose target is countably
+  generated, $\pi$ a probability measure and $\mu$ a finite measure. If
+  $\D(\mu \| \kappa_a) < \infty$ for $\pi$-almost every $a$, then
+  $\D(\mu \| \kappa \circ \pi) < \infty$, although $\int \D(\mu \| \kappa_a) \, d\pi(a)$ may be
+  infinite.
 \end{lemma}
 
 \begin{proof}
-  Some set $A = \{\theta : \D(P \| P_\theta) \le n\}$ has $W(A) > 0$, and
-  $\D(P \| P_W) \le \log (1 / W(A)) + \D(P \| P_{W(\cdot \mid A)}) \le \log(1/W(A)) + n$ by convexity.
+  \leanok
+  The function $a \mapsto \D(\mu \| \kappa_a)$ is measurable, so some set
+  $A = \{a : \D(\mu \| \kappa_a) \le n\}$ has $\pi(A) > 0$. By convexity (LMLExplore's
+  \texttt{klDiv\_bind\_le\_lintegral}), $\D(\mu \| \kappa \circ \pi(\cdot \mid A)) \le n$, and
+  $\kappa \circ \pi \ge \pi(A) \, \kappa \circ \pi(\cdot \mid A)$ gives
+  $\D(\mu \| \kappa \circ \pi) \le n + \log(1 / \pi(A)) \, \mu(\Omega)$.
 \end{proof}
 
 \begin{lemma}
   \label{lem:kl-mixture-small}
-  If $\D(P \| R) < \infty$, then $\D((1 - \lambda) R + \lambda P \| R) / \lambda \to 0$ as
-  $\lambda \to 0$.
+  \lean{InformationTheory.tendsto_klDiv_smul_add_smul_div}
+  \leanok
+  For finite measures $P$ and $R$ with $\D(P \| R) < \infty$,
+  $\D((1 - t) R + t P \| R) / t \to 0$ as $t \to 0^+$.
 \end{lemma}
 
 \begin{proof}
-  With $r = dP / dR$ and $\phi(x) = x \log x$,
-  $\phi(1 + \lambda (r - 1)) / \lambda \to r - 1$, between $r - 1$ and $r \log r$; dominated
-  convergence and $\Exp_{R}[r - 1] = 0$.
+  \leanok
+  With $r = dP / dR$ and $\phi(x) = x \log x + 1 - x$, the divergence is
+  $\Exp_R[\phi(1 + t (r - 1))]$. By convexity and $\phi(1) = 0$,
+  $\phi(1 + t (r - 1)) / t \le \phi(r)$, which is $R$-integrable, and
+  $\phi(1 + t (r - 1)) / t \to \phi'(1) (r - 1) = 0$ pointwise. Dominated convergence.
 \end{proof}
 
 \begin{lemma}
   \label{lem:regrow-upper}
-  \uses{lem:numeraire, lem:bayes-mixtures}
-  For every e-variable $E$ for $\Hcal_0$ and every prior $W_1$ on $\Theta_1$,
-  $\Exp_{P_{W_1}}[\log E] \le \inf_{W_0} \D(P_{W_1} \| P_{W_0})$, and so
-  $\sup_E \inf_{W \in \Wcal_1} (\Exp_{P_W}[\log E] - f(W)) \le
-  \inf_{W \in \Wcal_1} \inf_{W_0} (\D(P_W \| P_{W_0}) - f(W))$.
-\end{lemma}
-
-\begin{lemma}
-  \label{lem:regrow-lower}
-  \uses{lem:kl-mixture-finite, lem:kl-mixture-small, lem:regrow-upper}
-  Under the hypotheses of Theorem~\ref{thm:1-regrow}, for every $\theta \in \Theta_1$,
-  $\Exp_{P_\theta}[\log E^f] - f(\theta) \ge \D(P_{W_1^*} \| P_0^*) - f(W_1^*)$.
+  \lean{MeasureTheory.iInf_eintegral_sub_le_eintegral_comp_sub,
+    ProbabilityTheory.IsEVar.lintegral_toENNReal_log_ne_top}
+  \leanok
+  \uses{lem:numeraire}
+  For a kernel $\kappa$, a probability measure $W$ carried by $\Theta_1$, an integrable offset
+  $f$ and a function $h$ whose integral under $\kappa \circ W$ is defined,
+  $\inf_{\theta \in \Theta_1} (\Exp_{\kappa_\theta}[h] - f(\theta)) \le
+  \Exp_{\kappa \circ W}[h] - f(W)$. For a null of measures of mass at most one, a probability
+  measure $Q$ under which the largest e-power is finite and an e-variable $E$, the positive part
+  of $\log E$ has a finite $Q$-expectation, so that this applies to $h = \log E$ and
+  $Q = \kappa \circ W$.
 \end{lemma}
 
 \begin{proof}
-  \uses{lem:kl-mixture-finite, lem:kl-mixture-small, lem:regrow-upper}
-  For $\lambda \in (0, 1)$, $W_\lambda = (1 - \lambda) W_1^* + \lambda \delta_\theta$ is a prior on
-  $\Theta_1$. By the minimality of $W_1^*$ and since $P_0^*$ is in the effective null,
-  $\D(P_{W_\lambda} \| P_0^*) - f(W_\lambda) \ge \D(P_{W_1^*} \| P_0^*) - f(W_1^*)$. Expanding
-  $\D(P_{W_\lambda} \| P_0^*) = (1 - \lambda) \D(P_{W_1^*} \| P_0^*) + \lambda \Exp_{P_\theta}[\log E^f]
-  + \D(P_{W_\lambda} \| P_{W_1^*})$ and dividing by $\lambda$, the last term vanishes as
-  $\lambda \to 0$ (Lemmas~\ref{lem:kl-mixture-finite} and \ref{lem:kl-mixture-small}). This
-  replaces the saddle-point theorem of Grünwald and Dawid and Posner's semicontinuity in the paper.
+  \leanok
+  \uses{lem:numeraire}
+  For a real $c$ below the infimum, $c + f(\theta) \le \Exp_{\kappa_\theta}[h]$ for $\theta \in
+  \Theta_1$; integrating in $\theta$ (Fubini for extended integrals) gives
+  $c + f(W) \le \Exp_{\kappa \circ W}[h]$. For the second part, $E$ has expectation at most one
+  under the reverse information projection $R$ of $Q$, and $\D(Q \| R)$ is the largest e-power,
+  finite: LMLExplore's \texttt{lintegral\_toENNReal\_log\_ne\_top\_of\_klDiv\_ne\_top}.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:maxepower-supergradient}
+  \lean{ProbabilityTheory.maxEPower_le_eintegral_log_numeraire_add_klDiv}
+  \leanok
+  \uses{lem:numeraire}
+  Let $Q$ be a probability measure under which the largest e-power of a null of measures of mass
+  at most one is finite, with numeraire $N$. For every probability measure $P$ with
+  $\D(P \| Q) < \infty$,
+  $\sup_E \Exp_P[\log E] \le \Exp_P[\log N] + \D(P \| Q)$: the logarithm of the numeraire is a
+  supergradient of the largest e-power.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:numeraire}
+  The reverse information projection $R$ of $Q$ is in the effective null, so the left-hand side
+  is at most $\D(P \| R)$, and $dP/dR = (dP/dQ) \, N$ by the chain rule, since $dQ/dR = N$.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:regrow-lower}
+  \lean{ProbabilityTheory.le_eintegral_log_numeraire_of_le_maxEPower}
+  \leanok
+  \uses{lem:maxepower-supergradient, lem:kl-mixture-small}
+  Let $Q$, $N$ and the null be as in Lemma~\ref{lem:maxepower-supergradient}, let $P$ be a
+  probability measure with $\D(P \| Q) < \infty$ and $c$ a real number. If, for every
+  $t \in (0, 1)$, the largest e-power at $(1 - t) Q + t P$ is at least that at $Q$ plus $t c$,
+  then the largest e-power at $Q$ plus $c$ is at most $\Exp_P[\log N]$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  \uses{lem:maxepower-supergradient, lem:kl-mixture-small}
+  By Lemma~\ref{lem:maxepower-supergradient} at $(1 - t) Q + t P$, whose expected logarithm of $N$
+  is $(1 - t) \Exp_Q[\log N] + t \Exp_P[\log N]$, the largest e-power $D$ at $Q$ satisfies
+  $D + t c \le (1 - t) D + t \Exp_P[\log N] + \D((1 - t) Q + t P \| Q)$. So $\Exp_P[\log N]$ is
+  not $-\infty$, and $D + c - \Exp_P[\log N] \le \D((1 - t) Q + t P \| Q) / t$, which tends to
+  zero (Lemma~\ref{lem:kl-mixture-small}).
 \end{proof}
 
 \begin{lemma}

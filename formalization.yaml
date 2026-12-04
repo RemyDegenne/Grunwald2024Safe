@@ -65,10 +65,12 @@ status:
     2 proved (2026-12-04), through the public log-polar reduction of the t-test to a scale
     family (ForLMLExplore); Example 2 proved (2026-12-04), through the numeraire of i.i.d.
     coins (ForLMLExplore); Example 1 proved (2026-12-04), from Bayes' formula for kernels
-    with densities (ForLMLExplore). 6 are sorry: the GROW, REGROW and full versions of
-    Theorem 1, (22), (29) and the safe t-test with minimum effect sizes. Five errors of the
-    paper are in notes/paper-errata.md (E1–E5).
-  sorry_count: 6
+    with densities (ForLMLExplore); the GROW and REGROW versions of Theorem 1 proved
+    (2026-12-04), through a direct minimax step along segments of priors (ForLMLExplore). 4
+    are sorry: the full version of Theorem 1, blocked because it is false as stated (E6; a
+    corrected form is proved), (22), (29) and the safe t-test with minimum effect sizes. Six
+    errors of the paper are in notes/paper-errata.md (E1–E6).
+  sorry_count: 4
   sorry_in_definitions: 0
 
 automation:
@@ -194,7 +196,7 @@ alignment:
     - source: "thm:1-grow — Theorem 1, first generalisation, (16)"
       lean: "Grunwald2024Safe.theorem_1_grow"
       module: "Grunwald2024Safe.GdHK2024.Theorem1Grow"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: >-
         The data space is countably generated (for the measurability of θ ↦ D(P_θ ‖ ·));
@@ -219,7 +221,7 @@ alignment:
     - source: "thm:1-regrow — Theorem 1, further generalisation, (19), (20)"
       lean: "Grunwald2024Safe.theorem_1_regrow"
       module: "Grunwald2024Safe.GdHK2024.Theorem1Regrow"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: >-
         Measurable offset bounded on Θ₁; countably generated data space; essential
@@ -236,7 +238,8 @@ alignment:
     - source: "thm:1-full — Theorem 1, full generality, (25)–(27)"
       lean: "Grunwald2024Safe.theorem_1_full"
       module: "Grunwald2024Safe.GdHK2024.Theorem1Full"
-      status: "stated"
+      status: "blocked"
+      blocked: "E6"
       relation: "hasPart"
       erratum: "E4"
       note: >-

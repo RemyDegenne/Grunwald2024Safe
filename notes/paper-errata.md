@@ -99,3 +99,50 @@ found. Entries are numbered `E1`, `E2`, … and never renumbered.
   (round of 2026-12-04), for every `n`, including `n = 0`.
 - **Kind:** wrong formula.
 - **Found:** phase-1 statement check (2026-12-04).
+
+## E6. Theorem 1, full generality: finite divergences between the `P_θ` do not bound those between the Bayes marginals, and (27) can fail
+
+- **Where:** arXiv:1906.07801v5, Section 4.3, Theorem 1 in full generality, the hypothesis
+  "Suppose all `P_θ, P_θ'` with `θ, θ' ∈ Θ₁` satisfy `D(P_θ ‖ P_θ') < ∞`"; Appendix A.2,
+  Part (b), "under our finite KL condition, `D(P_{W_n} ‖ P_{W_u}) = … < ∞`".
+- **Error:** the proof needs `D(P_W ‖ P_{W'}) < ∞` for the priors `W, W'` of `𝒲₁`. When `Θ₁` is
+  infinite, the finiteness of `D(P_θ ‖ P_θ')` for `θ, θ' ∈ Θ₁` does not give it: a heavy-tailed
+  mixture of the `P_θ` can be at infinite divergence from `P_{W₁*}`. Then (27) can fail.
+  Counterexample, with `V = Y` and `f = 0`. The data are `Y ∈ ℕ`, with the counting measure. Let
+  `Q` and `P₀` be the geometric laws `q(n) = (1 - e^{-1}) e^{-n}` and
+  `p₀(n) = (1 - e^{-1/2}) e^{-n/2}`, and let the null be `{P₀}`. Let the alternative be
+  `P_0 = Q` and `P_k = (Q + δ_k) / 2` for `k ≥ 1`, let `W = ∑_{k ≥ 1} w_k δ_k` with
+  `w_k = 6 / (π² k²)`, and let `𝒲₁` be the segment `{(1 - t) δ_0 + t W : t ∈ [0, 1]}`, convex,
+  with `W₁* = δ_0`.
+  - The hypotheses hold. All the `P_θ` have full support. Any two members of the alternative
+    have densities whose ratio is bounded except at one or two points, so their divergences
+    are finite. For `t > 0`, `P_{(1 - t) δ_0 + t W} ≥ (t / 2) ∑_k w_k δ_k`, whose term at `n`
+    contributes about `(t w_n / 2) (n / 2) = 3t / (2π² n)` to the divergence from `P₀`: that
+    divergence is infinite. So the minimum in (25) is attained at `W₁*`, with the finite value
+    `D(Q ‖ P₀) = log (1 + e^{-1/2}) - 1 / (2 (e - 1)) ≈ 0.183`.
+  - The conclusion fails. The null is simple, so `P₀* = P₀` and `E^f = q / p₀`, with
+    `log E^f(n) = log (1 + e^{-1/2}) - n / 2`, positive only at `n = 0`. (Any `P₀*` with the
+    properties of the theorem is `P₀`: `q / p₀*` must be the GRO e-variable `q / p₀` of the simple
+    null, and `Q` has full support.) Under `P_W = (Q + ∑_k w_k δ_k) / 2`, the negative part of
+    `log E^f` has expectation at least `∑_n (w_n / 2) (n / 2 - 0.48) = ∞`, and its positive part
+    a finite one: `E_{P_W} [log E^f] = -∞`. So
+    `inf_{W' ∈ 𝒲₁} E_{P_{W'}} [log E^f] = -∞`, while the constant e-variable `1` gives
+    `sup_E inf_{W' ∈ 𝒲₁} E_{P_{W'}} [log E] ≥ 0` and the theorem claims the value `0.183`.
+
+  The counterexample is not checked in Lean.
+- **Correction:** replace the finiteness of `D(P_θ ‖ P_θ')`, `θ, θ' ∈ Θ₁`, by
+  `D(P_W^[V] ‖ P_{W₁*}^[V]) < ∞` for every `W ∈ 𝒲₁`. It follows from `D(P_W ‖ P_{W₁*}) < ∞` by
+  data processing, and from the paper's condition when `θ ↦ D(P_θ ‖ P_θ')` is bounded on
+  `Θ₁ × Θ₁` or when `Θ₁` is finite. With it, the minimality of `W₁*` along the segment from `W₁*`
+  to `W`, where the divergence from `P_{W₁*}^[V]` is `o(t)`, gives the lower bound in (27)
+  directly, without the saddle-point theorem of Grünwald and Dawid. The further generalisation
+  is not affected: its infimum is over `θ ∈ Θ₁`, only the divergences `D(P_θ ‖ P_{W₁*})` are
+  needed, and they are finite under the paper's condition (restrict `W₁*` to a set where
+  `θ' ↦ D(P_θ ‖ P_θ')` is bounded).
+- **Lean:** `Grunwald2024Safe.theorem_1_full`, frozen with the paper's hypothesis, is false and
+  blocked. `Grunwald2024Safe.theorem_1_full_of_klDiv_ne_top` proves the corrected form.
+  `Grunwald2024Safe.theorem_1_regrow` and `Grunwald2024Safe.theorem_1_grow` hold with the paper's
+  hypothesis and are proved.
+- **Kind:** missing hypothesis (a gap in the proof, and a false statement).
+- **Found:** round of 2026-12-04 (R15, on top of commit e8c8a9c), while proving the
+  generalisations of Theorem 1.

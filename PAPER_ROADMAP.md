@@ -18,7 +18,7 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R10 | Bayes marginals over priors on a null: σ-convex, in the effective null; the GRO e-variable for Bayes mixtures and its uniqueness (Theorem 1, Corollary 2) | target | EValues 1.2 | PR #773 | `ForLMLExplore/EValues/EffectiveSet/BayesMixture.lean`, `ForLMLExplore/EValues/Numeraire/Minimizer.lean`, `GdHK2024/Theorem1.lean`, `GdHK2024/Corollary2.lean` |
 | R11 | Monotone likelihood ratios: stochastic dominance, the boundary likelihood ratio as numeraire and GROW e-variable of one-sided tests (Proposition 3, Example 4) | target | EValues 1.2 | PR #774 | `ForLMLExplore/Probability/MonotoneLikelihoodRatio.lean`, `ForLMLExplore/EValues/Numeraire/MonotoneLikelihoodRatio.lean`, `GdHK2024/Proposition3.lean`, `GdHK2024/Example4.lean` |
 | R12 | Bayesian updating: the posterior Bayes factor is a conditional e-variable, and the product of Bayes factors is the Bayes factor of all the data (Example 1) | target | EValues 4.1 | proved | `ForLMLExplore/Probability/Kernel/Posterior.lean`, `GdHK2024/Example1.lean` |
-| R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | proved | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Theorem2.lean` |
+| R13 | The divergence of the t-test: scale mixtures of the alternative and the null against the laws of the direction (Theorem 2) | refactor | `ProbabilityTheory.klDiv_bind_scaleAlt_le` | PR #776 | `ForLMLExplore/EValues/ScaleFamily.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Theorem2.lean` |
 | R14 | The right Haar Bayes factor of the t-test is the likelihood ratio of the direction; the density of the direction in polar coordinates ((29)) | target | EValues 1.5 | proved | `ForLMLExplore/MeasureTheory/Constructions/HaarToSphere.lean`, `ForLMLExplore/EValues/TTest.lean`, `GdHK2024/Equation29.lean` |
 | R15 | GROW and REGROW e-variables from an attained joint information projection, with offsets, coarsenings and convex sets of priors (the generalisations of Theorem 1) | staged | S1 | proved | `ForLMLExplore/InformationTheory/KullbackLeibler/MixtureSegment.lean`, `ForLMLExplore/EValues/Numeraire/Minimax.lean`, `GdHK2024/Theorem1Grow.lean`, `GdHK2024/Theorem1Regrow.lean`, `GdHK2024/Theorem1Full.lean` |
 | R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | proved | `ForLMLExplore/InformationTheory/KullbackLeibler/RedundancyCapacity.lean`, `GdHK2024/Equation22.lean` |
@@ -90,6 +90,17 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   scale (`measurable_tTestAlt`, `measurable_tTestNull`), the laws of the direction and of the
   log-polar coordinates under mixtures over the scale, and the infimum
   `iInf_klDiv_bind_tTestAlt` with its two halves.
+  PR #776 opens the refactor, with these changes for the bump to apply: `logPolar`, `expPolar` and
+  their lemmas move, for any real normed space, to `LMLExplore/Analysis/Normed/Module/LogPolar.lean`
+  in the namespace `LMLExplore` (`LMLExplore.logPolar`, …, `LMLExplore.snd_map_logPolar`), and
+  `logPolar_smul` states `logPolar (σ • y) = (log ‖y‖ + log σ, normalize y)`; `klDiv_map_logPolar`
+  and `expPolar_comp_logPolar` are not ported (one rewrite from Statlib's
+  `fDiv_map_eq_of_leftInverse`, one term from `expPolar_logPolar`), and
+  `integrable_id_map_log_norm_stdGaussian` and `integrable_fst_map_logPolar_tTestAlt` stay private;
+  `klDiv_snd_le_klDiv_bind_scaleAlt` and `iInf_klDiv_bind_scaleAlt` assume `IsFiniteMeasure π₀`,
+  and `map_normalize_bind_tTestAlt` assumes `SFinite W`. `exists_eintegral_eintegral_log_scaleAlt_le`
+  now calls `exists_klDiv_bind_scaleAlt_le`. The density of the alternative (R14) stays in the
+  paper's `ForLMLExplore/EValues/TTest.lean`.
 - R14: EValues 1.5's t-test item speaks of "the Bayes factor of the t-test with a prior `W` on the
   effect size", while LMLExplore states its result for the likelihood ratio of the direction and
   notes that the identity with the Bayes factor is not formalized; this item supplies it, through

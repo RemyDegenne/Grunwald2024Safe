@@ -109,7 +109,6 @@ density $q$ is positive $\mu$-almost everywhere.
   \label{ex:3}
   \lean{Grunwald2024Safe.example_3}
   \leanok
-  \uses{eq:6}
   For $n$ i.i.d.\ observations $\Normal(\mu, 1)$, the null $\mu = 0$ and the prior
   $\Normal(0, 1)$ on $\mu$, the Bayes factor $E = p_W(Y) / p_0(Y)$ is an e-variable, and with
   $\breve\mu_n = (\sum_{i \le n} Y_i)/(n + 1)$,
@@ -121,9 +120,13 @@ density $q$ is positive $\mu$-almost everywhere.
 \end{proposition}
 
 \begin{proof}
-  \uses{eq:6}
-  The e-variable is (6). The Gaussian integral
-  $\int \prod_i \varphi(Y_i - m) \varphi(m) \, dm
-    = (n + 1)^{-1/2} \exp\bigl((\sum_i Y_i)^2 / (2(n + 1))\bigr) \prod_i \varphi(Y_i)$
-  gives the formula, and the threshold is a rearrangement.
+  \uses{lem:gaussian-likelihood-ratio, lem:gaussian-integral, lem:gaussian-sum}
+  \leanok
+  With $S = \sum_i Y_i$, $\prod_i \varphi(Y_i - m) = \prod_i \varphi(Y_i) \exp(m S - n m^2 / 2)$
+  (Lemma~\ref{lem:gaussian-likelihood-ratio}), and the Gaussian integral of
+  Lemma~\ref{lem:gaussian-integral} with $a = n$ gives
+  $E = (n + 1)^{-1/2} \exp\bigl(S^2 / (2(n + 1))\bigr)$: the formula for $\log E$, and the threshold
+  is a rearrangement. Under the null, $S \sim \Normal(0, n)$ (Lemma~\ref{lem:gaussian-sum}) and
+  $\Exp[\exp(t S^2)] = (1 - 2 n t)^{-1/2}$ at $t = 1 / (2 (n + 1))$, so $\Exp_0[E] = 1$: $E$ is an
+  e-variable, as (6) also shows.
 \end{proof}

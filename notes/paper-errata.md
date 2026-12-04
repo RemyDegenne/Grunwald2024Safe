@@ -17,7 +17,7 @@ found. Entries are numbered `E1`, `E2`, … and never renumbered.
   The formula is then correct (a Gaussian integral), and it gives the threshold (15) with
   `5.99 ≈ 2 log 20`.
 - **Lean:** `Grunwald2024Safe.example_3` states the formula and the threshold, with
-  `2 log 20`.
+  `2 log 20`, and proves them (round of 2026-12-04).
 - **Kind:** typo.
 - **Found:** phase-1 statement check (2026-12-04).
 
@@ -95,6 +95,7 @@ found. Entries are numbered `E1`, `E2`, … and never renumbered.
   paragraph, that the GROW test needs at most about twice the data of the Neyman–Pearson test,
   stands.
 - **Correction:** `n_{GROW-FIXED} = ⌈(z_β + √(z_β² + 2 log (1/α)))² / δ²⌉`.
-- **Lean:** `Grunwald2024Safe.equation_32` states the corrected power condition.
+- **Lean:** `Grunwald2024Safe.equation_32` states the corrected power condition, and proves it
+  (round of 2026-12-04), for every `n`, including `n = 0`.
 - **Kind:** wrong formula.
 - **Found:** phase-1 statement check (2026-12-04).

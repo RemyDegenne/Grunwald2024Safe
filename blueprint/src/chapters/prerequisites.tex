@@ -351,3 +351,65 @@ goes to \texttt{ForLMLExplore/}.
   and a prior $W$, the posterior $(\kappa_1^\dagger W)(y)$ has density $p_1(\cdot, y) / p_W(y)$ with
   respect to $W$, for $(\kappa_1 \circ W)$-almost every $y$.
 \end{lemma}
+
+\section{Gaussian computations}
+
+The computations of Example~3 and (32). Tau Ceti has the likelihood ratio and the tails of the
+Gaussian laws; the other two lemmas are new.
+
+\begin{lemma}
+  \label{lem:gaussian-likelihood-ratio}
+  \lean{TauCeti.Probability.gaussianPDFReal_mul_exp_div_mgf}
+  \leanok
+  The density $\varphi_{m, v}$ of $\Normal(m, v)$ satisfies
+  $\varphi_{m, v}(x) \exp(t x) / \exp(m t + v t^2 / 2) = \varphi_{m + v t, v}(x)$; in particular
+  $\varphi_{\mu, 1}(x) = \varphi_{0, 1}(x) \exp(\mu x - \mu^2 / 2)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Tau Ceti.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:gaussian-sum}
+  \lean{LMLExplore.hasLaw_sum_pi_gaussianReal}
+  \leanok
+  Under the product of the laws $\Normal(m_i, v_i)$, $i \in \iota$ finite, the sum of the
+  coordinates has the law $\Normal(\sum_i m_i, \sum_i v_i)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  The coordinates are independent under the product measure, and LMLExplore's
+  \texttt{iIndepFun.hasLaw\_sum\_gaussianReal} gives the law of a sum of independent Gaussian
+  variables.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:gaussian-integral}
+  \lean{LMLExplore.integral_exp_mul_sub_mul_sq_gaussianReal}
+  \leanok
+  For $X \sim \Normal(0, 1)$, $a > -1$ and $s \in \R$,
+  $\Exp[\exp(s X - a X^2 / 2)] = (1 + a)^{-1/2} \exp(s^2 / (2 (1 + a)))$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Complete the square: $-x^2 / 2 + s x - a x^2 / 2
+  = s^2 / (2(1 + a)) - (1 + a)(x - s / (1 + a))^2 / 2$, and integrate the Gaussian function.
+\end{proof}
+
+\begin{lemma}
+  \label{lem:gaussian-tail}
+  \lean{TauCeti.Probability.strictMono_cdf_gaussianReal, TauCeti.Probability.measureReal_Ici_gaussianReal_eq_cdf, TauCeti.Probability.cdf_gaussianReal_zero_one_neg}
+  \leanok
+  For $v > 0$, the cumulative distribution function of $\Normal(m, v)$ is strictly increasing,
+  and $\Normal(m, v)([x, \infty)) = \Phi((m - x) / \sqrt v)$, where $\Phi$, the cumulative
+  distribution function of $\Normal(0, 1)$, satisfies $\Phi(-x) = 1 - \Phi(x)$.
+\end{lemma}
+
+\begin{proof}
+  \leanok
+  Tau Ceti.
+\end{proof}

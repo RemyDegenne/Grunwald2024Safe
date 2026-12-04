@@ -24,7 +24,8 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
 | R16 | The redundancy–capacity theorem and the compensation identity ((22)) | staged | S2 | todo | `GdHK2024/Equation22.lean` |
 | R17 | Scale families with a general null; monotone likelihood ratio of the laws of the direction (noncentral t); the safe t-test with minimum effect sizes | staged | S3 | todo | `GdHK2024/SafeTTest.lean` |
 | R18 | Independent Bernoulli observations against the i.i.d. Bernoulli null: the reverse information projection is the i.i.d. law at the average parameter (Example 2) | staged | S4 | todo | `GdHK2024/Example2.lean` |
-| R19 | The paper's own statements: (6), (9), the z-test Bayes factor (Example 3) and the sample size of the GROW z-test ((32)) | paper | | todo | `GdHK2024/Equation6.lean`, `GdHK2024/Equation9.lean`, `GdHK2024/Example3.lean`, `GdHK2024/Equation32.lean` |
+| R19 | The paper's own statements: (6), (9), the z-test Bayes factor (Example 3) and the sample size of the GROW z-test ((32)) | paper | | proved | `GdHK2024/Equation6.lean`, `GdHK2024/Equation9.lean`, `GdHK2024/Example3.lean`, `GdHK2024/Equation32.lean` |
+| R20 | Gaussian computations: the law of the sum of the coordinates under a product of Gaussian laws, and the Gaussian integral `𝔼[exp (s X - a X ^ 2 / 2)]` (for Example 3 and (32)) | staged | S5 | proved | `ForLMLExplore/Probability/Distributions/Gaussian/Real.lean` |
 
 ## Notes
 
@@ -61,7 +62,13 @@ Paper: RemyDegenne/Grunwald2024Safe · LMLExplore ec577f062d98 · LMLRoadmaps 94
   law with a dependent radius (generalizing `iInf_eintegral_log_scaleAlt_le`), and the monotone
   likelihood ratio of the laws of the direction of `N(δ v, I)` in `⟨Y / ‖Y‖, v⟩` (Kruskal 1954 for
   the noncentral t-distribution).
-- R19: (6), (9) and (32) are proved or elementary; Example 3 is a Gaussian computation.
+- R19: (6), (9), Example 3 and (32) are proved. Example 3 and (32) use Tau Ceti's Gaussian
+  likelihood ratio (`gaussianPDFReal_mul_exp_div_mgf`) and cumulative distribution function
+  (`measureReal_Ici_gaussianReal_eq_cdf`, `strictMono_cdf_gaussianReal`), and R20.
+- R20: two complements to LMLExplore's `Probability/Distributions/Gaussian/Real.lean`, where a
+  port would append them: `hasLaw_sum_pi_gaussianReal` is the product-measure form of
+  `iIndepFun.hasLaw_sum_gaussianReal`, and `integral_exp_mul_sub_mul_sq_gaussianReal` completes
+  the square under `𝒩(0, 1)`; S5 asks for both at any mean and variance.
 
 ## Proposed targets
 
@@ -112,3 +119,11 @@ laws, the reverse information projection of the alternative is the i.i.d. law at
 `θ̄`, so the numeraire is the likelihood ratio against it [GdHK24, Example 2; R. Turner, A. Ly and
 P. Grünwald, *Safe tests and always-valid confidence intervals for contingency tables and beyond*,
 arXiv:2106.02693], with the stratified version for several categories.
+
+### S5. Exponential-quadratic moments and sums of Gaussian laws
+
+For `X ∼ 𝒩(μ, v)` and `1 + a v > 0`, the closed form of `𝔼[exp (s X - a X ^ 2 / 2)]`, the
+exponential-quadratic moments that give the Bayes factors of the Gaussian location model under a
+Gaussian prior on the mean (the normal–normal conjugate model); and, under a product of Gaussian
+laws `𝒩(m i, v i)`, the law `𝒩(∑ c i m i, ∑ c i ^ 2 v i)` of every linear combination of the
+coordinates [GdHK24, Example 3, (32)].

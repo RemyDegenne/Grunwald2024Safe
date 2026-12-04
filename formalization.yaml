@@ -63,7 +63,7 @@ status:
     REGROW and full versions of Theorem 1, Proposition 3, Examples 1–4, (22), (29), Theorem 2,
     the safe t-test with minimum effect sizes and the corrected (32). Five errors of the
     paper are in notes/paper-errata.md (E1–E5).
-  sorry_count: 13
+  sorry_count: 11
   sorry_in_definitions: 0
 
 automation:
@@ -179,7 +179,7 @@ alignment:
     - source: "ex:3 — Example 3, (15)"
       lean: "Grunwald2024Safe.example_3"
       module: "Grunwald2024Safe.GdHK2024.Example3"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       erratum: "E2"
       note: >-
@@ -275,7 +275,7 @@ alignment:
     - source: "eq:32 — (32)"
       lean: "Grunwald2024Safe.equation_32"
       module: "Grunwald2024Safe.GdHK2024.Equation32"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       erratum: "E5"
       note: >-
